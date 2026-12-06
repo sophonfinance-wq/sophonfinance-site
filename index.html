@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'self' https://v2.model-macros.pages.dev; worker-src 'self' blob:; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'self' https://v2.model-macros.pages.dev https://getlaserwhite.com; worker-src 'self' blob:; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
 <title>F1 Finance | Digital AI Accounting Firm</title>
 <meta name="description" content="F1 Finance is a digital AI accounting firm. Tax filings, month-end accounting review and audit workpapers prepared by machine from your own files and approved by your people. Marketing division for brands and founders.">
 <link rel="canonical" href="https://sophonfinance.com/">
@@ -1031,10 +1031,18 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
 .mmx-site img{ display:block; width:100%; height:auto; }
 .mmx-film{ margin:0 0 12px; border-radius:12px; overflow:hidden; background:#fff; border:1px solid var(--line); }
 .mmx-film video{ display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; object-position:center 78%; }
+/* Dec 6 (owner): Laser White Smile shown first, laid out like Model Macros. Each project has its own name row. */
+.mmx-proj{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 22px; margin:0 0 18px; }
+.mmx-proj h3{ font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif; font-weight:400; font-size:38px; line-height:1; letter-spacing:.01em; color:var(--ink); margin:0; }
+.mmx-proj .case-tag{ margin:0; }
+.mmx-stage + .mmx-proj{ margin-top:56px; padding-top:40px; border-top:1px solid var(--line); }
+.mmx-reels{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 12px; }
+.mmx-reels video{ display:block; width:100%; height:auto; aspect-ratio:9/16; object-fit:cover; border-radius:12px; border:1px solid var(--line); background:#fff; }
 @media (max-width:1180px){ .mmx-stage{ grid-template-columns:1fr; } .mmx-demo{ position:static; } }
 @media (max-width:760px){ .mmx-pair{ grid-template-columns:1fr; } }
 @media (max-width:600px){
   .mmx{ padding:34px 0 40px; scroll-margin-top:44px; }
+  .mmx-proj h3{ font-size:30px; } .mmx-stage + .mmx-proj{ margin-top:36px; padding-top:28px; }
   .mmx-head{ margin-bottom:20px; } .mmx-lead{ font-size:16.5px; }
   .mmx-phone{ width:min(300px, 78vw); height:min(calc(min(300px, 78vw) * 2.1), calc(100svh - 150px)); border-width:8px; border-radius:42px; }
   .mmx-card{ padding:16px; border-radius:16px; } .mmx-card h3{ font-size:26px; }
@@ -1159,8 +1167,56 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
       <div class="mmx-head">
         <p class="case-tag">App building &middot; Custom made</p>
         <h2 id="mmxH">Custom mobile <span class="acc">apps.</span></h2>
-        <p class="mmx-lead">We design and build your own app for iPhone, Android and the web, made to order around your business and your brand. Our latest is Model Macros: the app, the website and the launch.</p>
-        <div class="apps-cta"><a class="btn" href="#contact" data-service="App services">Start your app</a><a class="more" href="https://www.modelmacros.com" target="_blank" rel="noopener">Visit modelmacros.com</a></div>
+        <p class="mmx-lead">We design and build your own app for iPhone, Android and the web, made to order around your business and your brand. Our latest are Laser White Smile and Model Macros: the app, the website and the launch.</p>
+        <div class="apps-cta"><a class="btn" href="#contact" data-service="App services">Start your app</a><a class="more" href="https://getlaserwhite.com" target="_blank" rel="noopener">Visit getlaserwhite.com</a></div>
+      </div>
+      <div class="mmx-proj">
+        <h3>Laser White Smile</h3>
+        <p class="case-tag">Store app &middot; Cambodia</p>
+      </div>
+      <div class="mmx-stage">
+        <div class="mmx-demo">
+          <div class="mmx-phone">
+            <span class="mmx-live"><i aria-hidden="true"></i>Try it live</span>
+            <iframe src="https://getlaserwhite.com/home" title="Laser White Smile live store" loading="lazy" allow="clipboard-write"></iframe>
+          </div>
+          <p class="mmx-note">The real store, running live. Tap EN for English.</p>
+        </div>
+        <div class="mmx-panels">
+          <article class="mmx-card">
+            <p class="mmx-n">01 &middot; The app</p>
+            <h3>A store built for phones.</h3>
+            <p>Teeth whitening strips and a whitening pen for Cambodia, in English, Khmer and Chinese: a video home page, product pages, how-to videos and a one-page checkout.</p>
+            <div class="mmx-shots">
+              <figure><img loading="lazy" src="assets/lws/lws-home.jpg" alt="Laser White Smile home screen with the whitening pen" width="600" height="1298"><figcaption>Home</figcaption></figure>
+              <figure><img loading="lazy" src="assets/lws/lws-shop.jpg" alt="Laser White Smile shop with the Glow Set, strips and pen" width="600" height="1298"><figcaption>Shop</figcaption></figure>
+              <figure><img loading="lazy" src="assets/lws/lws-pen.jpg" alt="Laser White Smile whitening pen product page" width="600" height="1298"><figcaption>Product</figcaption></figure>
+              <figure><img loading="lazy" src="assets/lws/lws-howto.jpg" alt="Laser White Smile how-to video for the strips" width="600" height="1298"><figcaption>How to</figcaption></figure>
+            </div>
+          </article>
+          <div class="mmx-pair">
+            <article class="mmx-card">
+              <p class="mmx-n">02 &middot; The ordering</p>
+              <h3>getlaserwhite.com</h3>
+              <a class="mmx-site" href="https://getlaserwhite.com" target="_blank" rel="noopener"><img loading="lazy" src="assets/lws/lws-order.jpg" alt="Laser White Smile product page, checkout and the shop in Khmer" width="1100" height="642"></a>
+              <p>Free delivery across Cambodia and cash on delivery. One tap copies the order into a Telegram chat with the store.</p>
+            </article>
+            <article class="mmx-card">
+              <p class="mmx-n">03 &middot; The launch</p>
+              <h3>TikTok ads.</h3>
+              <div class="mmx-reels">
+                <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="videos/marketing/lws-pen.jpg" aria-label="Laser White Smile TikTok ad for the whitening pen"><source src="videos/marketing/lws-pen.mp4" type="video/mp4"></video>
+                <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="videos/marketing/lws-friends.jpg" aria-label="Laser White Smile TikTok ad for the strips and pen set"><source src="videos/marketing/lws-friends.mp4" type="video/mp4"></video>
+              </div>
+              <p>Short ads with prices in dollars and Khmer, posted and boosted on TikTok.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div class="mmx-proj">
+        <h3>Model Macros</h3>
+        <p class="case-tag">Fitness app &middot; USA</p>
+        <a class="more" href="https://www.modelmacros.com" target="_blank" rel="noopener">Visit modelmacros.com</a>
       </div>
       <div class="mmx-stage">
         <div class="mmx-demo">
@@ -1676,11 +1732,11 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
 document.querySelectorAll('[data-service]').forEach(function(a){ a.addEventListener('click', function(){ var sel = document.querySelector('select[name="service"]'); if (sel) sel.value = a.getAttribute('data-service'); }); });
 </script>
 <script>
-// Model Macros live demo: lay the app out at the phone's own height, starting where the frame's corner curve ends.
-(function(){ var d=document.querySelector('.mmx-phone'); if(!d) return; var f=d.querySelector('iframe');
+// Live demos (Laser White Smile, Model Macros): lay each app out at the phone's own height, starting where the frame's corner curve ends.
+document.querySelectorAll('.mmx-phone').forEach(function(d){ var f=d.querySelector('iframe'); if(!f) return;
   function fit(){ var k=d.clientWidth/390, cs=getComputedStyle(d), inset=Math.ceil(Math.max(0, parseFloat(cs.borderTopLeftRadius)-parseFloat(cs.borderTopWidth)));
     f.style.top=inset+'px'; f.style.height=Math.round((d.clientHeight-inset*2)/k)+'px'; f.style.transform='scale('+k+')'; d.style.setProperty('--mmx-inset', inset+'px'); }
-  fit(); addEventListener('resize', fit); if('ResizeObserver' in window) new ResizeObserver(fit).observe(d); })();
+  fit(); addEventListener('resize', fit); if('ResizeObserver' in window) new ResizeObserver(fit).observe(d); });
 </script>
 <script src="assets/chat.js?v=f1g" defer></script>
 <script src="assets/fx.js?v=2" defer></script>
