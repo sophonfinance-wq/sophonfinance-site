@@ -1162,6 +1162,79 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
       <a class="more demo-full" id="demoFull" href="demo/#tax-941" hidden>Open full screen</a>
     </div>
   </section>
+  <section class="qbf" id="quickbooks" aria-labelledby="qbfH">
+    <style>
+      .qbf{ padding:56px 0 48px; background:linear-gradient(180deg,#f3faf8 0%,#fff 100%); border-top:1px solid var(--line); scroll-margin-top:64px; }
+      .qbf-head{ max-width:760px; margin:0 0 22px; }
+      .qbf-head h2{ font-size:clamp(28px,3.4vw,44px); line-height:1.1; margin:10px 0 10px; }
+      .qbf-head p.lead{ color:var(--text-2); font-size:17px; margin:0; }
+      .qbf-grid{ display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:24px; align-items:start; }
+      .qbf-player{ position:relative; border-radius:18px; overflow:hidden; background:#0c3b43; aspect-ratio:16/9; box-shadow:0 0 0 1px rgba(14,147,132,.2), 0 30px 70px -34px rgba(14,147,132,.45); }
+      .qbf-player video{ display:block; width:100%; height:100%; object-fit:cover; background:#0c3b43; }
+      .qbf-now{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 14px; margin:12px 2px 0; }
+      .qbf-now b{ font:500 20px/1.2 var(--head); color:var(--ink); }
+      .qbf-now span{ color:var(--text-2); font-size:15px; }
+      .qbf-side{ display:grid; gap:16px; }
+      .qbf-lang{ display:inline-flex; gap:4px; padding:4px; background:var(--teal-50,#eef8f6); border:1px solid var(--line); border-radius:999px; justify-self:start; }
+      .qbf-lang button{ appearance:none; border:0; background:none; cursor:pointer; padding:9px 16px; border-radius:999px; font:600 13px/1.2 var(--body); color:var(--ink); }
+      .qbf-lang button[aria-pressed="true"]{ background:linear-gradient(95deg,#0b7d71,#0e9384 55%,#0aa5c8); color:#fff; box-shadow:0 6px 16px -8px rgba(14,147,132,.7); }
+      .qbf-grp h3{ font:600 12px/1 var(--body); letter-spacing:.16em; text-transform:uppercase; color:#0a7469; margin:0 0 8px; }
+      .qbf-list{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+      .qbf-list button{ appearance:none; cursor:pointer; text-align:left; padding:9px 12px; border-radius:12px; border:1px solid var(--line); background:#fff; color:var(--ink); font:600 14px/1.25 var(--body); transition:border-color .2s, box-shadow .2s, transform .2s; }
+      .qbf-list button:hover{ transform:translateY(-1px); box-shadow:0 10px 22px -16px rgba(12,59,67,.6); }
+      .qbf-list button[aria-pressed="true"]{ border-color:#0e9384; box-shadow:0 0 0 1px #0e9384 inset; color:#0a7469; }
+      .qbf-list button:focus-visible, .qbf-lang button:focus-visible{ outline:2px solid #0e9384; outline-offset:2px; }
+      .qbf-note{ color:var(--text-2); font-size:13.5px; margin:0; }
+      @media (max-width:900px){ .qbf-grid{ grid-template-columns:1fr; } }
+      @media (max-width:600px){ .qbf{ padding:40px 0 36px; } .qbf-head p.lead{ font-size:15.5px; } .qbf-list button{ font-size:13.5px; } }
+    </style>
+    <div class="wrap">
+      <div class="qbf-head">
+        <p class="case-tag">QuickBooks &middot; Cambodia</p>
+        <h2 id="qbfH">Use QuickBooks? <span class="acc">F1 checks your month.</span></h2>
+        <p class="lead">Twelve short films, each one a real problem Cambodian finance teams face in QuickBooks, and how F1 finds and fixes it. Watch with a Khmer voice, or an English voice with Khmer captions.</p>
+      </div>
+      <div class="qbf-grid">
+        <div>
+          <div class="qbf-player">
+            <video id="qbfV" controls playsinline preload="metadata" poster="videos/quickbooks/poster/T1.jpg" src="videos/quickbooks/km/T1.mp4"></video>
+          </div>
+          <p class="qbf-now" aria-live="polite"><b id="qbfT">Monthly tax return</b><span id="qbfS">Check the tax return before you file.</span></p>
+        </div>
+        <div class="qbf-side">
+          <div class="qbf-lang" role="group" aria-label="Voice language">
+            <button type="button" data-l="km" aria-pressed="true" lang="km">ភាសាខ្មែរ</button>
+            <button type="button" data-l="en" aria-pressed="false">English + Khmer captions</button>
+          </div>
+          <div class="qbf-grp"><h3>Tax</h3><div class="qbf-list" data-g="T"></div></div>
+          <div class="qbf-grp"><h3>Accounting</h3><div class="qbf-list" data-g="A"></div></div>
+          <div class="qbf-grp"><h3>Audit</h3><div class="qbf-list" data-g="D"></div></div>
+          <p class="qbf-note">Demo company with made-up figures. QuickBooks is a trademark of Intuit Inc.; F1 Finance is not affiliated with Intuit.</p>
+        </div>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var F=[["T1","Monthly tax return","Check the tax return before you file."],["T2","Input VAT","Input VAT from a supplier with no VAT number."],["T3","Withholding tax","Withholding tax: missed, or at the wrong rate."],["T4","GDT letter","The GDT letter has arrived."],
+             ["A1","Bank reconciliation","Bank reconciliation, in dollars and riel."],["A2","Riel on invoices","Riel on your invoices, at the wrong rate."],["A3","Payroll & NSSF","Payroll and NSSF."],["A4","Purchase list","Your purchase list doesn't match QuickBooks."],
+             ["D1","Tax-audit readiness","Ready for a tax audit?"],["D2","Statutory audit","Does your company need an audit?"],["D3","Journal testing","Test every manual journal."],["D4","Confirmations","Confirm your customer balances."]];
+      var v=document.getElementById('qbfV'), T=document.getElementById('qbfT'), S=document.getElementById('qbfS');
+      var lang='km', cur='T1';
+      function load(play){ v.poster='videos/quickbooks/poster/'+cur+'.jpg'; v.src='videos/quickbooks/'+lang+'/'+cur+'.mp4'; if(play){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } }
+      F.forEach(function(f){
+        var b=document.createElement('button'); b.type='button'; b.textContent=f[1]; b.dataset.id=f[0]; b.setAttribute('aria-pressed', f[0]===cur?'true':'false');
+        b.addEventListener('click',function(){ cur=f[0]; T.textContent=f[1]; S.textContent=f[2];
+          document.querySelectorAll('.qbf-list button').forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); }); load(true); });
+        document.querySelector('.qbf-list[data-g="'+f[0][0]+'"]').appendChild(b);
+      });
+      document.querySelectorAll('.qbf-lang button').forEach(function(b){ b.addEventListener('click',function(){
+        if(lang===b.dataset.l) return; var t=v.currentTime, playing=!v.paused; lang=b.dataset.l;
+        document.querySelectorAll('.qbf-lang button').forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
+        load(false); v.addEventListener('loadedmetadata',function h(){ v.removeEventListener('loadedmetadata',h); try{ v.currentTime=t; }catch(e){} if(playing){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } });
+      }); });
+    })();
+    </script>
+  </section>
 
   <section class="mmx" id="apps" aria-labelledby="mmxH">
     <div class="wrap">
