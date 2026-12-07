@@ -1197,7 +1197,7 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
       <div class="qbf-grid">
         <div>
           <div class="qbf-player">
-            <video id="qbfV" controls playsinline preload="metadata" poster="videos/quickbooks/poster/T1.jpg" src="videos/quickbooks/km/T1.mp4"></video>
+            <video id="qbfV" controls playsinline webkit-playsinline preload="metadata" poster="videos/quickbooks/poster/T1.jpg"><source id="qbfSrc" src="videos/quickbooks/km/T1.mp4" type="video/mp4"></video>
           </div>
           <p class="qbf-now" aria-live="polite"><b id="qbfT">Monthly tax return</b><span id="qbfS">Check the tax return before you file.</span></p>
         </div>
@@ -1220,7 +1220,9 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
              ["D1","Tax-audit readiness","Ready for a tax audit?"],["D2","Statutory audit","Does your company need an audit?"],["D3","Journal testing","Test every manual journal."],["D4","Confirmations","Confirm your customer balances."]];
       var v=document.getElementById('qbfV'), T=document.getElementById('qbfT'), S=document.getElementById('qbfS');
       var lang='km', cur='T1';
-      function load(play){ v.poster='videos/quickbooks/poster/'+cur+'.jpg'; v.src='videos/quickbooks/'+lang+'/'+cur+'.mp4'; if(play){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } }
+      function load(play){ v.pause(); v.poster='videos/quickbooks/poster/'+cur+'.jpg'; document.getElementById('qbfSrc').src='videos/quickbooks/'+lang+'/'+cur+'.mp4'; v.load(); if(play){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } }
+      // One film at a time: starting a QuickBooks film pauses the top demo video (phones load and play one video at a time)
+      v.addEventListener('play',function(){ var top=document.getElementById('v'); if(top&&!top.paused) top.pause(); });
       F.forEach(function(f){
         var b=document.createElement('button'); b.type='button'; b.textContent=f[1]; b.dataset.id=f[0]; b.setAttribute('aria-pressed', f[0]===cur?'true':'false');
         b.addEventListener('click',function(){ cur=f[0]; T.textContent=f[1]; S.textContent=f[2];
