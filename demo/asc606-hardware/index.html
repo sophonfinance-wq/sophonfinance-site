@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c3b43">
+<meta name="description" content="Interactive fictional demonstration of ASC 606 contract revenue allocation, hardware acceptance, subscription recognition, and inventory costing controls.">
+<title>ASC 606 + Hardware Cost Machine | F1 Finance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#102d33;--muted:#62777b;--teal:#0e9384;--teal-dark:#0a7167;--mint:#eaf7f5;--line:#dce9e7;--paper:#f7fbfa;--white:#fff;--amber:#986000;--amber-bg:#fff5df;--red:#a34438;--red-bg:#fff0ed;--green:#126a50;--green-bg:#eaf7f0;--head:'Jost','Segoe UI',sans-serif;--body:'Source Sans 3','Segoe UI',sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--body)}button,input,select{font:inherit}button{cursor:pointer}.top{background:#0c3b43;color:white;padding:14px 22px}.top-in{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{display:flex;align-items:center;gap:11px;font:600 15px/1 var(--head);letter-spacing:.1em;text-transform:uppercase}.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#5fd0c3,#0e9384);display:grid;place-items:center;color:#073d3a;font:700 18px var(--head)}.top a{color:#c7f2eb;text-decoration:none;font-size:14px}.wrap{max-width:1180px;margin:0 auto;padding:34px 22px 64px}.eyebrow{color:var(--teal-dark);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}h1,h2,h3{font-family:var(--head);margin:0}h1{font-weight:500;font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.025em;margin:7px 0 10px}.lede{max-width:800px;color:#4d6267;font-size:18px;margin:0}.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:25px;margin-bottom:22px}.demo-tag{white-space:nowrap;border:1px solid #b9d9d4;background:#f0fbf8;border-radius:999px;padding:8px 13px;color:#276b64;font:600 11px var(--head);letter-spacing:.08em;text-transform:uppercase}.notice{border:1px solid #efdfb4;background:#fffaf0;color:#71521a;border-radius:12px;padding:12px 15px;margin:22px 0;font-size:14px}.bar{display:flex;gap:5px;padding:5px;background:#e9f0ef;border:1px solid #dce8e6;border-radius:13px;width:max-content;max-width:100%;margin:24px 0 16px}.bar button{border:0;background:transparent;color:#577075;border-radius:9px;padding:9px 14px;font:600 13px var(--head)}.bar button[aria-selected="true"]{background:white;color:var(--ink);box-shadow:0 1px 4px #16343d1c}.grid{display:grid;grid-template-columns:minmax(270px, .85fr) minmax(0,1.55fr);gap:16px}.card{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 22px #193e4308}.card h2{font-size:19px;font-weight:600}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 19px;border-bottom:1px solid var(--line)}.card-body{padding:18px 19px}.micro{font-size:12px;color:var(--muted)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:5px}.field label{color:#496065;font-size:12px;font-weight:700}.field input,.field select{width:100%;min-height:41px;border:1px solid #cbdcda;border-radius:8px;padding:8px 10px;background:white;color:var(--ink)}.field input:focus,.field select:focus{outline:2px solid #7dd9cd;outline-offset:1px}.field-wide{grid-column:1/-1}.checkrow{display:flex;align-items:center;gap:9px;margin:15px 0 0;color:#40575c;font-size:13px}.checkrow input{width:17px;height:17px;accent-color:var(--teal)}.run{border:0;border-radius:9px;background:var(--teal);color:#fff;padding:11px 16px;font:700 13px var(--head);letter-spacing:.04em;margin-top:17px}.run:hover{background:var(--teal-dark)}.reset{border:1px solid var(--line);border-radius:9px;background:white;color:#4f686c;padding:10px 13px;font:600 12px var(--head)}.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.stat{border:1px solid var(--line);border-radius:12px;padding:13px 12px;background:#fcfefd}.stat label{display:block;color:var(--muted);font-size:11px;line-height:1.25;min-height:28px}.stat strong{display:block;font:600 21px/1.2 var(--head);margin-top:5px}.positive{color:var(--green)}.negative{color:var(--red)}.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:18px 0 9px}.section-title h3{font-size:15px;font-weight:600}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th{text-align:left;background:#f5f9f8;color:#5b7276;font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:700}td,th{padding:10px 12px;border-bottom:1px solid #e8efee}tr:last-child td{border-bottom:0}.num{text-align:right;font-variant-numeric:tabular-nums}.badge{display:inline-block;border-radius:999px;padding:4px 8px;font-size:10px;line-height:1.2;font-weight:700;letter-spacing:.03em;text-transform:uppercase}.ok{background:var(--green-bg);color:var(--green)}.warn{background:var(--amber-bg);color:var(--amber)}.alert{background:var(--red-bg);color:var(--red)}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.control{border:1px solid var(--line);border-radius:10px;padding:10px 11px;display:flex;gap:10px;align-items:flex-start}.control b{display:block;font-size:12px}.control span{display:block;color:var(--muted);font-size:11px;margin-top:2px}.ledger{font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;background:#102d33;color:#daf0ec;padding:12px;border-radius:10px;overflow:auto;white-space:pre}.sources{display:flex;flex-wrap:wrap;gap:7px}.source{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:#466267;background:#fbfefd}.foot{color:#718388;font-size:12px;margin-top:18px}.panel[hidden]{display:none}.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.step{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fcfefd}.step .n{font:600 11px var(--head);color:var(--teal)}.step b{display:block;font:600 13px var(--head);margin:5px 0 3px}.step p{font-size:11px;color:var(--muted);margin:0}.callout{margin-top:13px;padding:12px 14px;border-radius:10px;background:var(--mint);font-size:13px;color:#315f5a}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pill{color:#577075;font-size:11px}@media(max-width:820px){.hero{display:block}.demo-tag{display:inline-block;margin-top:14px}.grid{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,1fr)}.step:last-child{grid-column:1/-1}.stat-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.wrap{padding:25px 14px 45px}.top{padding:12px 14px}.lede{font-size:16px}.bar{width:100%;overflow:auto}.bar button{white-space:nowrap;padding:9px 11px}.fields{grid-template-columns:1fr 1fr}.card-body{padding:15px}.card-head{padding:14px 15px}.two{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.stat strong{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><div class="brand"><span class="mark">F1</span><span>F1 Finance · Accounting Machine</span></div><a href="../../index.html#services">← Back to F1 Finance</a></div></header>
+<main class="wrap">
+  <div class="hero"><div><div class="eyebrow">Revenue · inventory · audit trail</div><h1>ASC 606 + Hardware Cost Machine</h1><p class="lede">Follow a mixed hardware, subscription, and setup contract from signed terms to revenue, COGS, inventory, and review-ready evidence.</p></div><span class="demo-tag">Interactive demo · fictional data</span></div>
+  <div class="notice"><b>Illustrative workflow only.</b> This demo uses fictional records and simplified assumptions. It does not determine an accounting conclusion or replace contract review, company policy, or approval by a qualified accountant.</div>
+  <div class="bar" role="tablist" aria-label="Demo views"><button id="tab-workflow" role="tab" aria-selected="true" aria-controls="view-workflow">Contract workbench</button><button id="tab-controls" role="tab" aria-selected="false" aria-controls="view-controls">Control design</button><button id="tab-sources" role="tab" aria-selected="false" aria-controls="view-sources">Evidence map</button></div>
+  <section class="panel" id="view-workflow" role="tabpanel" aria-labelledby="tab-workflow">
+    <div class="grid">
+      <article class="card"><div class="card-head"><h2>Contract inputs</h2><span class="badge ok">Sample · C-1042</span></div><div class="card-body">
+        <div class="fields">
+          <div class="field"><label for="price">Transaction price (USD)</label><input id="price" type="number" min="0" step="1000" value="225000"></div>
+          <div class="field"><label for="units">Hardware units</label><input id="units" type="number" min="1" step="1" value="10"></div>
+          <div class="field"><label for="hardwareSsp">Hardware SSP (USD)</label><input id="hardwareSsp" type="number" min="0" step="1000" value="180000"></div>
+          <div class="field"><label for="subSsp">12-month subscription SSP</label><input id="subSsp" type="number" min="0" step="1000" value="45000"></div>
+          <div class="field"><label for="serviceSsp">Setup service SSP</label><input id="serviceSsp" type="number" min="0" step="1000" value="25000"></div>
+          <div class="field"><label for="months">Subscription months delivered</label><input id="months" type="number" min="0" max="12" step="1" value="2"></div>
+          <div class="field"><label for="shipped">Hardware units shipped</label><input id="shipped" type="number" min="0" step="1" value="10"></div>
+          <div class="field"><label for="servicePct">Setup service complete (%)</label><input id="servicePct" type="number" min="0" max="100" step="5" value="100"></div>
+          <div class="field"><label for="stdCost">Standard build cost per unit</label><input id="stdCost" type="number" min="0" step="100" value="10000"></div>
+          <div class="field"><label for="actualCost">Actual build cost per unit</label><input id="actualCost" type="number" min="0" step="100" value="9800"></div>
+        </div>
+        <label class="checkrow"><input id="acceptance" type="checkbox" checked> Customer acceptance / control-transfer evidence is on file</label>
+        <button id="run" class="run" type="button">Recalculate contract</button> <button id="reset" class="reset" type="button">Reset sample</button>
+        <p class="foot">Model date: October 31, 2026 · Invoice billed in full · USD · no tax or financing component modeled.</p>
+      </div></article>
+      <article class="card"><div class="card-head"><h2>Review dashboard</h2><span class="micro" id="runStatus">Ready to calculate</span></div><div class="card-body">
+        <div class="stat-grid">
+          <div class="stat"><label>Allocated hardware consideration</label><strong id="outHardware">—</strong></div>
+          <div class="stat"><label>Revenue recognized to date</label><strong id="outRevenue">—</strong></div>
+          <div class="stat"><label>Remaining contract liability*</label><strong id="outLiability">—</strong></div>
+          <div class="stat"><label>Ending finished goods</label><strong id="outEnding">—</strong></div>
+        </div>
+        <div class="section-title"><h3>Relative SSP allocation &amp; recognition</h3><span class="pill">ASC 606 five-step illustration</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Performance obligation</th><th>Pattern</th><th class="num">Allocated</th><th class="num">Recognized</th><th class="num">Remaining</th></tr></thead><tbody id="allocationRows"></tbody></table></div>
+        <div class="section-title"><h3>Hardware cost roll-forward</h3><span class="pill">Finished goods only</span></div>
+        <div class="table-wrap"><table><thead><tr><th>Movement</th><th class="num">Units</th><th class="num">Value</th></tr></thead><tbody id="inventoryRows"></tbody></table></div>
+        <div class="section-title"><h3>Illustrative posting preview</h3><span class="micro">Review before posting</span></div><pre class="ledger" id="journal">Run the workbench to generate the sample posting preview.</pre>
+        <div class="foot">*Billing less cumulative recognized revenue, assuming the full contract invoice has been billed and no cash/refund or contract modification is modeled. Revenue requires the applicable transfer/over-time evidence.</div>
+      </div></article>
+    </div>
+  </section>
+  <section class="panel" id="view-controls" role="tabpanel" aria-labelledby="tab-controls" hidden>
+    <article class="card"><div class="card-head"><h2>How the workflow supports controlled automation</h2><span class="badge warn">Human approval required</span></div><div class="card-body">
+      <div class="flow">
+        <div class="step"><span class="n">01 · IDENTIFY</span><b>Contract and change orders</b><p>Capture customer, enforceable terms, distinct promises, term, renewal, cancellation, and approved amendments.</p></div>
+        <div class="step"><span class="n">02 · ASSESS</span><b>Performance obligations</b><p>Compare hardware, hosted subscription, and setup tasks for distinctness; route bundled or unclear terms to accounting.</p></div>
+        <div class="step"><span class="n">03 · MEASURE</span><b>Transaction price</b><p>Collect fixed/variable consideration, credits, rebates, and constraints with linked source evidence.</p></div>
+        <div class="step"><span class="n">04 · ALLOCATE</span><b>Relative standalone prices</b><p>Recalculate allocation by relative SSP, flag stale or missing SSP support, and preserve approved overrides.</p></div>
+        <div class="step"><span class="n">05 · RECOGNIZE</span><b>Events and schedules</b><p>Use acceptance/transfer evidence for hardware, service-period schedules for subscriptions, and milestone evidence for setup.</p></div>
+      </div>
+      <div class="two" style="margin-top:16px"><div><div class="section-title"><h3>Revenue control checks</h3></div><div class="controls">
+        <div class="control"><span class="badge ok">01</span><div><b>Allocation foots to contract price</b><span>Detect rounding or missing obligation amounts.</span></div></div>
+        <div class="control"><span class="badge ok">02</span><div><b>Recognition follows evidence</b><span>Flag shipment without acceptance where acceptance governs transfer.</span></div></div>
+        <div class="control"><span class="badge ok">03</span><div><b>Subscription period is bounded</b><span>Prevent recognition beyond the contracted service term.</span></div></div>
+        <div class="control"><span class="badge ok">04</span><div><b>Billings reconcile to contract balances</b><span>Separate unbilled earned amounts from advance billings.</span></div></div>
+      </div></div><div><div class="section-title"><h3>Hardware and inventory controls</h3></div><div class="controls">
+        <div class="control"><span class="badge ok">01</span><div><b>Unit movement reconciles</b><span>Built units less accepted transfers equals ending finished goods.</span></div></div>
+        <div class="control"><span class="badge ok">02</span><div><b>COGS uses transferred units</b><span>Keep inventory on hand until the documented transfer criterion is met.</span></div></div>
+        <div class="control"><span class="badge ok">03</span><div><b>Actual versus standard cost</b><span>Quantify the illustrative build-cost variance for review.</span></div></div>
+        <div class="control"><span class="badge warn">04</span><div><b>WIP, reserves, and obsolescence</b><span>Connect BOM, labor, overhead, scrap, aging, and valuation evidence before production use.</span></div></div>
+      </div></div></div>
+      <div class="callout"><b>Safe automation pattern:</b> extract and reconcile → show exceptions and source links → prepare a proposed schedule or journal entry → require the accounting owner to approve. No contract conclusion, invoice, or ledger posting is automatically finalized here.</div>
+    </div></article>
+  </section>
+  <section class="panel" id="view-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+    <div class="two">
+      <article class="card"><div class="card-head"><h2>Evidence expected in a real workflow</h2><span class="badge warn">Fictional sample set</span></div><div class="card-body"><div class="sources">
+        <span class="source">Executed customer contract C-1042</span><span class="source">Approved discount schedule</span><span class="source">SSP policy and price list</span><span class="source">Hardware shipment record</span><span class="source">Customer acceptance certificate</span><span class="source">Subscription activation log</span><span class="source">Setup completion checklist</span><span class="source">BOM and labor routing</span><span class="source">Inventory subledger</span><span class="source">General ledger trial balance</span>
+      </div><p class="foot">These are evidence labels for the fictional scenario, not downloadable source documents. A production workflow should retain file IDs, page/row references, timestamps, and reviewer sign-off.</p></div></article>
+      <article class="card"><div class="card-head"><h2>Exceptions this prototype should surface</h2><span class="badge alert">Not a policy engine</span></div><div class="card-body"><ul style="margin:0;padding-left:19px;color:#496065;font-size:14px"><li>Missing executed terms, unsigned change orders, or conflicting contract dates.</li><li>Unapproved SSP assumptions, material discounts, variable consideration, or contract modifications.</li><li>Shipping, title, acceptance, or customer-control clauses that do not align.</li><li>Subscription start/stop events, renewals, service credits, cancellations, and outages.</li><li>Setup activities that may not be distinct from the hardware or hosted service.</li><li>Inventory quantity mismatches, incomplete BOM cost, abnormal scrap, reserves, and capitalization questions.</li><li>Unreconciled revenue schedules, manual overrides, or entries outside the approved close window.</li></ul><div class="callout">Accounting conclusions depend on actual contract wording, facts, and company policy. Escalate judgment areas to the controller and auditors.</div></div></article>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  'use strict';
+  var ids=['tab-workflow','tab-controls','tab-sources'];
+  ids.forEach(function(id){document.getElementById(id).addEventListener('click',function(){ids.forEach(function(other){var active=other===id;document.getElementById(other).setAttribute('aria-selected',String(active));document.getElementById(other.replace('tab-','view-')).hidden=!active;});});});
+  var fields=['price','units','hardwareSsp','subSsp','serviceSsp','months','shipped','servicePct','stdCost','actualCost'];
+  function n(id){var x=Number(document.getElementById(id).value);return Number.isFinite(x)?x:0;}
+  function money(v){return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(v||0);}
+  function set(id,v){document.getElementById(id).textContent=v;}
+  function calculate(){
+    var price=n('price'),units=Math.max(1,n('units')),shipped=Math.max(0,n('shipped')),months=Math.min(12,Math.max(0,n('months'))),servicePct=Math.min(100,Math.max(0,n('servicePct')))/100,accept=document.getElementById('acceptance').checked;
+    var requestedShipped=shipped;shipped=Math.min(shipped,units);
+    var ssp=[n('hardwareSsp'),n('subSsp'),n('serviceSsp')],totalSsp=ssp.reduce(function(a,b){return a+b;},0),alloc=totalSsp>0?ssp.map(function(v){return price*v/totalSsp;}):[0,0,0];
+    var hardware=accept?alloc[0]*shipped/units:0, subscription=alloc[1]*months/12, service=alloc[2]*servicePct,recognized=hardware+subscription+service,liability=Math.max(0,price-recognized),earnedUnbilled=Math.max(0,recognized-price);
+    var std=n('stdCost'),actual=n('actualCost'),recognizedUnits=accept?shipped:0,built=units,ending=Math.max(0,built-recognizedUnits),cogs=recognizedUnits*actual,endingValue=ending*actual,variance=(std-actual)*built;
+    set('outHardware',money(alloc[0]));set('outRevenue',money(recognized));set('outLiability',money(liability));set('outEnding',ending+' units');
+    var names=['Hardware','12-month subscription','Setup service'],patterns=['Point in time · customer control','Over time · monthly ratable','When setup is completed*'],recognizedValues=[hardware,subscription,service];
+    document.getElementById('allocationRows').innerHTML=names.map(function(name,i){return '<tr><td><b>'+name+'</b></td><td>'+patterns[i]+'</td><td class="num">'+money(alloc[i])+'</td><td class="num">'+money(recognizedValues[i])+'</td><td class="num">'+money(Math.max(0,alloc[i]-recognizedValues[i]))+'</td></tr>';}).join('')+'<tr><td colspan="2"><b>Total</b></td><td class="num"><b>'+money(alloc.reduce(function(a,b){return a+b;},0))+'</b></td><td class="num"><b>'+money(recognized)+'</b></td><td class="num"><b>'+money(Math.max(0,price-recognized))+'</b></td></tr>';
+    document.getElementById('inventoryRows').innerHTML='<tr><td>Finished goods available (fictional build)</td><td class="num">'+built+'</td><td class="num">'+money(built*actual)+'</td></tr><tr><td>Transferred / accepted · COGS</td><td class="num">('+recognizedUnits+')</td><td class="num">('+money(cogs)+')</td></tr><tr><td><b>Ending finished goods</b></td><td class="num"><b>'+ending+'</b></td><td class="num"><b>'+money(endingValue)+'</b></td></tr><tr><td>Build cost variance vs standard</td><td class="num">—</td><td class="num" class="'+(variance>=0?'positive':'negative')+'">'+money(variance)+(variance>=0?' favorable':' unfavorable')+'</td></tr>';
+    var lines=['ILLUSTRATIVE — route for approval before posting','Contract consideration allocated: '+money(price),'','Dr Accounts receivable / cash     '+money(price),'    Cr Contract liability / deferred revenue     '+money(price)];
+    if(recognized>0){lines.push('','Dr Contract liability                '+money(Math.min(recognized,price)));if(earnedUnbilled>0)lines.push('Dr Contract asset                    '+money(earnedUnbilled));lines.push('    Cr Revenue recognized                 '+money(recognized));}
+    if(cogs>0){lines.push('','Dr Cost of goods sold               '+money(cogs),'    Cr Finished goods inventory          '+money(cogs));}
+    if(earnedUnbilled>0)lines.push('','Review: revenue exceeds billing by '+money(earnedUnbilled)+'; assess contract asset / receivable presentation.');
+    lines.push('','Inventory cost variance vs standard: '+money(variance)+(variance>=0?' favorable':' unfavorable')+' (review account and disposition).');
+    document.getElementById('journal').textContent=lines.join('\n');
+    var alerts=[];
+    if(totalSsp<=0)alerts.push('SSP total is zero; allocation unavailable.');
+    if(requestedShipped>units)alerts.push('Shipped units exceed contracted units; the calculation is capped at contracted units.');
+    if(shipped>0&&!accept)alerts.push('Shipment present but acceptance evidence is unchecked; hardware revenue and COGS held at zero in this scenario.');
+    if(actual===0)alerts.push('Actual build cost is zero; validate source cost before relying on COGS.');
+    if(servicePct>0&&servicePct<1)alerts.push('Setup is incomplete; confirm the appropriate recognition pattern and progress measure.');
+    if(alloc.reduce(function(a,b){return a+b;},0)!==price&&price>0)alerts.push('Check allocation rounding against transaction price.');
+    var status=document.getElementById('runStatus');status.innerHTML=alerts.length?'<span class="badge warn">'+alerts.length+' review item'+(alerts.length===1?'':'s')+'</span> <span class="micro">'+alerts.join(' ')+'</span>':'<span class="badge ok">Reconciled · reviewer sign-off pending</span>';
+  }
+  var defaults={price:225000,units:10,hardwareSsp:180000,subSsp:45000,serviceSsp:25000,months:2,shipped:10,servicePct:100,stdCost:10000,actualCost:9800};
+  document.getElementById('run').addEventListener('click',calculate);
+  document.getElementById('reset').addEventListener('click',function(){fields.forEach(function(id){document.getElementById(id).value=defaults[id];});document.getElementById('acceptance').checked=true;calculate();});
+  document.getElementById('acceptance').addEventListener('change',calculate);
+  fields.forEach(function(id){document.getElementById(id).addEventListener('change',calculate);});
+  calculate();
+})();
+</script>
+</body>
+</html>
+
