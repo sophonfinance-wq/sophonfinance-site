@@ -1,0 +1,12 @@
+{
+  "name": "Find Jobs Fast · រកការងារលឿន",
+  "short_name": "រកការងារលឿន",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff7f2",
+  "theme_color": "#C8102E",
+  "icons": [
+    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

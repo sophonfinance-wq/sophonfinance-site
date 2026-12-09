@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Find Jobs Fast · រកការងារលឿន</title>
+<meta name="description" content="រកការងារលឿន — ចុះឈ្មោះរកការងារ ងាយៗ លើទូរស័ព្ទ។ Find Jobs Fast: register for jobs in Cambodia in 2 minutes.">
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C8102E;--red2:#9e0b23;--yel:#FFC20E;--ink:#1c1c1c;--mut:#666;--bg:#fff7f2;--line:#eadfd8}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Kantumruy Pro','Khmer UI','Leelawadee UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{background:var(--red);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.top img{height:38px;display:block}
+.lang{background:#fff2;border:1px solid #fff6;border-radius:20px;padding:6px 12px;color:#fff;font-weight:700}
+main{max-width:560px;margin:0 auto;padding:0 14px 110px}
+.hero{background:linear-gradient(160deg,var(--red),var(--red2));color:#fff;margin:0 -14px;padding:22px 18px 26px;text-align:center}
+.hero h1{font-size:30px;line-height:1.3;color:var(--yel)}
+.hero p{margin-top:6px;opacity:.95}
+.big{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:18px;padding:18px;margin-top:14px;font-size:20px;font-weight:700;text-align:left;cursor:pointer;box-shadow:0 6px 16px -8px #0005}
+.big .ic{font-size:34px;line-height:1}
+.big small{display:block;font-size:14px;font-weight:400;opacity:.85}
+.b1{background:var(--yel);color:#5a0410}.b2{background:#fff;color:var(--red)}.b3{background:#fff;color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+h2{font-size:22px;margin:18px 0 6px}
+.mut{color:var(--mut);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.cat{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 4px;text-align:center;cursor:pointer;font-size:14px;font-weight:600;min-height:88px}
+.cat span{display:block;font-size:30px;margin-bottom:2px}
+.cat.on{border-color:var(--red);background:#fff0ef;color:var(--red)}
+label{display:block;font-weight:700;margin-top:14px}
+label .opt{font-weight:400;color:var(--mut);font-size:14px}
+input,select,textarea{width:100%;margin-top:6px;padding:14px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:18px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:30px;padding:10px 16px;cursor:pointer;font-weight:600}
+.chip.on{border-color:var(--red);background:var(--red);color:#fff}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:16px}
+.chk input{width:26px;height:26px;margin:2px 0 0;flex:none}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:6}
+.bar .w{max-width:560px;margin:0 auto;display:flex;gap:10px;width:100%}
+.btn{flex:1;border:0;border-radius:14px;padding:16px;font-size:19px;font-weight:700;cursor:pointer}
+.go{background:var(--red);color:#fff}.go:disabled{opacity:.45}
+.back{background:#f1e9e4;color:var(--ink);flex:0 0 32%}
+.steps{display:flex;gap:6px;margin-top:14px}.steps i{flex:1;height:6px;border-radius:4px;background:#ead9d0}.steps i.on{background:var(--red)}
+.err{color:var(--red);font-size:15px;margin-top:6px;display:none}
+.job{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.job h3{font-size:19px;display:flex;gap:8px;align-items:center}
+.job .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:15px}
+.job .pay{color:#0a7a3a;font-weight:700}
+.job .btn{margin-top:10px;width:100%}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:6px 0 2px;-webkit-overflow-scrolling:touch}
+.filters .chip{white-space:nowrap}
+.empty{text-align:center;padding:26px 10px;color:var(--mut)}
+.cv{background:#fff;border:2px dashed var(--yel);border-radius:16px;padding:16px;margin-top:14px}
+.cv h3{color:var(--red)}
+.cv dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px;font-size:16px}.cv dt{color:var(--mut)}
+.ok{font-size:64px;text-align:center;margin-top:20px}
+.contact{display:flex;gap:10px;margin-top:12px}
+.contact a{flex:1;text-align:center;text-decoration:none;border-radius:14px;padding:14px;font-weight:700;color:#fff}
+.tg{background:#229ED9}.wa{background:#25D366}.call{background:var(--ink)}
+.tips li{margin:8px 0 0 20px}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:28px}
+.hide{display:none!important}
+.office{width:100%;border-radius:16px;display:block;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="top"><img src="assets/logo-white.png" alt="Find Jobs Fast"><button class="lang" id="langBtn">English</button></div>
+<main id="app"></main>
+<div class="bar hide" id="bar"><div class="w"><button class="btn back" id="backBtn"></button><button class="btn go" id="nextBtn"></button></div></div>
+
+<script>
+const SB='https://gqjbsqkjhgwzgoouqsux.supabase.co', KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdxamJzcWtqaGd3emdvb3Vxc3V4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MjI1ODcsImV4cCI6MjExMjM5ODU4N30.2argGV5peQUwdPIzdqxIgkCWvDIVI-6ipnHMtzYQX54';
+const PHONE='+855 15 216 917', TG='https://t.me/+85515216917', WA='https://wa.me/85515216917', TEL='tel:+85515216917';
+const CATS=[['factory','🏭','រោងចក្រ','Factory'],['security','🛡️','សន្តិសុខ','Security'],['driver','🚚','អ្នកបើកបរ','Driver'],['cleaner','🧹','អ្នកសម្អាត','Cleaner'],['sales','🛍️','អ្នកលក់','Sales / Shop'],['restaurant','🍜','ភោជនីយដ្ឋាន','Restaurant'],['construction','🏗️','សំណង់','Construction'],['office','💼','ការិយាល័យ','Office'],['airport','✈️','អាកាសយានដ្ឋាន','Airport'],['hotel','🏨','សណ្ឋាគារ','Hotel'],['warehouse','📦','ឃ្លាំង / ដឹកជញ្ជូន','Warehouse / Delivery'],['other','➕','ផ្សេងៗ','Other']];
+const PROV=[['Phnom Penh','ភ្នំពេញ'],['Kandal','កណ្ដាល'],['Kampong Speu','កំពង់ស្ពឺ'],['Takeo','តាកែវ'],['Prey Veng','ព្រៃវែង'],['Svay Rieng','ស្វាយរៀង'],['Kampong Cham','កំពង់ចាម'],['Tbong Khmum','ត្បូងឃ្មុំ'],['Kampong Chhnang','កំពង់ឆ្នាំង'],['Kampong Thom','កំពង់ធំ'],['Siem Reap','សៀមរាប'],['Battambang','បាត់ដំបង'],['Banteay Meanchey','បន្ទាយមានជ័យ'],['Pursat','ពោធិ៍សាត់'],['Kampot','កំពត'],['Kep','កែប'],['Preah Sihanouk','ព្រះសីហនុ'],['Koh Kong','កោះកុង'],['Kratie','ក្រចេះ'],['Stung Treng','ស្ទឹងត្រែង'],['Ratanakiri','រតនគិរី'],['Mondulkiri','មណ្ឌលគិរី'],['Preah Vihear','ព្រះវិហារ'],['Oddar Meanchey','ឧត្តរមានជ័យ'],['Pailin','ប៉ៃលិន']];
+const OPT={exp:[['none','គ្មាន','None'],['lt1','តិចជាង ១ ឆ្នាំ','Under 1 year'],['1-3','១ ដល់ ៣ ឆ្នាំ','1–3 years'],['3+','លើស ៣ ឆ្នាំ','Over 3 years']],
+edu:[['primary','បឋមសិក្សា','Primary'],['lower','អនុវិទ្យាល័យ','Lower secondary'],['high','វិទ្យាល័យ','High school'],['uni','សាកលវិទ្យាល័យ','University']],
+start:[['now','ភ្លាមៗ','Right away'],['1w','ក្នុង ១ សប្ដាហ៍','Within 1 week'],['1m','ក្នុង ១ ខែ','Within 1 month']],
+gender:[['f','ស្រី','Female'],['m','ប្រុស','Male']]};
+const T={
+hero:['រកការងារលឿន','Find Jobs Fast'],heroSub:['ចុះឈ្មោះតែ ២ នាទី។ មិនចាំបាច់មាន CV ទេ — យើងធ្វើ CV ជូន ហើយជួយដាក់ពាក្យការងារ។','Register in 2 minutes. No CV needed — we make your CV and help you apply.'],
+wantJob:['ខ្ញុំចង់រកការងារ','I want a job'],wantJobS:['ចុះឈ្មោះ ងាយៗ','Quick sign-up'],seeJobs:['មើលការងារ','See jobs'],seeJobsS:['ការងារថ្មីៗ','New jobs'],
+hire:['ខ្ញុំចង់ជួលបុគ្គលិក','I want to hire staff'],hireS:['សម្រាប់ក្រុមហ៊ុន','For companies'],
+askUs:['សួរយើងផ្ទាល់','Ask us directly'],call:['ហៅទូរស័ព្ទ','Call'],
+tipsT:['គន្លឹះសម្ភាសន៍','Interview tips'],tips:[['ពាក់សម្លៀកបំពាក់ស្អាត និងសមរម្យ','Wear clean, neat clothes'],['មកដល់មុនម៉ោង ១០ នាទី','Arrive 10 minutes early'],['យកអត្តសញ្ញាណប័ណ្ណ និង CV មកជាមួយ','Bring your ID card and CV'],['និយាយឲ្យច្បាស់ ហើយញញឹម','Speak clearly and smile']],
+s1:['តើអ្នកចង់ធ្វើការអ្វី?','What work do you want?'],s1h:['ជ្រើសរើសបានច្រើន','You can choose more than one'],
+s2:['ព័ត៌មានរបស់អ្នក','About you'],name:['ឈ្មោះពេញ','Full name'],phone:['លេខទូរស័ព្ទ','Phone number'],tgL:['Telegram','Telegram'],optional:['(មិនចាំបាច់)','(optional)'],
+age:['អាយុ','Age'],gender:['ភេទ','Gender'],prov:['រស់នៅខេត្ត/ក្រុង','Province you live in'],dist:['ស្រុក/ខណ្ឌ','District'],
+s3:['បទពិសោធន៍ និង ការសិក្សា','Experience & school'],exp:['បទពិសោធន៍ការងារ','Work experience'],edu:['ការសិក្សា','School level'],start:['អាចចាប់ផ្ដើមធ្វើការ','Can start work'],
+note:['ចង់ប្រាប់អ្វីបន្ថែម','Anything else to tell us'],
+consent:['ខ្ញុំយល់ព្រមឲ្យ រកការងារលឿន ទាក់ទងខ្ញុំ និងចែករំលែកព័ត៌មានខ្ញុំជាមួយក្រុមហ៊ុនដែលកំពុងជ្រើសរើសបុគ្គលិក។','I agree that Find Jobs Fast can contact me and share my details with companies that are hiring.'],
+next:['បន្ទាប់','Next'],back:['ថយក្រោយ','Back'],send:['ផ្ញើ','Send'],home:['ទំព័រដើម','Home'],sending:['កំពុងផ្ញើ...','Sending...'],
+errCat:['សូមជ្រើសរើសការងារយ៉ាងហោចណាស់ ១','Please pick at least 1 type of work'],errName:['សូមសរសេរឈ្មោះ','Please write your name'],errPhone:['លេខទូរស័ព្ទមិនត្រឹមត្រូវ','Phone number looks wrong'],errProv:['សូមជ្រើសរើសខេត្ត','Please choose a province'],errConsent:['សូមធីកយល់ព្រម','Please tick to agree'],errNet:['មិនអាចផ្ញើបាន។ សូមពិនិត្យអ៊ីនធឺណិត ហើយសាកម្ដងទៀត ឬ ផ្ញើតាម Telegram។','Could not send. Check your internet and try again, or message us on Telegram.'],
+thanks:['អរគុណ!','Thank you!'],thanksS:['យើងបានទទួលព័ត៌មានរបស់អ្នកហើយ។ ក្រុមការងាររបស់យើងនឹងទាក់ទងអ្នកឆាប់ៗ។','We got your details. Our team will contact you soon.'],
+yourCv:['CV របស់អ្នក','Your CV'],wants:['ចង់ធ្វើការ','Wants to work as'],lives:['រស់នៅ','Lives in'],
+jobsT:['ការងារថ្មីៗ','New jobs'],all:['ទាំងអស់','All'],people:['ត្រូវការ','Needs'],ppl:['នាក់','people'],
+apply:['ដាក់ពាក្យ','Apply'],applied:['បានដាក់ពាក្យ ✓','Applied ✓'],noJobs:['ការងារថ្មីនឹងមកដល់ឆាប់ៗ។ ចុះឈ្មោះឥឡូវនេះ ហើយយើងនឹងទាក់ទងអ្នកពេលមានការងារសមស្រប។','New jobs are coming soon. Register now and we will contact you when a good job comes.'],
+needProfile:['សូមចុះឈ្មោះជាមុនសិន ដើម្បីដាក់ពាក្យ','Please register first to apply'],appliedMsg:['បានដាក់ពាក្យហើយ! យើងនឹងទាក់ទងអ្នក។','Applied! We will contact you.'],
+hireT:['ជួលបុគ្គលិក','Hire staff'],hireSub:['ប្រាប់យើងពីការងារ យើងនឹងរកបេក្ខជនដែលសមស្របជូន។','Tell us about the job and we will send you good candidates.'],
+company:['ឈ្មោះក្រុមហ៊ុន','Company name'],contact:['ឈ្មោះអ្នកទំនាក់ទំនង','Contact person'],jobTitle:['ការងារ / មុខតំណែង','Job / position'],cat:['ប្រភេទការងារ','Type of work'],
+positions:['ត្រូវការប៉ុន្មាននាក់','How many people'],salary:['ប្រាក់ខែ','Salary'],location:['ទីតាំងការងារ','Work location'],details:['ព័ត៌មានបន្ថែម','More details'],
+hireThanks:['អរគុណ! យើងនឹងទាក់ទងលោកអ្នកឆាប់ៗ។','Thank you! We will contact you soon.'],editProfile:['កែព័ត៌មាន','Edit my details'],
+footer:['រកការងារលឿន · ដំណើរការដោយ F1 Finance · ភ្នំពេញ','Find Jobs Fast · run by F1 Finance · Phnom Penh']};
+let L=localStorage.getItem('fjf_lang')||'km';const t=k=>T[k][L==='km'?0:1];const o=a=>a[L==='km'?1:2];
+const cat=id=>CATS.find(c=>c[0]===id)||CATS[11];const catName=c=>L==='km'?c[2]:c[3];const prov=v=>{const p=PROV.find(x=>x[0]===v);return p?(L==='km'?p[1]:p[0]):v||''};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let P=JSON.parse(localStorage.getItem('fjf_profile')||'null'), D={job_types:[],...(P||{})}, step=1, view='home', jobs=[], jf='all';
+const applied=new Set(JSON.parse(localStorage.getItem('fjf_applied')||'[]'));
+const $=s=>document.querySelector(s), app=$('#app'), bar=$('#bar');
+async function api(path,opt={}){const r=await fetch(SB+'/rest/v1/'+path,{...opt,headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal',...(opt.headers||{})}});if(!r.ok)throw new Error(await r.text());const tx=await r.text();return tx?JSON.parse(tx):null}
+function contactBox(){return `<div class="card"><b>${t('askUs')}</b><div class="mut">${PHONE}</div><div class="contact"><a class="tg" href="${TG}">Telegram</a><a class="wa" href="${WA}">WhatsApp</a><a class="call" href="${TEL}">${t('call')}</a></div></div>`}
+function cvCard(p){return `<div class="cv"><h3>📄 ${t('yourCv')}</h3><dl><dt>${t('name')}</dt><dd><b>${esc(p.full_name)}</b></dd><dt>${t('phone')}</dt><dd>${esc(p.phone)}</dd>${p.age?`<dt>${t('age')}</dt><dd>${esc(p.age)}</dd>`:''}<dt>${t('lives')}</dt><dd>${esc(prov(p.province))}${p.district?', '+esc(p.district):''}</dd><dt>${t('wants')}</dt><dd>${(p.job_types||[]).map(id=>cat(id)[1]+' '+catName(cat(id))).join(', ')}</dd>${p.experience?`<dt>${t('exp')}</dt><dd>${o(OPT.exp.find(x=>x[0]===p.experience))}</dd>`:''}${p.education?`<dt>${t('edu')}</dt><dd>${o(OPT.edu.find(x=>x[0]===p.education))}</dd>`:''}</dl></div>`}
+function setBar(back,next,nextLabel){if(!next){bar.classList.add('hide');return}bar.classList.remove('hide');$('#backBtn').textContent=t('back');$('#backBtn').onclick=back;$('#nextBtn').textContent=nextLabel||t('next');$('#nextBtn').disabled=false;$('#nextBtn').onclick=next}
+function go(v){view=v;window.scrollTo(0,0);render();history.pushState({v},'')}
+window.onpopstate=e=>{view=(e.state&&e.state.v)||'home';render()};
+function home(){setBar();app.innerHTML=`<section class="hero"><h1>${t('hero')}</h1><p>${t('heroSub')}</p>
+<button class="big b1" onclick="startReg()"><span class="ic">🙋</span><span>${t('wantJob')}<small>${t('wantJobS')}</small></span></button>
+<button class="big b2" onclick="go('jobs')"><span class="ic">🔎</span><span>${t('seeJobs')}<small>${t('seeJobsS')}</small></span></button>
+<button class="big b3" onclick="go('hire')"><span class="ic">🏢</span><span>${t('hire')}<small>${t('hireS')}</small></span></button></section>
+${P?cvCard(P)+`<button class="btn back" style="width:100%;margin-top:10px" onclick="startReg()">✏️ ${t('editProfile')}</button>`:''}
+<img class="office" src="assets/office.jpg" alt="" loading="lazy">
+${contactBox()}<div class="card"><b>💡 ${t('tipsT')}</b><ul class="tips">${T.tips.map(x=>`<li>${x[L==='km'?0:1]}</li>`).join('')}</ul></div><footer>${t('footer')}</footer>`}
+function startReg(){step=1;D={job_types:[],...(P||{})};D.job_types=[...(D.job_types||[])];go('reg')}
+const chips=(key,list)=>`<div class="chips">${list.map(x=>`<button type="button" class="chip ${D[key]===x[0]?'on':''}" onclick="D['${key}']='${x[0]}';render()">${o(x)}</button>`).join('')}</div>`;
+function reg(){const st=`<div class="steps">${[1,2,3].map(i=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div>`;
+if(step===1){app.innerHTML=st+`<h2>${t('s1')}</h2><div class="mut">${t('s1h')}</div><div class="grid">${CATS.map(c=>`<div class="cat ${D.job_types.includes(c[0])?'on':''}" onclick="togCat('${c[0]}')"><span>${c[1]}</span>${catName(c)}</div>`).join('')}</div><div class="err" id="e">${t('errCat')}</div>`;
+setBar(()=>go('home'),()=>{if(!D.job_types.length){$('#e').style.display='block';return}step=2;render();scrollTo(0,0)})}
+if(step===2){app.innerHTML=st+`<h2>${t('s2')}</h2>
+<label>${t('name')}<input id="f_name" autocomplete="name" value="${esc(D.full_name||'')}"></label>
+<label>${t('phone')}<input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="012 345 678" value="${esc(D.phone||'')}"></label>
+<label>${t('tgL')} <span class="opt">${t('optional')}</span><input id="f_tg" placeholder="@username" value="${esc(D.telegram||'')}"></label>
+<label>${t('age')} <span class="opt">${t('optional')}</span><input id="f_age" type="number" inputmode="numeric" min="15" max="80" value="${esc(D.age||'')}"></label>
+<label>${t('gender')} <span class="opt">${t('optional')}</span></label>${chips('gender',OPT.gender)}
+<label>${t('prov')}<select id="f_prov"><option value="">—</option>${PROV.map(p=>`<option value="${p[0]}" ${D.province===p[0]?'selected':''}>${L==='km'?p[1]:p[0]}</option>`).join('')}</select></label>
+<label>${t('dist')} <span class="opt">${t('optional')}</span><input id="f_dist" value="${esc(D.district||'')}"></label><div class="err" id="e"></div>`;
+['#f_name','#f_phone','#f_tg','#f_age','#f_prov','#f_dist'].forEach(s=>$(s).addEventListener('change',save2));
+setBar(()=>{save2();step=1;render()},()=>{save2();const e=$('#e');const ph=(D.phone||'').replace(/[^\d+]/g,'');
+if((D.full_name||'').trim().length<2){e.textContent=t('errName');e.style.display='block';return}
+if(!/^(\+?855|0)?\d{8,9}$/.test(ph)){e.textContent=t('errPhone');e.style.display='block';return}
+if(!D.province){e.textContent=t('errProv');e.style.display='block';return}step=3;render();scrollTo(0,0)})}
+if(step===3){app.innerHTML=st+`<h2>${t('s3')}</h2><label>${t('exp')}</label>${chips('experience',OPT.exp)}<label>${t('edu')}</label>${chips('education',OPT.edu)}<label>${t('start')}</label>${chips('can_start',OPT.start)}
+<label>${t('note')} <span class="opt">${t('optional')}</span><textarea id="f_note" rows="3" maxlength="500">${esc(D.note||'')}</textarea></label>
+<label class="chk"><input type="checkbox" id="f_ok" ${D.consent?'checked':''}><span>${t('consent')}</span></label><div class="err" id="e"></div>`;
+$('#f_note').addEventListener('input',()=>D.note=$('#f_note').value);$('#f_ok').addEventListener('change',()=>D.consent=$('#f_ok').checked);
+setBar(()=>{step=2;render()},submitReg,t('send'))}}
+function save2(){if(!$('#f_name'))return;D.full_name=$('#f_name').value.trim();D.phone=$('#f_phone').value.trim();D.telegram=$('#f_tg').value.trim();D.age=$('#f_age').value?parseInt($('#f_age').value):null;D.province=$('#f_prov').value;D.district=$('#f_dist').value.trim()}
+function togCat(id){const a=D.job_types;const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);render()}
+async function submitReg(){D.note=($('#f_note').value||'').trim();D.consent=$('#f_ok').checked;const e=$('#e');if(!D.consent){e.textContent=t('errConsent');e.style.display='block';return}
+const b=$('#nextBtn');b.disabled=true;b.textContent=t('sending');
+const row={full_name:D.full_name,phone:D.phone,telegram:D.telegram||null,age:D.age||null,gender:D.gender||null,province:D.province,district:D.district||null,job_types:D.job_types,experience:D.experience||null,education:D.education||null,can_start:D.can_start||null,note:D.note||null,lang:L,consent:true};
+try{await api('candidates',{method:'POST',body:JSON.stringify(row)});P={...row};localStorage.setItem('fjf_profile',JSON.stringify(P));go('done')}catch(err){e.textContent=t('errNet');e.style.display='block';b.disabled=false;b.textContent=t('send')}}
+function done(){setBar();app.innerHTML=`<div class="ok">✅</div><h2 style="text-align:center">${t('thanks')}</h2><p style="text-align:center">${t('thanksS')}</p>${cvCard(P)}
+<button class="big b1" onclick="go('jobs')"><span class="ic">🔎</span><span>${t('seeJobs')}</span></button>${contactBox()}<button class="btn back" style="width:100%;margin-top:14px" onclick="go('home')">${t('home')}</button>`}
+async function jobsView(){setBar();app.innerHTML=`<h2>🔎 ${t('jobsT')}</h2><div class="filters"><button class="chip ${jf==='all'?'on':''}" onclick="jf='all';render()">${t('all')}</button>${CATS.slice(0,11).map(c=>`<button class="chip ${jf===c[0]?'on':''}" onclick="jf='${c[0]}';render()">${c[1]} ${catName(c)}</button>`).join('')}</div><div id="list"><div class="empty">…</div></div>${contactBox()}`;
+try{if(!jobs.length)jobs=await api('jobs?select=*&active=eq.true&order=created_at.desc',{headers:{Prefer:''}})||[]}catch(e){jobs=[]}
+const list=jobs.filter(j=>jf==='all'||j.category===jf);const el=$('#list');if(!el)return;
+el.innerHTML=list.length?list.map(j=>{const c=cat(j.category);const tt=L==='km'?(j.title_km||j.title_en):(j.title_en||j.title_km);const ds=L==='km'?(j.description_km||j.description_en):(j.description_en||j.description_km);const a=applied.has(j.id);
+return `<div class="job"><h3><span>${c[1]}</span>${esc(tt)}</h3><div class="meta">${j.salary?`<span class="pay">💵 ${esc(j.salary)}</span>`:''}${j.location?`<span>📍 ${esc(j.location)}</span>`:''}${j.positions?`<span>👥 ${t('people')} ${esc(j.positions)} ${t('ppl')}</span>`:''}</div>${ds?`<p class="mut" style="margin-top:6px">${esc(ds)}</p>`:''}<button class="btn ${a?'back':'go'}" ${a?'disabled':''} onclick="applyJob('${j.id}',this)">${a?t('applied'):t('apply')}</button></div>`}).join(''):`<div class="empty">📭<br>${t('noJobs')}</div><button class="big b1" onclick="startReg()"><span class="ic">🙋</span><span>${t('wantJob')}</span></button>`}
+async function applyJob(id,b){if(!P){alert(t('needProfile'));startReg();return}b.disabled=true;b.textContent=t('sending');
+try{await api('applications',{method:'POST',body:JSON.stringify({job_id:id,full_name:P.full_name,phone:P.phone})});applied.add(id);localStorage.setItem('fjf_applied',JSON.stringify([...applied]));b.textContent=t('applied');b.className='btn back';alert(t('appliedMsg'))}catch(e){b.disabled=false;b.textContent=t('apply');alert(t('errNet'))}}
+let H={};function hire(){app.innerHTML=`<h2>🏢 ${t('hireT')}</h2><p class="mut">${t('hireSub')}</p>
+<label>${t('company')}<input id="h_company" value="${esc(H.company||'')}"></label><label>${t('contact')}<input id="h_contact" value="${esc(H.contact_name||'')}"></label>
+<label>${t('phone')}<input id="h_phone" type="tel" inputmode="tel" value="${esc(H.phone||'')}"></label><label>${t('jobTitle')}<input id="h_title" value="${esc(H.job_title||'')}"></label>
+<label>${t('cat')}<select id="h_cat">${CATS.map(c=>`<option value="${c[0]}" ${H.category===c[0]?'selected':''}>${c[1]} ${catName(c)}</option>`).join('')}</select></label>
+<label>${t('positions')}<input id="h_pos" type="number" inputmode="numeric" min="1" value="${esc(H.positions||1)}"></label><label>${t('salary')} <span class="opt">${t('optional')}</span><input id="h_sal" placeholder="$250 - $300" value="${esc(H.salary||'')}"></label>
+<label>${t('location')}<input id="h_loc" value="${esc(H.location||'')}"></label><label>${t('details')} <span class="opt">${t('optional')}</span><textarea id="h_note" rows="3" maxlength="800">${esc(H.note||'')}</textarea></label><div class="err" id="e"></div>`;
+setBar(()=>go('home'),submitHire,t('send'))}
+async function submitHire(){const v=id=>$(id).value.trim();H={company:v('#h_company'),contact_name:v('#h_contact')||null,phone:v('#h_phone'),job_title:v('#h_title'),category:v('#h_cat'),positions:parseInt(v('#h_pos'))||1,salary:v('#h_sal')||null,location:v('#h_loc')||null,note:v('#h_note')||null};
+const e=$('#e');if(H.company.length<2||H.job_title.length<2){e.textContent=t('errName');e.style.display='block';return}if(H.phone.replace(/\D/g,'').length<8){e.textContent=t('errPhone');e.style.display='block';return}
+const b=$('#nextBtn');b.disabled=true;b.textContent=t('sending');try{await api('employer_requests',{method:'POST',body:JSON.stringify(H)});H={};setBar();app.innerHTML=`<div class="ok">✅</div><h2 style="text-align:center">${t('hireThanks')}</h2>${contactBox()}<button class="btn back" style="width:100%;margin-top:14px" onclick="go('home')">${t('home')}</button>`}catch(err){e.textContent=t('errNet');e.style.display='block';b.disabled=false;b.textContent=t('send')}}
+function render(){document.documentElement.lang=L;$('#langBtn').textContent=L==='km'?'English':'ខ្មែរ';({home,reg,done,jobs:jobsView,hire}[view]||home)()}
+$('#langBtn').onclick=()=>{if(view==='reg'&&step===2)save2();L=L==='km'?'en':'km';localStorage.setItem('fjf_lang',L);render()};
+history.replaceState({v:'home'},'');render();
+</script>
+</body>
+</html>
