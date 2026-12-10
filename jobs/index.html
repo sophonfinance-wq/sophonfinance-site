@@ -6,6 +6,7 @@
 <title>Find Jobs Fast · រកការងារលឿន</title>
 <meta name="description" content="រកការងារលឿន — ចុះឈ្មោះរកការងារ ងាយៗ លើទូរស័ព្ទ។ Find Jobs Fast: register for jobs in Cambodia in 2 minutes.">
 <meta name="theme-color" content="#C8102E">
+<link rel="preload" as="image" href="assets/ph-hero.jpg">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -21,11 +22,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top img{height:38px;display:block}
 .lang{background:#fff2;border:1px solid #fff6;border-radius:20px;padding:6px 12px;color:#fff;font-weight:700}
 main{max-width:560px;margin:0 auto;padding:0 14px 110px}
-.hero{background:linear-gradient(160deg,var(--red),var(--red2));color:#fff;margin:0 -14px;padding:22px 18px 26px;text-align:center}
-.hero h1{font-size:30px;line-height:1.3;color:var(--yel)}
-.hero p{margin-top:6px;opacity:.95}
+.hero{background:linear-gradient(180deg,var(--red2) 0,var(--red) 100%);color:#fff;margin:0 -14px;padding:0 14px 22px;text-align:center}
+.photo{position:relative;margin:0 -14px;height:min(118vw,560px);background:#9e0b23 url(assets/ph-hero.jpg) center 62%/cover no-repeat}
+.photo:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(120,6,24,.88) 0,rgba(158,11,35,.55) 30%,rgba(0,0,0,0) 52%,rgba(0,0,0,0) 72%,rgba(158,11,35,.85) 94%,var(--red) 100%)}
+.photo .tx{position:relative;padding:26px 18px 0}
+.hero h1{font-size:32px;line-height:1.3;color:var(--yel);text-shadow:0 2px 12px #0006}
+.hero p{margin-top:6px;opacity:.97;text-shadow:0 1px 8px #0007}
+.photo .tag{position:absolute;right:10px;bottom:40px;font-size:11px;color:#fff;opacity:.7}
+.hero .big:first-of-type{margin-top:-30px;position:relative}
 .big{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:18px;padding:18px;margin-top:14px;font-size:20px;font-weight:700;text-align:left;cursor:pointer;box-shadow:0 6px 16px -8px #0005}
 .big .ic{font-size:34px;line-height:1}
+.big .th{width:62px;height:62px;border-radius:50%;object-fit:cover;flex:none;border:3px solid #fff;box-shadow:0 2px 8px #0003}
+.big .ar{margin-left:auto;font-size:26px;opacity:.6}
 .big small{display:block;font-size:14px;font-weight:400;opacity:.85}
 .b1{background:var(--yel);color:#5a0410}.b2{background:#fff;color:var(--red)}.b3{background:#fff;color:var(--ink)}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
@@ -62,7 +70,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)}
 .cv{background:#fff;border:2px dashed var(--yel);border-radius:16px;padding:16px;margin-top:14px}
 .cv h3{color:var(--red)}
 .cv dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px;font-size:16px}.cv dt{color:var(--mut)}
-.ok{font-size:64px;text-align:center;margin-top:20px}
+.ok{position:relative;margin:14px 0 0}.ok img{width:100%;border-radius:18px;display:block}
+.ok b{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;background:#0a9a4a;color:#fff;font-size:32px;display:grid;place-items:center;border:4px solid var(--bg)}
+.ok+h2{margin-top:34px}
 .contact{display:flex;gap:10px;margin-top:12px}
 .contact a{flex:1;text-align:center;text-decoration:none;border-radius:14px;padding:14px;font-weight:700;color:#fff}
 .tg{background:#229ED9}.wa{background:#25D366}.call{background:var(--ink)}
@@ -122,10 +132,10 @@ function cvCard(p){return `<div class="cv"><h3>📄 ${t('yourCv')}</h3><dl><dt>$
 function setBar(back,next,nextLabel){if(!next){bar.classList.add('hide');return}bar.classList.remove('hide');$('#backBtn').textContent=t('back');$('#backBtn').onclick=back;$('#nextBtn').textContent=nextLabel||t('next');$('#nextBtn').disabled=false;$('#nextBtn').onclick=next}
 function go(v){view=v;window.scrollTo(0,0);render();history.pushState({v},'')}
 window.onpopstate=e=>{view=(e.state&&e.state.v)||'home';render()};
-function home(){setBar();app.innerHTML=`<section class="hero"><h1>${t('hero')}</h1><p>${t('heroSub')}</p>
-<button class="big b1" onclick="startReg()"><span class="ic">🙋</span><span>${t('wantJob')}<small>${t('wantJobS')}</small></span></button>
-<button class="big b2" onclick="go('jobs')"><span class="ic">🔎</span><span>${t('seeJobs')}<small>${t('seeJobsS')}</small></span></button>
-<button class="big b3" onclick="go('hire')"><span class="ic">🏢</span><span>${t('hire')}<small>${t('hireS')}</small></span></button></section>
+function home(){setBar();app.innerHTML=`<section class="hero"><div class="photo"><div class="tx"><h1>${t('hero')}</h1><p>${t('heroSub')}</p></div><span class="tag">Dramatization</span></div>
+<button class="big b1" onclick="startReg()"><img class="th" src="assets/ph-seeker.jpg" alt=""><span>${t('wantJob')}<small>${t('wantJobS')}</small></span><span class="ar">›</span></button>
+<button class="big b2" onclick="go('jobs')"><img class="th" src="assets/ph-jobs.jpg" alt=""><span>${t('seeJobs')}<small>${t('seeJobsS')}</small></span><span class="ar">›</span></button>
+<button class="big b3" onclick="go('hire')"><img class="th" src="assets/ph-hire.jpg" alt=""><span>${t('hire')}<small>${t('hireS')}</small></span><span class="ar">›</span></button></section>
 ${P?cvCard(P)+`<button class="btn back" style="width:100%;margin-top:10px" onclick="startReg()">✏️ ${t('editProfile')}</button>`:''}
 <img class="office" src="assets/office.jpg" alt="" loading="lazy">
 ${contactBox()}<div class="card"><b>💡 ${t('tipsT')}</b><ul class="tips">${T.tips.map(x=>`<li>${x[L==='km'?0:1]}</li>`).join('')}</ul></div><footer>${t('footer')}</footer>`}
@@ -158,7 +168,7 @@ async function submitReg(){D.note=($('#f_note').value||'').trim();D.consent=$('#
 const b=$('#nextBtn');b.disabled=true;b.textContent=t('sending');
 const row={full_name:D.full_name,phone:D.phone,telegram:D.telegram||null,age:D.age||null,gender:D.gender||null,province:D.province,district:D.district||null,job_types:D.job_types,experience:D.experience||null,education:D.education||null,can_start:D.can_start||null,note:D.note||null,lang:L,consent:true};
 try{await api('candidates',{method:'POST',body:JSON.stringify(row)});P={...row};localStorage.setItem('fjf_profile',JSON.stringify(P));go('done')}catch(err){e.textContent=t('errNet');e.style.display='block';b.disabled=false;b.textContent=t('send')}}
-function done(){setBar();app.innerHTML=`<div class="ok">✅</div><h2 style="text-align:center">${t('thanks')}</h2><p style="text-align:center">${t('thanksS')}</p>${cvCard(P)}
+function done(){setBar();app.innerHTML=`<div class="ok"><img src="assets/ph-done.jpg" alt=""><b>✓</b></div><h2 style="text-align:center">${t('thanks')}</h2><p style="text-align:center">${t('thanksS')}</p>${cvCard(P)}
 <button class="big b1" onclick="go('jobs')"><span class="ic">🔎</span><span>${t('seeJobs')}</span></button>${contactBox()}<button class="btn back" style="width:100%;margin-top:14px" onclick="go('home')">${t('home')}</button>`}
 async function jobsView(){setBar();app.innerHTML=`<h2>🔎 ${t('jobsT')}</h2><div class="filters"><button class="chip ${jf==='all'?'on':''}" onclick="jf='all';render()">${t('all')}</button>${CATS.slice(0,11).map(c=>`<button class="chip ${jf===c[0]?'on':''}" onclick="jf='${c[0]}';render()">${c[1]} ${catName(c)}</button>`).join('')}</div><div id="list"><div class="empty">…</div></div>${contactBox()}`;
 try{if(!jobs.length)jobs=await api('jobs?select=*&active=eq.true&order=created_at.desc',{headers:{Prefer:''}})||[]}catch(e){jobs=[]}
@@ -176,7 +186,7 @@ let H={};function hire(){app.innerHTML=`<h2>🏢 ${t('hireT')}</h2><p class="mut
 setBar(()=>go('home'),submitHire,t('send'))}
 async function submitHire(){const v=id=>$(id).value.trim();H={company:v('#h_company'),contact_name:v('#h_contact')||null,phone:v('#h_phone'),job_title:v('#h_title'),category:v('#h_cat'),positions:parseInt(v('#h_pos'))||1,salary:v('#h_sal')||null,location:v('#h_loc')||null,note:v('#h_note')||null};
 const e=$('#e');if(H.company.length<2||H.job_title.length<2){e.textContent=t('errName');e.style.display='block';return}if(H.phone.replace(/\D/g,'').length<8){e.textContent=t('errPhone');e.style.display='block';return}
-const b=$('#nextBtn');b.disabled=true;b.textContent=t('sending');try{await api('employer_requests',{method:'POST',body:JSON.stringify(H)});H={};setBar();app.innerHTML=`<div class="ok">✅</div><h2 style="text-align:center">${t('hireThanks')}</h2>${contactBox()}<button class="btn back" style="width:100%;margin-top:14px" onclick="go('home')">${t('home')}</button>`}catch(err){e.textContent=t('errNet');e.style.display='block';b.disabled=false;b.textContent=t('send')}}
+const b=$('#nextBtn');b.disabled=true;b.textContent=t('sending');try{await api('employer_requests',{method:'POST',body:JSON.stringify(H)});H={};setBar();app.innerHTML=`<div class="ok"><img src="assets/ph-done.jpg" alt=""><b>✓</b></div><h2 style="text-align:center">${t('hireThanks')}</h2>${contactBox()}<button class="btn back" style="width:100%;margin-top:14px" onclick="go('home')">${t('home')}</button>`}catch(err){e.textContent=t('errNet');e.style.display='block';b.disabled=false;b.textContent=t('send')}}
 function render(){document.documentElement.lang=L;$('#langBtn').textContent=L==='km'?'English':'ខ្មែរ';({home,reg,done,jobs:jobsView,hire}[view]||home)()}
 $('#langBtn').onclick=()=>{if(view==='reg'&&step===2)save2();L=L==='km'?'en':'km';localStorage.setItem('fjf_lang',L);render()};
 history.replaceState({v:'home'},'');render();
