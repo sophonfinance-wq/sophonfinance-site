@@ -48,8 +48,8 @@ function player(mount, o) {
     '<nav class="fx-tabs" aria-label="Steps">' + o.steps.map((s, i) => '<span class="fx-tab"><i>' + (i + 1) + '</i><span>' + esc(s.tab) + '</span></span>').join('') + '</nav>' +
     '<div class="fx-body"><div class="fx-copy"><div class="fx-step"></div><h3 class="fx-h"></h3><p class="fx-p"></p><div class="fx-src"><small>Where this came from</small><ul></ul></div></div>' +
     '<div class="fx-scene"><svg viewBox="0 0 600 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="fx-route" d="' + route + '"/>' + pk(0) + pk(.7) + pk(1.4) + '</svg>' +
-    '<img class="fx-a fx-from" alt=""><figure class="fx-dest"><img class="fx-a fx-to" alt=""><figcaption></figcaption></figure><div class="fx-stamp"></div><div class="fx-doc" aria-hidden="true"></div></div>' +
-    '<aside class="fx-calc"><small>Recorded calculations</small><ul class="fx-lines"><li class="fx-empty">The figures appear here as they are worked out.</li></ul><div class="fx-foot">Fixed calculations on the demo files, exact to the cent. A person reviews.</div></aside></div>' +
+    '<img class="fx-a fx-from" alt=""><figure class="fx-dest"><img class="fx-a fx-to" alt=""><figcaption></figcaption></figure><div class="fx-stamp"></div></div>' +
+    '<aside class="fx-calc"><small>Recorded calculations</small><ul class="fx-lines"><li class="fx-empty">The figures appear here as they are worked out.</li></ul><div class="fx-foot">Fixed calculations on the demo files, exact to the cent. A person reviews.</div></aside><div class="fx-doc" aria-hidden="true"></div></div>' +
     '<div class="fx-cc" aria-live="polite"><span></span></div>' +
     '<footer class="fx-status"><span>Draft for review</span><span>Open items stay open</span><span>A person approves</span><span>Nothing is posted</span></footer>';
   mount.parentNode.insertBefore(el, mount);
@@ -72,7 +72,8 @@ function player(mount, o) {
   const preload = () => { if (preloaded || !nr) return; preloaded = true; o.steps.forEach((_, i) => { const a = new Audio(); a.preload = 'auto'; a.src = NARR_BASE + o.narrKey + '/' + (i + 1) + '.mp3'; }); const d = new Audio(); d.preload = 'auto'; d.src = NARR_BASE + nr.done + '.mp3'; };
   const caption = t => { const c = q('.fx-cc span'); if (!t) { c.textContent = ''; return; } c.textContent = t; c.classList.remove('fx-cc-in'); void c.offsetWidth; c.classList.add('fx-cc-in'); };
   const stepFile = i => nr ? o.narrKey + '/' + (i + 1) : null;
-  const stepMs = i => { if (!nr) return STEP_MS; const d = nr.dur[i] * 1000; return soundOn ? Math.max(STEP_MS, d + 700) : Math.max(STEP_MS, Math.min(d * 0.7, 6500)); };
+  const DOC_HOLD = 5000, DOC_IN = 250 + 650, STEP_MIN = DOC_IN + DOC_HOLD + 900;
+  const stepMs = i => { if (!nr) return STEP_MIN; const d = nr.dur[i] * 1000; return Math.max(STEP_MIN, soundOn ? d + 700 : 0); };
   let cur = -1, paused = false, skip = false, preSkip = false, next = false, speed = 1, token = 0;
   function scene(s, label, title, text) {
     el.classList.remove('fx-swap'); void el.offsetWidth; el.classList.add('fx-swap');
@@ -86,12 +87,19 @@ function player(mount, o) {
     lines.appendChild(li); while (lines.children.length > (big ? 6 : 5)) lines.firstElementChild.remove();
     countUp(li.querySelector('b'), 0);
   }
-  async function wait(msOf, i, my) { let done = 0, over = 0; const bar = q('.fx-prog i'); next = false;
-    while (true) { if (my !== token || skip || next) return; await sleep(100); if (!paused) done += 100 / ((reduce ? 200 : msOf()) * speed); bar.style.width = ((i + Math.min(done, 1)) / n * 100) + '%';
+  async function wait(msOf, i, my, at) { let done = 0, over = 0, t = 0; const bar = q('.fx-prog i'); next = false;
+    while (true) { if (my !== token || skip || next) return; await sleep(100); if (!paused && !docHeld) { done += 100 / ((reduce ? 200 : msOf()) * speed); t += 100 / speed; } if (at && !paused) at(t); bar.style.width = ((i + Math.min(done, 1)) / n * 100) + '%';
       if (done >= 1) { if (!(soundOn && speaking)) return; if (!paused) over += 100; if (over > 8000) return; } } }
   function showDoc(title, sub, rows) { const d = q('.fx-doc'); if (!title) return;
-    d.innerHTML = '<header><i></i><div><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></div></header>' + rows.slice(0, 4).map(r => '<div class="r"><span>' + esc(r[0]) + '</span><em>' + esc(r[1]) + '</em></div>').join('');
-    d.classList.remove('show'); void d.offsetWidth; d.classList.add('show'); }
+    docHeld = false; docGo = false;
+    d.innerHTML = '<header><i></i><div><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></div><button type="button" class="fx-doc-btn">❚❚ Pause to inspect</button></header><div class="fx-doc-body">' + rows.map(r => '<div class="r"><span>' + esc(r[0]) + '</span><em>' + esc(r[1]) + '</em></div>').join('') + '</div><div class="fx-doc-bar"><i></i></div>';
+    d.classList.remove('show', 'out', 'held'); void d.offsetWidth; d.classList.add('show'); }
+  // the close-up can be paused (Pause, or by scrolling it) and sent on with Play when the viewer is ready
+  let docHeld = false, docGo = false;
+  const docHold = on => { const d = q('.fx-doc'), b = d.querySelector('.fx-doc-btn'); docHeld = on; d.classList.toggle('held', on); if (b) b.textContent = on ? 'Continue ▶' : '❚❚ Pause to inspect'; };
+  q('.fx-doc').addEventListener('click', e => { if (!e.target.closest('.fx-doc-btn')) return; if (docHeld) { docHold(false); docGo = true; } else docHold(true); });
+  ['wheel', 'touchmove'].forEach(ev => q('.fx-doc').addEventListener(ev, () => { if (!docHeld && !q('.fx-doc').classList.contains('out')) docHold(true); }, {passive: true}));
+  const docOut = () => { const d = q('.fx-doc'); docHold(false); if (d.classList.contains('show')) d.classList.add('out'); };
   async function play(lineFn, finish) {
     const my = ++token; hush(); caption(''); paused = false; skip = preSkip; preSkip = false; touched = false;
     el.classList.remove('fin'); el.classList.add('go'); ['pause', 'next', 'slow', 'skip'].forEach(a => btn(a).hidden = false); btn('replay').hidden = true; btn('pause').textContent = 'Pause';
@@ -110,7 +118,7 @@ function player(mount, o) {
       setTimeout(() => { if (here()) showDoc((s.docs || [])[0] || s.cap, o.company.split(' · ').pop() + ' · demo file', ls); }, 250);
       ls.forEach((l, k) => setTimeout(() => { if (here()) addLine(l); }, 900 + k * Math.min(650, 1800 / ls.length)));
       if (nr) { caption(nr.text[i]); say(stepFile(i)); }
-      await wait(() => stepMs(i), i, my);
+      let out = false; await wait(() => stepMs(i), i, my, t => { const bar = q('.fx-doc-bar i'); if (bar && !out) bar.style.transform = 'scaleX(' + Math.max(0, 1 - Math.max(0, t - DOC_IN) / DOC_HOLD) + ')'; if (!out && (docGo || (!docHeld && t >= DOC_IN + DOC_HOLD))) { out = true; docOut(); } }); docOut();
     }
     if (my !== token) return; cur = -1;
     const res = await finish();

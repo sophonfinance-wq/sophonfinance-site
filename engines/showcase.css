@@ -67,14 +67,14 @@
 .fx.fin .fx-stamp{transform:rotate(-8deg) scale(1);opacity:1}
 .fx-paused .fx-route{animation-play-state:paused}
 .fx.fin .fx-route{animation:none;opacity:.5}
-.fx-doc{position:absolute;left:0;top:0;width:max(52%,200px);z-index:3;background:#fff;border-radius:10px;box-shadow:0 26px 50px -18px #1b214066,0 0 0 1px #e4e7f4;padding:10px 12px 11px;opacity:0;pointer-events:none;transform-origin:left center}
+
 .fx-doc header{display:flex;align-items:center;gap:8px;padding-bottom:7px;margin-bottom:5px;border-bottom:2px solid var(--acc)}
 .fx-doc header i{flex:none;width:16px;height:20px;border-radius:3px;background:linear-gradient(var(--acc) 0 5px,#eef0fc 5px)}
-.fx-doc b{display:block;font:600 12.5px/1.15 Jost,sans-serif;color:var(--ink)}.fx-doc small{display:block;font-size:10px;color:var(--ink2);margin-top:1px}
-.fx-doc .r{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dotted #e1e4f3;font-size:11px}
+
+
 .fx-doc .r span{color:var(--ink2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fx-doc .r em{flex:none;font-style:normal;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-.fx-doc.show{animation:fxDoc 2.7s cubic-bezier(.3,.7,.2,1) both}.fx-paused .fx-doc{animation-play-state:paused}
-@keyframes fxDoc{0%{opacity:0;transform:translateY(18px) scale(.7)}14%{opacity:1;transform:none}74%{opacity:1;transform:none}100%{opacity:0;transform:translate(95%,12%) scale(.32)}}
+
+
 #view-workflow table{white-space:normal}
 body.f1s-on #process,body.f1s-on #motion-track,body.f1s-on #empty-hint{display:none}
 body.f1s-on .grid{align-items:start}
@@ -100,7 +100,7 @@ body.f1s-on .grid{align-items:start}
  .fx{border-radius:18px}
  .fx-top{flex-wrap:wrap;padding:14px 14px 10px}.fx-ctl{width:100%;flex-wrap:wrap}.fx-ctl button{flex:1 1 40%;padding:9px 6px}
  .fx-tab:not(.on)>span{display:none}.fx-tab{padding:4px}.fx-tab.on{padding-right:12px}.fx-tabs{gap:6px}
- .fx-doc{width:60%}
+
  .fx-tabs{padding:10px 14px}
  .fx-body{grid-template-columns:1fr;gap:14px;padding:18px 14px 14px}
  .fx-h{font-size:25px}.fx-p{font-size:14.5px}
@@ -111,3 +111,60 @@ body.f1s-on .grid{align-items:start}
  .fx-status{font-size:11.5px;gap:2px 10px}.fx-status span::before{margin-right:10px}
 }
 @media (prefers-reduced-motion:reduce){.fx *,.f1s-in,.f1s-pop,.f1s-sweep::after{animation:none!important;transition:none!important}}
+
+/* ---- document close-up: twice the size, over the copy and the scene, held 5 s, then it flies into the scene ---- */
+.fx-body{position:relative}
+.fx-doc{position:absolute;z-index:6;left:3%;top:50%;width:min(60%,640px);background:#fff;border-radius:16px;box-shadow:0 40px 90px -30px #1b214088,0 0 0 1px #dfe3f3;padding:20px 26px 22px;opacity:0;pointer-events:none;transform:translateY(-50%) scale(.5);transform-origin:70% 50%}
+.fx-doc header{gap:14px;padding-bottom:12px;margin-bottom:8px;border-bottom:3px solid var(--acc)}
+.fx-doc header i{width:28px;height:36px;border-radius:5px;background:linear-gradient(var(--acc) 0 9px,#eef0fc 9px)}
+.fx-doc b{display:block;font:600 26px/1.15 Jost,sans-serif;color:var(--ink)}.fx-doc small{display:block;font-size:16px;color:var(--ink2);margin-top:3px}
+.fx-doc .r{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dotted #d9ddf0;font-size:20px}
+.fx-doc .r em{font-size:22px}
+.fx-doc.show{animation:fxDocIn .65s cubic-bezier(.2,.9,.25,1) both}
+.fx-doc.show.out{animation:fxDocOut .8s cubic-bezier(.5,0,.75,0) both}
+.fx-paused .fx-doc{animation-play-state:paused}
+@keyframes fxDocIn{0%{opacity:0;transform:translateY(-30%) scale(.45)}100%{opacity:1;transform:translateY(-50%) scale(1)}}
+@keyframes fxDocOut{0%{opacity:1;transform:translateY(-50%) scale(1)}100%{opacity:0;transform:translate(60%,-40%) scale(.22)}}
+/* ---- figures readable from across the room ---- */
+.fx-body{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.3fr)}
+.fx-calc>small{font-size:13px}
+.fx-lines li{font-size:17px;padding:10px 0}
+.fx-lines li b{font-size:21px}
+.fx-lines li.big b{font-size:28px}
+.fx-lines li.fx-empty{font-size:16px}
+.fx-calc .fx-foot{font-size:13.5px}
+.fx-cc span{font-size:19px}
+body.f1s-on .stat label,#view-workflow .stat label{font-size:14px;min-height:0}
+body.f1s-on .stat strong,#view-workflow .stat strong{font-size:32px}
+body.f1s-on #result table,#view-workflow table{font-size:16px}
+body.f1s-on #result th,#view-workflow th{font-size:12.5px}
+body.f1s-on #result td,body.f1s-on #result th{padding:12px 13px}
+body.f1s-on .tieout{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.f1s-on .tie{padding:14px 16px}
+body.f1s-on .tie b{font-size:16px}
+body.f1s-on .tie span{font-size:15px}
+body.f1s-on .callout{font-size:16px}
+@media (max-width:900px){.fx-body{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+@media (max-width:640px){
+ .fx-body{grid-template-columns:1fr}
+ .fx-doc{left:4%;width:92%;top:34%;padding:14px 16px 16px}
+ .fx-doc b{font-size:20px}.fx-doc small{font-size:13px}.fx-doc .r{font-size:16px}.fx-doc .r em{font-size:17px}
+ .fx-lines li{font-size:15px}.fx-lines li b{font-size:18px}.fx-lines li.big b{font-size:23px}
+ .fx-cc span{font-size:16.5px}
+ body.f1s-on .stat strong,#view-workflow .stat strong{font-size:24px}
+ body.f1s-on .tieout{grid-template-columns:1fr}
+ body.f1s-on #result table,#view-workflow table{font-size:14.5px}
+}
+@media (prefers-reduced-motion:reduce){.fx-doc.show{opacity:1;transform:translateY(-50%)}.fx-doc.show.out{opacity:0}}
+.fx-doc .r{align-items:baseline}.fx-doc .r span{white-space:normal;overflow:visible;line-height:1.25}
+/* close-up controls: Pause / Play, scrolling, and a 5-second bar */
+.fx-doc.show:not(.out){pointer-events:auto}
+.fx-doc header{position:relative}
+.fx-doc header>div{flex:1;min-width:0}
+.fx-doc-btn{flex:none;font:600 15px/1 Jost,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid #cfd4ee;background:#fff;color:var(--ink);cursor:pointer}
+.fx-doc-btn:hover{background:#f1f3fd}
+.fx-doc.held .fx-doc-btn{background:linear-gradient(90deg,#0e9384,#0b8fb0);color:#fff;border:0}
+.fx-doc-body{max-height:min(52vh,420px);overflow-y:auto;overscroll-behavior:contain}
+.fx-doc-bar{height:4px;border-radius:2px;background:#eef0fb;margin-top:12px;overflow:hidden}
+.fx-doc-bar i{display:block;height:100%;background:#5fd0c3;transform-origin:0 50%}
+.fx-doc.held .fx-doc-bar i{background:#c9cde6}

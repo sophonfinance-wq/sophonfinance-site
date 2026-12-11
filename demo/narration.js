@@ -406,7 +406,7 @@
         if (!S.ended) { S.ended = true; log('end screen'); var e = cueFor('end'); if (e) { S.pending = null; enqueue(e); } }
         return;
       }
-      var paused = isPausedUI(d);
+      var paused = isPausedUI(d) && !window.__ffHold; // a document close-up hold is not a visitor's pause: the voice keeps going
       if (paused !== S.paused) {
         S.paused = paused; log(paused ? 'pause' : 'resume');
         if (paused) { if (audio && S.current) try { audio.pause(); } catch (e) { } clearTimeout(capTimer); }

@@ -553,3 +553,92 @@
     }).catch(function () {});
   } catch (e) { /* never block the demo */ }
 })();
+
+// Document close-ups: when a document flies up, show it twice as large (as far as the screen allows) and hold the
+// replay for 5 seconds. "Pause to inspect" (or scrolling the document) keeps it up; "Continue" sends the run on.
+// The voice keeps speaking during the hold.
+(function () {
+  try {
+    if (!/\/demo\/[^/]+\/(index\.html)?$/.test(location.pathname)) return;
+    var HOLD = 5000, holding = null;
+    var css = document.createElement('style');
+    css.textContent =
+      '.ff-zoom-veil{position:fixed;inset:0;z-index:2147483000;background:rgba(14,22,34,.38);opacity:0;transition:opacity .35s;pointer-events:none}' +
+      '.ff-zoom-veil.on{opacity:1}' +
+      '.ff-zoom{position:fixed;z-index:2147483001;margin:0;transform-origin:0 0;transition:transform .55s cubic-bezier(.2,.9,.25,1),opacity .45s;background:#fff;box-shadow:0 40px 90px -30px rgba(10,20,40,.55);overflow:hidden}' +
+      '.ff-zoom .flight-sheet{overflow-y:auto!important;overscroll-behavior:contain;pointer-events:auto!important}' +
+      '.ff-zoom-ctl{position:fixed;z-index:2147483002;display:flex;align-items:center;gap:12px;opacity:0;transition:opacity .3s .3s}' +
+      '.ff-zoom-ctl.on{opacity:1}' +
+      '.ff-zoom-ctl button{font:600 15px/1 system-ui,"Segoe UI",sans-serif;padding:11px 18px;border-radius:999px;border:0;cursor:pointer;background:#fff;color:#0c3b43;box-shadow:0 6px 18px -8px rgba(0,0,0,.45)}' +
+      '.ff-zoom-ctl button.go{background:linear-gradient(90deg,#0e9384,#0b8fb0);color:#fff}' +
+      '.ff-zoom-ctl .ff-bar{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}' +
+      '.ff-zoom-ctl .ff-bar i{display:block;height:100%;background:#5fd0c3;transform-origin:0 50%}' +
+      '.ff-zoom-ctl small{color:#fff;font:500 13px system-ui,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.4)}' +
+      'body.ff-holding .flight-layer{visibility:hidden!important}';
+    document.head.appendChild(css);
+    var btn = function () { return document.querySelector('[data-action="playback-pause"],[data-action="pause-run"],[data-action="playback-play"],[data-action="resume-run"]'); };
+    var isPaused = function () { var b = btn(); return !!(b && /^(Play|Resume|Continue)/i.test((b.textContent || '').trim())); };
+    function end(resume) {
+      var h = holding; if (!h) return; holding = null; clearTimeout(h.t);
+      h.card.style.transform = h.from; h.card.style.opacity = '0'; h.card.style.pointerEvents = 'none'; h.veil.classList.remove('on'); h.ctl.remove();
+      setTimeout(function () { h.card.remove(); h.veil.remove(); }, 500);
+      document.body.classList.remove('ff-holding');
+      if (resume && isPaused()) { var b = btn(); if (b) b.click(); }
+      setTimeout(function () { window.__ffHold = false; }, 400);
+    }
+    function inspect() {
+      var h = holding; if (!h || h.held) return; h.held = true; clearTimeout(h.t);
+      var i = h.ctl.querySelector('.ff-bar i'); i.style.transform = getComputedStyle(i).transform; i.style.transition = 'none';
+      var b = h.ctl.querySelector('button'); b.textContent = 'Continue \u25B6'; b.className = 'go';
+      h.ctl.querySelector('small').textContent = 'Paused \u00B7 scroll the document, then continue';
+    }
+    function hold(card) {
+      if (holding || isPaused() || !card.isConnected) return;
+      var r = card.getBoundingClientRect(); if (r.width < 120) return;
+      var w = card.offsetWidth || r.width, h0 = card.offsetHeight || r.height, s0 = r.width / w;
+      var k = Math.min(2, (innerWidth * 0.94) / w, (innerHeight * 0.78) / h0); if (k < 1.05) k = Math.min(1.05, k);
+      // the copy sits in a plain fixed frame, so none of the replay's own positioning can move it
+      var inner = card.cloneNode(true);
+      ['position', 'left', 'top', 'right', 'bottom', 'margin', 'transform', 'translate', 'scale', 'rotate', 'animation', 'transition', 'box-shadow'].forEach(function (p) { inner.style.setProperty(p, p === 'position' ? 'relative' : p === 'margin' ? '0' : p === 'left' || p === 'top' ? '0' : p === 'right' || p === 'bottom' ? 'auto' : 'none', 'important'); });
+      inner.style.setProperty('opacity', '1', 'important'); inner.style.setProperty('width', w + 'px', 'important'); inner.style.setProperty('height', h0 + 'px', 'important');
+      var frame = document.createElement('div'); frame.className = 'ff-zoom'; frame.appendChild(inner);
+      frame.style.cssText = 'left:0;top:0;width:' + w + 'px;height:' + h0 + 'px;border-radius:14px;transform:translate(' + r.left + 'px,' + r.top + 'px) scale(' + s0 + ')';
+      var veil = document.createElement('div'); veil.className = 'ff-zoom-veil';
+      document.body.appendChild(veil); document.body.appendChild(frame);
+      var fh = h0;
+      var tx = (innerWidth - w * k) / 2, ty = Math.max(8, (innerHeight - fh * k) / 2 - 26);
+      var ctl = document.createElement('div'); ctl.className = 'ff-zoom-ctl';
+      ctl.style.cssText = 'left:' + tx + 'px;top:' + (ty + fh * k + 12) + 'px;width:' + (w * k) + 'px';
+      ctl.innerHTML = '<button type="button">\u275A\u275A Pause to inspect</button><div class="ff-bar"><i></i></div><small>Continues in 5 seconds</small>';
+      document.body.appendChild(ctl);
+      window.__ffHold = true;
+      var b = btn(); if (b && !isPaused()) b.click();
+      document.body.classList.add('ff-holding');
+      ctl.querySelector('button').addEventListener('click', function () { if (holding && holding.held) end(true); else inspect(); });
+      ['wheel', 'touchmove'].forEach(function (ev) { frame.addEventListener(ev, inspect, {passive: true}); });
+      var bar = ctl.querySelector('.ff-bar i');
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        veil.classList.add('on'); ctl.classList.add('on');
+        frame.style.height = fh + 'px'; frame.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + k + ')';
+        bar.style.transition = 'transform ' + HOLD + 'ms linear'; bar.style.transform = 'scaleX(0)';
+      }); });
+      holding = {card: frame, veil: veil, ctl: ctl, held: false, from: 'translate(' + r.left + 'px,' + r.top + 'px) scale(' + s0 + ')', t: setTimeout(function () { end(true); }, HOLD + 550)};
+    }
+    // the replay's own Skip, Next, Stop, Pause or Resume ends the close-up at once
+    document.addEventListener('click', function (e) {
+      if (!holding || !e.isTrusted) return;
+      var b = e.target && e.target.closest && e.target.closest('[data-action]'); if (!b) return;
+      var a = b.getAttribute('data-action') || '';
+      if (/^(playback-skip|skip-to-results|stop|confirm-stop|playback-next)$/.test(a)) { var wasPaused = isPaused(); end(false); if (a === 'playback-next' && wasPaused) { var p = btn(); if (p) p.click(); } }
+      else if (/^(playback-pause|pause-run|playback-play|resume-run)$/.test(a)) end(false);
+    }, true);
+    new MutationObserver(function (ms) {
+      if (holding) return;
+      for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) {
+        var n = ms[i].addedNodes[j]; if (n.nodeType !== 1) continue;
+        var c = n.matches('.flight-card') ? n : (n.querySelector && n.querySelector('.flight-card'));
+        if (c) { (function (c) { setTimeout(function () { hold(c); }, 380); })(c); return; }
+      }
+    }).observe(document.documentElement, {childList: true, subtree: true});
+  } catch (e) { /* never block the demo */ }
+})();
