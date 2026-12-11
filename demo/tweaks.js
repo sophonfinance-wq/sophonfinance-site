@@ -124,7 +124,7 @@
     try {
       if (document.querySelector('script[data-ff-narration]')) return;
       var s = document.createElement('script');
-      s.src = '../narration.js';
+      s.src = '../narration.js?v=20261211-nc';
       s.async = true;
       s.setAttribute('data-ff-narration', '');
       (document.head || document.documentElement).appendChild(s);

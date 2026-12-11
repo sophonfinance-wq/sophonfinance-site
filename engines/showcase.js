@@ -59,7 +59,17 @@ function player(mount, o) {
   q('.fx-count').textContent = 'Step 1 of ' + n; q('.fx-from').src = ART(o.steps[0].from); q('.fx-to').src = ART(o.steps[0].to); q('.fx-dest figcaption').textContent = o.steps[0].cap;
   q('.fx-step').textContent = 'Step 1 \u00B7 ' + o.steps[0].tab; q('.fx-h').textContent = o.steps[0].t; q('.fx-p').textContent = o.steps[0].s; tabs[0].className = 'fx-tab on';
   const nr = o.narr || null, au = new Audio(); au.preload = 'auto'; au.setAttribute('playsinline', '');
-  const say = f => { if (!soundOn || !nr || !f) return; try { au.src = NARR_BASE + f + '.mp3'; au.currentTime = 0; const p = au.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+  // speaking: true from the moment a line starts until it has fully finished (plus a short breath).
+  // Steps never move on while a line is still speaking, so no line is ever cut off by the timer.
+  let speaking = false, fadeT = 0, breathT = 0, preloaded = false;
+  const stopFade = () => { clearInterval(fadeT); fadeT = 0; try { au.volume = 1; } catch (e) {} };
+  const say = f => { if (!soundOn || !nr || !f) return; stopFade(); clearTimeout(breathT);
+    try { speaking = true; au.onended = () => { breathT = setTimeout(() => { speaking = false; }, 450); }; au.onerror = () => { speaking = false; };
+      au.src = NARR_BASE + f + '.mp3'; au.currentTime = 0; au.volume = 1; const p = au.play(); if (p && p.catch) p.catch(() => { speaking = false; }); } catch (e) { speaking = false; } };
+  // a visitor's Next / Skip / Watch again: fade the voice out over a fifth of a second instead of chopping it
+  const hush = () => { clearTimeout(breathT); speaking = false; if (au.paused) return; const src = au.src; clearInterval(fadeT);
+    fadeT = setInterval(() => { try { if (au.src !== src) { stopFade(); return; } const v = au.volume - 0.25; if (v <= 0.05) { au.pause(); stopFade(); } else au.volume = v; } catch (e) { stopFade(); } }, 50); };
+  const preload = () => { if (preloaded || !nr) return; preloaded = true; o.steps.forEach((_, i) => { const a = new Audio(); a.preload = 'auto'; a.src = NARR_BASE + o.narrKey + '/' + (i + 1) + '.mp3'; }); const d = new Audio(); d.preload = 'auto'; d.src = NARR_BASE + nr.done + '.mp3'; };
   const caption = t => { const c = q('.fx-cc span'); if (!t) { c.textContent = ''; return; } c.textContent = t; c.classList.remove('fx-cc-in'); void c.offsetWidth; c.classList.add('fx-cc-in'); };
   const stepFile = i => nr ? o.narrKey + '/' + (i + 1) : null;
   const stepMs = i => { if (!nr) return STEP_MS; const d = nr.dur[i] * 1000; return soundOn ? Math.max(STEP_MS, d + 700) : Math.max(STEP_MS, Math.min(d * 0.7, 6500)); };
@@ -76,13 +86,14 @@ function player(mount, o) {
     lines.appendChild(li); while (lines.children.length > (big ? 6 : 5)) lines.firstElementChild.remove();
     countUp(li.querySelector('b'), 0);
   }
-  async function wait(msOf, i, my) { let done = 0; const bar = q('.fx-prog i'); next = false;
-    while (done < 1) { if (my !== token || skip || next) return; await sleep(100); if (!paused) done += 100 / ((reduce ? 200 : msOf()) * speed); bar.style.width = ((i + Math.min(done, 1)) / n * 100) + '%'; } }
+  async function wait(msOf, i, my) { let done = 0, over = 0; const bar = q('.fx-prog i'); next = false;
+    while (true) { if (my !== token || skip || next) return; await sleep(100); if (!paused) done += 100 / ((reduce ? 200 : msOf()) * speed); bar.style.width = ((i + Math.min(done, 1)) / n * 100) + '%';
+      if (done >= 1) { if (!(soundOn && speaking)) return; if (!paused) over += 100; if (over > 8000) return; } } }
   function showDoc(title, sub, rows) { const d = q('.fx-doc'); if (!title) return;
     d.innerHTML = '<header><i></i><div><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></div></header>' + rows.slice(0, 4).map(r => '<div class="r"><span>' + esc(r[0]) + '</span><em>' + esc(r[1]) + '</em></div>').join('');
     d.classList.remove('show'); void d.offsetWidth; d.classList.add('show'); }
   async function play(lineFn, finish) {
-    const my = ++token; au.pause(); caption(''); paused = false; skip = preSkip; preSkip = false; touched = false;
+    const my = ++token; hush(); caption(''); paused = false; skip = preSkip; preSkip = false; touched = false;
     el.classList.remove('fin'); el.classList.add('go'); ['pause', 'next', 'slow', 'skip'].forEach(a => btn(a).hidden = false); btn('replay').hidden = true; btn('pause').textContent = 'Pause';
     svg.unpauseAnimations && svg.unpauseAnimations();
     lines.innerHTML = '<li class="fx-empty">The figures appear here as they are worked out.</li>'; src.innerHTML = '';
@@ -99,7 +110,7 @@ function player(mount, o) {
       setTimeout(() => { if (here()) showDoc((s.docs || [])[0] || s.cap, o.company.split(' · ').pop() + ' · demo file', ls); }, 250);
       ls.forEach((l, k) => setTimeout(() => { if (here()) addLine(l); }, 900 + k * Math.min(650, 1800 / ls.length)));
       if (nr) { caption(nr.text[i]); say(stepFile(i)); }
-      await wait(() => stepMs(i), i, my); au.pause();
+      await wait(() => stepMs(i), i, my);
     }
     if (my !== token) return; cur = -1;
     const res = await finish();
@@ -113,13 +124,13 @@ function player(mount, o) {
     ['pause', 'next', 'slow', 'skip'].forEach(a => btn(a).hidden = true); q('.fx-doc').classList.remove('show'); btn('replay').hidden = false;
   }
   btn('pause').addEventListener('click', () => { paused = !paused; btn('pause').textContent = paused ? 'Resume' : 'Pause'; el.classList.toggle('fx-paused', paused); if (paused) au.pause(); else if (soundOn && cur >= 0 && au.src) { const p = au.play(); if (p && p.catch) p.catch(() => {}); } svg[paused ? 'pauseAnimations' : 'unpauseAnimations'] && svg[paused ? 'pauseAnimations' : 'unpauseAnimations'](); });
-  btn('next').addEventListener('click', () => { au.pause(); next = true; paused = false; el.classList.remove('fx-paused'); btn('pause').textContent = 'Pause'; });
+  btn('next').addEventListener('click', () => { hush(); next = true; paused = false; el.classList.remove('fx-paused'); btn('pause').textContent = 'Pause'; });
   btn('slow').addEventListener('click', () => { speed = speed === 1 ? 1.7 : 1; btn('slow').textContent = speed === 1 ? 'Slower' : 'Normal speed'; });
-  btn('skip').addEventListener('click', () => { au.pause(); skip = true; paused = false; if (!el.classList.contains('go')) preSkip = true; });
+  btn('skip').addEventListener('click', () => { hush(); skip = true; paused = false; if (!el.classList.contains('go')) preSkip = true; });
   btn('sound').hidden = !nr;
   btn('sound').addEventListener('click', () => { soundOn = !soundOn; const b = btn('sound'); b.textContent = soundOn ? 'Sound on' : 'Sound off'; b.classList.toggle('on', soundOn);
-    if (!soundOn) { au.pause(); return; } if (cur >= 0) say(stepFile(cur)); else if (el.classList.contains('fin')) say(nr.done); });
-  return {el, play, onReplay: f => btn('replay').addEventListener('click', f), stop: () => { token++; au.pause(); }};
+    if (!soundOn) { hush(); return; } preload(); if (cur >= 0) say(stepFile(cur)); else if (el.classList.contains('fin')) say(nr.done); });
+  return {el, play, onReplay: f => btn('replay').addEventListener('click', f), stop: () => { token++; hush(); }};
 }
 
 /* ---------- engines/*.html ---------- */

@@ -262,7 +262,8 @@
   // The opening line is never cut for stage 1 (they belong together), and the closing line is never cut.
   var cutT = 0;
   function armCut() {
-    clearInterval(cutT);
+    // Lines are never cut short any more: the line speaking always finishes, then the newest stage's line plays.
+    clearInterval(cutT); return;
     var c = S.current, n = S.pending;
     if (!c || !n || !audio || !c.breaks || !c.breaks.length) return;
     if (c.trigger === 'end' || (c.trigger === 'start' && n.trigger === 'stage:1')) return;
