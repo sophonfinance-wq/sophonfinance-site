@@ -123,18 +123,19 @@ a{ color:inherit; text-decoration:none; }
     SUBJ[m].forEach(function(x){
       var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', x[0] === id);
       b.appendChild(document.createTextNode(x[1])); var n = document.createElement('small'); n.textContent = x[2]; b.appendChild(n);
-      b.addEventListener('click', function(){ pick(x[0], true); }); subjBar.appendChild(b);
+      b.addEventListener('click', function(){ autoRun = true; pick(x[0], true); }); subjBar.appendChild(b);
     });
     tabs.forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('data-m') === m); });
     stage.setAttribute('aria-labelledby', 'm-' + m);
     frame.title = 'F1 Finance ' + NAMES[m] + ' demo';
     document.title = 'Demo hub · ' + NAMES[m] + ' | Sophon Finance';
-    var src = id + '/index.html';
+    var src = id + '/index.html' + (autoRun ? '?autoplay=1' : '');
     if (READY[m]) { stage.classList.remove('empty'); if (frame.getAttribute('src') !== src) frame.src = src; }
     else { stage.classList.add('empty'); frame.removeAttribute('src'); }
     if (push) history.replaceState(null, '', '#' + id);
   }
   tabs.forEach(function(t){ t.addEventListener('click', function(){ pick(last[t.getAttribute('data-m')], true); }); });
+  var autoRun = !!location.hash; // a direct link to one demo plays it by itself
   pick((location.hash || '').slice(1) || 'tax-941', false);
   window.addEventListener('hashchange', function(){ pick(location.hash.slice(1), false); });
 })();

@@ -66,6 +66,13 @@
     }
   };
   new MutationObserver(accept).observe(document.documentElement, { childList: true, subtree: true });
+  // ?autoplay=1 (direct links from the demo hub): press the run button for the visitor once it appears.
+  if (/[?&]autoplay=1\b/.test(location.search)) {
+    var tries = 0, auto = sI.call(window, function () {
+      var b = document.querySelector('button.simple-primary, .simple-primary button');
+      if ((b && !b.disabled && b.offsetParent) || ++tries > 80) { clearInterval(auto); if (b && !b.disabled) sT.call(window, function () { b.click(); }, 700); }
+    }, 250);
+  }
 
   // ---- 3. web-demo polish: replay wording, and hide controls that only work in the desktop machine ----
   var hide = document.createElement('style');
