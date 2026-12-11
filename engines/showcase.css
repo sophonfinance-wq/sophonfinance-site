@@ -11,6 +11,7 @@
 .fx-ctl{display:flex;gap:7px;flex:none}
 .fx-ctl button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 13px;font:600 12.5px/1 'Jost',sans-serif;transition:background .2s,border-color .2s}
 .fx-ctl button:hover{background:var(--soft);border-color:#d3d7f3}
+.fx-ctl .fx-hot:hover{background:linear-gradient(90deg,#f26a1f,#f04a3f,#e02d66);border:0}
 .fx-ctl .fx-hot{border:0;color:#fff;background:linear-gradient(90deg,#ff7a2f,#ff5b4f,#f23d76);box-shadow:0 8px 20px -8px #ff5b4f}
 .fx-tabs{display:flex;gap:8px;padding:12px 22px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);background:#fbfbfe}
 .fx-tabs::-webkit-scrollbar{display:none}
@@ -18,7 +19,7 @@
 .fx-tab i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#e9ebf6;color:var(--ink2);font:700 11.5px/1 'Jost',sans-serif;font-style:normal;transition:all .35s}
 .fx-tab.on{background:#fff;border-color:#d7dbf5;color:var(--ink);box-shadow:0 6px 16px -8px #4f5bd566}
 .fx-tab.on i{background:var(--ink);color:#fff}
-.fx-tab.ok{color:var(--ink)}.fx-tab.ok i{background:#dff3ea;color:var(--ok)}
+.fx-tab.ok{color:var(--ink)}.fx-tab.ok i{background:#dff3ea;color:var(--ok);font-size:0}.fx-tab.ok i::after{content:"\2713";font-size:13px}
 .fx-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.05fr);gap:22px;padding:26px 24px 18px;min-height:390px}
 .fx-copy{display:flex;flex-direction:column;min-width:0}
 .fx-step{color:var(--acc);font:700 11px/1 'Jost',sans-serif;letter-spacing:.16em;text-transform:uppercase}
@@ -57,13 +58,14 @@
 .fx-stamp{position:absolute;left:2%;top:6%;padding:6px 12px;border:2.5px solid var(--ok);border-radius:10px;color:var(--ok);background:#ffffffe6;font:700 12px/1.15 'Jost',sans-serif;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-8deg) scale(2.4);opacity:0;transition:transform .5s cubic-bezier(.2,1.6,.4,1),opacity .3s}
 .fx-stamp.warn{border-color:#c2410c;color:#c2410c}
 .fx.fin .fx-stamp{transform:rotate(-8deg) scale(1);opacity:1}
+.fx-paused .fx-route{animation-play-state:paused}
 .fx.fin .fx-route{animation:none;opacity:.5}
 body.f1s-on #process,body.f1s-on #motion-track,body.f1s-on #empty-hint{display:none}
 body.f1s-on .grid{align-items:start}
 /* reveal of the computed results below the player */
 .f1s-in{animation:fxIn .55s cubic-bezier(.2,.8,.2,1) both}
 .f1s-pop{animation:fxPop .5s cubic-bezier(.2,1.4,.4,1) both}
-.f1s-wait{opacity:0;transition:opacity .5s}
+.f1s-wait{opacity:0;visibility:hidden}
 .f1s-sweep{position:relative}
 .f1s-sweep::after{content:"";position:absolute;left:0;right:0;top:0;height:40px;background:linear-gradient(#7c85e800,#7c85e833,#7c85e800);animation:fxScan 1.4s ease-in-out both;pointer-events:none}
 @keyframes fxDash{to{stroke-dashoffset:-24}}

@@ -13,25 +13,15 @@ const usd = c => new Intl.NumberFormat('en-US', {style: 'currency', currency: 'U
 
 // ---- scrolling that follows the run until the visitor scrolls or taps ----
 let touched = false, glideId = 0;
-['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, () => { touched = true; glideId++; }, {passive: true}));
+['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => { touched = true; glideId++; }, {passive: true}));
 function glide(to) { const id = ++glideId, from = scrollY, t0 = performance.now(), dur = reduce ? 0 : 800;
   (function f(t) { if (id !== glideId) return; const k = dur ? Math.min(1, (t - t0) / dur) : 1; scrollTo(0, from + (to - from) * (k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2)); if (k < 1) requestAnimationFrame(f); })(t0);
   setTimeout(() => { if (id === glideId) scrollTo(0, to); }, dur + 60); }
 function follow(el, top) { if (touched || !el) return; const r = el.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * (top ? .15 : .45)) glide(Math.max(0, scrollY + r.top - 16)); }
 
 // ---- counting figures up to their exact final text ----
-function countUp(node, delay) {
-  const final = node.textContent, m = final.match(/-?\$?\d[\d,]*(?:\.\d+)?/);
-  node.classList.remove('f1s-pop'); void node.offsetWidth; node.style.animationDelay = delay + 'ms'; node.classList.add('f1s-pop');
-  if (!m || reduce) return;
-  const tok = m[0], neg = tok[0] === '-', dollar = tok.includes('$'), target = Math.abs(parseFloat(tok.replace(/[^\d.]/g, ''))), dec = (tok.split('.')[1] || '').length;
-  if (!isFinite(target) || target === 0) return;
-  const fmt = v => (neg ? '-' : '') + (dollar ? '$' : '') + v.toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec});
-  const t0 = performance.now() + delay, dur = 1100;
-  node.textContent = final.replace(tok, fmt(0));
-  setTimeout(() => { node.textContent = final; }, delay + dur + 120); // exact figure even if animation frames are paused
-  (function tick(t) { const k = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
-    if (node.textContent === final && k > 0) return; node.textContent = k < 1 ? final.replace(tok, fmt(target * e)) : final; if (k < 1) requestAnimationFrame(tick); })(performance.now());
+function countUp(node, delay) { // figures arrive final and exact; only the card pops in
+  node.classList.remove('f1s-pop'); void node.offsetWidth; node.style.animationDelay = (delay || 0) + 'ms'; node.classList.add('f1s-pop');
 }
 function reveal(parts) {
   (parts.stats || []).forEach(n => countUp(n, 0));
@@ -61,7 +51,9 @@ function player(mount, o) {
   const q = s => el.querySelector(s), tabs = el.querySelectorAll('.fx-tab'), n = o.steps.length, lines = q('.fx-lines'), src = q('.fx-src ul'), svg = q('svg');
   new Set(o.steps.flatMap(s => [s.from, s.to]).concat(['approval-stamp', 'dest-review-package'])).forEach(a => { const i = new Image(); i.src = ART(a); });
   const btn = a => q('[data-a="' + a + '"]');
-  let paused = false, skip = false, token = 0;
+  q('.fx-count').textContent = 'Step 1 of ' + n; q('.fx-from').src = ART(o.steps[0].from); q('.fx-to').src = ART(o.steps[0].to); q('.fx-dest figcaption').textContent = o.steps[0].cap;
+  q('.fx-step').textContent = 'Step 1 \u00B7 ' + o.steps[0].tab; q('.fx-h').textContent = o.steps[0].t; q('.fx-p').textContent = o.steps[0].s; tabs[0].className = 'fx-tab on';
+  let paused = false, skip = false, preSkip = false, token = 0;
   function scene(s, label, title, text) {
     el.classList.remove('fx-swap'); void el.offsetWidth; el.classList.add('fx-swap');
     q('.fx-from').src = ART(s.from); q('.fx-to').src = ART(s.to); q('.fx-dest figcaption').textContent = s.cap;
@@ -77,7 +69,7 @@ function player(mount, o) {
   async function wait(ms, i, my) { let left = reduce ? 200 : ms; const bar = q('.fx-prog i');
     while (left > 0) { if (my !== token || skip) return; await sleep(100); if (!paused) left -= 100; bar.style.width = ((i + 1 - left / ms) / n * 100) + '%'; } }
   async function play(lineFn, finish) {
-    const my = ++token; paused = skip = false; touched = false;
+    const my = ++token; paused = false; skip = preSkip; preSkip = false; touched = false;
     el.classList.remove('fin'); el.classList.add('go'); btn('pause').hidden = btn('skip').hidden = false; btn('replay').hidden = true; btn('pause').textContent = 'Pause';
     svg.unpauseAnimations && svg.unpauseAnimations();
     lines.innerHTML = '<li class="fx-empty">The figures appear here as they are worked out.</li>'; src.innerHTML = '';
@@ -99,50 +91,49 @@ function player(mount, o) {
     if (my !== token) return;
     tabs.forEach(t => t.className = 'fx-tab ok'); q('.fx-count').textContent = 'Complete'; q('.fx-prog i').style.width = '100%';
     el.classList.remove('go'); el.classList.add('fin'); svg.pauseAnimations && svg.pauseAnimations();
-    scene({from: 'dest-review-package', to: 'approval-stamp', cap: res.cap}, 'Complete', res.title, res.text);
+    scene({from: o.deliverable || 'report-trial-balance', to: 'approval-stamp', cap: res.cap}, 'Complete', res.title, res.text);
     const st = q('.fx-stamp'); st.textContent = res.stamp; st.className = 'fx-stamp' + (res.warn ? ' warn' : '');
     lines.innerHTML = ''; res.lines.forEach((l, k) => setTimeout(() => addLine(l, true), k * 160));
     btn('pause').hidden = btn('skip').hidden = true; btn('replay').hidden = false;
-    setTimeout(() => follow(res.after), reduce ? 0 : 3200);
   }
-  btn('pause').addEventListener('click', () => { paused = !paused; btn('pause').textContent = paused ? 'Resume' : 'Pause'; el.querySelectorAll('.fx-a').forEach(a => a.style.animationPlayState = paused ? 'paused' : ''); svg[paused ? 'pauseAnimations' : 'unpauseAnimations'] && svg[paused ? 'pauseAnimations' : 'unpauseAnimations'](); });
-  btn('skip').addEventListener('click', () => { skip = true; paused = false; });
+  btn('pause').addEventListener('click', () => { paused = !paused; btn('pause').textContent = paused ? 'Resume' : 'Pause'; el.classList.toggle('fx-paused', paused); svg[paused ? 'pauseAnimations' : 'unpauseAnimations'] && svg[paused ? 'pauseAnimations' : 'unpauseAnimations'](); });
+  btn('skip').addEventListener('click', () => { skip = true; paused = false; if (!el.classList.contains('go')) preSkip = true; });
   return {el, play, onReplay: f => btn('replay').addEventListener('click', f), stop: () => { token++; }};
 }
 
 /* ---------- engines/*.html ---------- */
 const S = (tab, t, s, from, to, cap, docs) => ({tab, t, s, from, to, cap, docs});
 const ENG = {
-  close: {machine: 'Accounting Machine', company: 'Demo hardware company · October 2026', steps: [
+  close: {machine: 'Accounting Machine', company: 'Demo hardware company · October 2026', deliverable: 'folder-worksheets', steps: [
     S('Evidence', 'Gather the Month’s Evidence', 'Bank, receivables, inventory and payroll support for the month are read in.', 'folder-this-year', 'system-records', 'October evidence', ['Bank statement', 'AR subledger', 'Payroll register']),
     S('Subledgers', 'Tie Each Subledger to the Ledger', 'Every subledger balance is compared with the general ledger, to the cent.', 'system-accounting', 'reconciliation', 'Subledger vs GL', ['Inventory report', 'General ledger']),
     S('Accruals', 'Test the Accrual Threshold', 'Warranty and freight accruals above the threshold become proposed journals.', 'research-rulebook', 'dest-checks', 'Threshold test', ['Accrual support']),
-    S('Checklist', 'Count What Is Done and Pending', 'Completed tasks close. Proposed journals wait for a person to approve.', 'report-trial-balance', 'dest-review-package', 'Close checklist', ['Close checklist'])]},
-  workpaper: {machine: 'Audit Machine', company: 'Demo hardware company · Oct 31, 2026', steps: [
-    S('Records', 'Read the Dated Source Records', 'Prior-year workpapers and the trial balance are pulled for the period end.', 'folder-last-year', 'folder-worksheets', 'Carry-down', ['Prior-year workpapers', 'Unadjusted trial balance']),
-    S('Leads', 'Build the Account Leads', 'Assets and liabilities get separate lead schedules with signed balances.', 'folder-worksheets', 'report-trial-balance', 'Lead schedules', ['AR detail', 'Warranty reserve calc']),
-    S('Tie-out', 'Compare Leads with the Trial Balance', 'Each lead is tied back to the independent trial balance.', 'report-trial-balance', 'reconciliation', 'Lead vs TB', ['Freight accrual']),
-    S('Adjustments', 'Route Proposed Adjustments', 'Adjustments above the threshold are proposed, never posted, until approved.', 'dest-tax-changes', 'dest-review-package', 'Proposed entries', ['Reviewer queue'])]},
-  triangulate: {machine: 'Audit Machine', company: 'Demo hardware company · October 2026', steps: [
+    S('Checklist', 'Count What Is Done and Pending', 'Completed tasks close. Proposed journals wait for a person to approve.', 'report-trial-balance', 'folder-worksheets', 'Close checklist', ['Close checklist'])]},
+  workpaper: {machine: 'Audit Machine', company: 'Demo hardware company · Oct 31, 2026', deliverable: 'folder-worksheets', steps: [
+    S('Records', 'Read the Dated Source Records', 'Prior-year workpapers and the trial balance are pulled for the period end.', 'folder-last-year', 'system-records', 'Source records', ['Prior-year workpapers', 'Unadjusted trial balance']),
+    S('Leads', 'Build the Account Leads', 'Assets and liabilities get separate lead schedules with signed balances.', 'system-records', 'folder-worksheets', 'Lead schedules', ['AR detail', 'Warranty reserve calc']),
+    S('Tie-out', 'Compare Leads with the Trial Balance', 'Each lead is tied back to the independent trial balance.', 'folder-worksheets', 'report-trial-balance', 'Lead vs trial balance', ['Freight accrual']),
+    S('Adjustments', 'Route Proposed Adjustments', 'Adjustments above the threshold are proposed, never posted, until approved.', 'dest-tax-changes', 'state-empty-inbox', 'Reviewer queue', ['Reviewer queue'])]},
+  triangulate: {machine: 'Audit Machine', company: 'Demo hardware company · October 2026', deliverable: 'dest-checks', steps: [
     S('Controls', 'Select the Month’s Controls', 'Five controls are picked for independent testing.', 'system-records', 'folder-tax-details', 'Control set', ['Control register']),
-    S('Three sources', 'Compare Three Independent Sources', 'ERP, general ledger and outside evidence are lined up value by value.', 'system-accounting', 'reconciliation', 'Source A · B · C', ['ERP extract', 'General ledger', 'Bank and vendor evidence']),
-    S('Tolerance', 'Apply the Variance Tolerance', 'Differences inside policy pass. Anything beyond it is flagged.', 'research-rulebook', 'dest-checks', 'Tolerance test', ['Variance policy']),
-    S('Exceptions', 'Report Every Unresolved Exception', 'One open exception holds the whole test for a person.', 'state-missing-document', 'dest-review-package', 'Exception report', ['Journal approvals'])]},
-  investor: {machine: 'Accounting Machine', company: 'Demo joint venture · October 2026', steps: [
-    S('Records', 'Read the Monthly JV Records', 'Income statement, balance sheet and distribution log for the month.', 'folder-this-year', 'system-accounting', 'JV records', ['JV income statement', 'JV balance sheet']),
-    S('Statements', 'Calculate the Statement Totals', 'Net income and equity are recomputed from the source figures.', 'system-accounting', 'dest-profit', 'Statement totals', ['Distribution log']),
-    S('Ownership', 'Apply the Ownership Share', 'The investor’s percentage is applied line by line.', 'ownership-tree', 'dest-owner-shares', 'Investor share', ['Operating agreement']),
-    S('Investment', 'Reconcile the Investment', 'Opening balance, income share and distributions roll to the ending investment.', 'reconciliation', 'dest-review-package', 'Investor package', ['Investment ledger'])]},
-  rollforward: {machine: 'Accounting Machine', company: 'Demo hardware company · October 2026', steps: [
-    S('Opening', 'Read the Opening Trial Balance', 'Signed opening balances are loaded account by account.', 'folder-last-year', 'report-trial-balance', 'Opening TB', ['Prior trial balance']),
+    S('Three sources', 'Compare Three Independent Sources', 'ERP, general ledger and outside evidence are lined up value by value.', 'system-accounting', 'dest-checks', 'Source A · B · C', ['ERP extract', 'General ledger', 'Bank and vendor evidence']),
+    S('Tolerance', 'Apply the Variance Tolerance', 'Differences inside policy pass. Anything beyond it is flagged for a person.', 'research-rulebook', 'research-verified', 'Tolerance test', ['Variance policy']),
+    S('Exceptions', 'Report Every Unresolved Exception', 'One open exception holds the whole test for a person.', 'state-missing-document', 'state-empty-inbox', 'Exception queue', ['Journal approvals'])]},
+  investor: {machine: 'Accounting Machine', company: 'Demo joint venture · October 2026', deliverable: 'dest-profit', steps: [
+    S('Records', 'Read the Monthly JV Records', 'Income statement, balance sheet and distribution log for the month.', 'folder-this-year', 'system-accounting', 'JV records', ['JV income statement', 'JV balance sheet', 'Distribution log']),
+    S('Statements', 'Calculate the Statement Totals', 'Net income and equity are recomputed from the source figures.', 'system-accounting', 'dest-profit', 'Statement totals', ['General ledger']),
+    S('Ownership', 'Apply the Ownership Share', 'The investor’s percentage is applied to income and distributions.', 'ownership-tree', 'dest-owner-shares', 'Investor share', ['Operating agreement']),
+    S('Investment', 'Roll the Investment Forward', 'Opening balance, plus the income share, less distributions, gives the ending investment.', 'reconciliation', 'dest-starting-figures', 'Investment roll-forward', ['Investment ledger'])]},
+  rollforward: {machine: 'Accounting Machine', company: 'Demo hardware company · October 2026', deliverable: 'dest-starting-figures', steps: [
+    S('Opening', 'Read the Opening Trial Balance', 'Signed opening balances are loaded account by account.', 'folder-last-year', 'report-trial-balance', 'Opening trial balance', ['Prior trial balance']),
     S('Activity', 'Apply the Debits and Credits', 'Dated activity rolls each account forward to its ending balance.', 'system-accounting', 'dest-starting-figures', 'Ending balances', ['GL activity']),
     S('Mapping', 'Check the ERP Mapping', 'Large movements are held for a person to confirm the account mapping.', 'system-records', 'ownership-tree', 'Account mapping', ['ERP chart of accounts']),
     S('Tie-out', 'Reconcile Every Account and Total', 'Debits equal credits, and every account ties to an independent trial balance.', 'reconciliation', 'dest-checks', 'Debits = credits', ['Independent TB'])]},
-  expense: {machine: 'Accounting Machine', company: 'Demo hardware company · October 2026', steps: [
+  expense: {machine: 'Accounting Machine', company: 'Demo hardware company · October 2026', deliverable: 'system-invoices', steps: [
     S('Statement', 'Read the Card Statement', 'Dated card transactions and receipts for the month.', 'system-email', 'folder-this-year', 'Card statement', ['Card statement', 'Receipts']),
     S('Foot', 'Foot the Statement', 'Coded rows are added up and tied to the statement total.', 'system-invoices', 'dest-checks', 'Statement total', ['Coding rules']),
     S('Policy', 'Apply the Meal Limit', 'Meals over the per-person limit are held.', 'research-rulebook', 'state-missing-document', 'Policy test', ['Expense policy']),
-    S('Approvals', 'Separate Approved and Held', 'Approved spend moves on. Held items wait for the controller.', 'approval-stamp', 'dest-review-package', 'Review export', ['Manager approvals'])]}
+    S('Approvals', 'Separate Approved and Held', 'Approved spend moves on. Held items wait for the controller.', 'approval-stamp', 'state-empty-inbox', 'Held for the controller', ['Manager approvals'])]}
 };
 const slug = document.body.dataset.demo;
 if (slug && ENG[slug] && document.getElementById('run') && typeof window.F1_CALC === 'function') {
@@ -151,19 +142,46 @@ if (slug && ENG[slug] && document.getElementById('run') && typeof window.F1_CALC
   const p = player(document.querySelector('.grid'), cfg);
   let internal = false, data = null;
   const val = c => c.unit === 'USD' ? usd(c.left) : c.left + ' ' + c.unit;
-  const lineFn = i => { if (!data) return []; const per = Math.ceil(data.checks.length / cfg.steps.length);
-    return data.checks.slice(i * per, i * per + per).map(c => [c.label.replace(/ = .*$/, '').replace(/:.*$/, ''), c.pass ? val(c) : 'Needs review', c.pass ? 'ok' : 'warn']); };
+  const short = l => l.replace(/ = .*$/, '').replace(/: source$/, '').replace(/:.*$/, '');
+  // Lines shown for each step. Every figure is the page's own computed value, written in final.
+  const CUSTOM = {
+    investor(i) {
+      const r = k => (data.rows.find(x => x[0] === k) || []), pct = $('ownership').value;
+      return [
+        [['JV revenue', r('Revenue')[1]], ['JV operating expenses', r('Operating expenses')[1]], ['JV distributions paid', r('Investment · distributions')[1]]],
+        [['JV net income', r('Net income')[1], 'ok'], ['JV ending equity', r('Ending equity')[1], 'ok']],
+        [['Investor ownership', pct + '%'], ['Income share (' + pct + '% × ' + r('Net income')[1] + ')', r('Net income')[2], 'ok'], ['Distributions share (' + pct + '%)', r('Investment · distributions')[2], 'ok']],
+        [['Opening investment', r('Investment · opening')[2]], ['Plus income share', r('Investment · income movement')[2]], ['Less distributions', r('Investment · distributions')[2]], ['Ending investment', r('Investment · ending')[2], 'ok']]][i];
+    },
+    triangulate(i) {
+      const rows = data.rows, num = x => x[4] !== 'Consistent' && x[4] !== 'Mismatch', okr = x => x[6] === 'Passed';
+      return [
+        rows.map(x => [x[0], 'Selected']).slice(0, 5),
+        rows.filter(num).map(x => [x[0] + ' (A · B · C)', x[1] === x[2] && x[2] === x[3] ? x[1] + ' in all three' : 'Variance ' + x[4]]),
+        rows.map(x => [x[0], num(x) ? (x[5] === '0' ? (x[4] === '0' ? 'Exact match' : x[4] + ' off') : x[4] + ' within ' + x[5]) : (okr(x) ? 'Sources agree' : 'Sources disagree'), okr(x) ? 'ok' : 'warn']),
+        [['Controls tested', String(rows.length)], ['Passed', String(rows.filter(okr).length), 'ok'], ...rows.filter(x => !okr(x)).map(x => [x[0], 'Needs review', 'warn'])]][i];
+    }
+  };
+  const lineFn = i => { if (!data) return []; if (CUSTOM[slug]) return CUSTOM[slug](i);
+    const per = Math.ceil(data.checks.length / cfg.steps.length);
+    return data.checks.slice(i * per, i * per + per).map(c => [short(c.label), c.pass ? val(c) : 'Needs review', c.pass ? 'ok' : 'warn']); };
+  const why = c => { const first = (c.reason || '').split(/\.\s|;\s/)[0].replace(/\.$/, '');
+    if (c.unit === 'mismatches') return short(c.label) + ': sources disagree';
+    if (/^Mapping review/.test(c.label)) return c.left + ' account' + (c.left === 1 ? ' needs' : 's need') + ' mapping approval';
+    return first && first.length <= 60 ? first : short(c.label) + ': ' + c.left + ' ' + c.unit; };
   async function finish() {
     window.F1_STEP_MS = 0; internal = true;
     const done = new Promise(r => document.addEventListener('f1:done', r, {once: true}));
     run.click(); internal = false; await done; window.F1_STEP_MS = 350;
-    const failed = document.querySelectorAll('#ties .tie.failed').length;
+    const failed = data.checks.filter(c => !c.pass);
     reveal({stats: [...document.querySelectorAll('#stats strong')], blocks: [document.querySelector('#result .table-wrap')], rows: [...document.querySelectorAll('#rows tr')], ties: [...document.querySelectorAll('#ties .tie')]});
-    return {title: failed ? 'Ready for a Person to Review' : 'Every Check Ties Out', text: failed ? failed + ' item' + (failed === 1 ? '' : 's') + ' routed to the reviewer. Nothing is approved or posted for them.' : 'All tie-out checks passed. The package is ready for review.',
-      cap: 'Review package', stamp: failed ? 'Needs reviewer approval' : 'Ready for review', warn: !!failed, after: $('result'),
+    return {title: failed.length ? 'Ready for a Person to Review' : 'Every Check Ties Out',
+      text: failed.length ? 'Routed to the reviewer: ' + failed.map(why).join('; ') + '. Nothing is approved or posted.' : 'All tie-out checks passed. The package is ready for review.',
+      cap: failed.length ? 'Awaiting approval' : 'Ready for review', stamp: failed.length ? 'Needs reviewer approval' : 'Ready for review', warn: !!failed.length,
       lines: data.labels.map((l, k) => [l, data.stats[k]])};
   }
-  const go = () => { data = window.F1_CALC(); if (!data) { internal = true; run.click(); internal = false; return; } p.play(lineFn, finish); };
+  const go = () => { data = window.F1_CALC(); if (!data) { internal = true; run.click(); internal = false; return; }
+    $('result').hidden = true; $('download').disabled = true; p.play(lineFn, finish); };
   document.addEventListener('click', e => { if (!internal && e.target.closest && e.target.closest('#run')) { e.preventDefault(); e.stopImmediatePropagation(); go(); } }, true);
   p.onReplay(go);
   setTimeout(go, START_MS);
@@ -173,15 +191,15 @@ if (slug && ENG[slug] && document.getElementById('run') && typeof window.F1_CALC
 if (document.getElementById('allocationRows') && document.getElementById('run')) {
   const $ = id => document.getElementById(id), run = $('run');
   const steps = [
-    S('Contract', 'Read the Signed Contract', 'Contract C-1042 bundles hardware, a 12-month subscription and setup.', 'folder-tax-details', 'research-rulebook', 'Contract C-1042', ['Signed contract', 'SSP price list']),
+    S('Contract', 'Read the Signed Contract', 'Contract C-1042 bundles hardware, a 12-month subscription and setup.', 'folder-tax-details', 'dest-tax-changes', 'Contract C-1042', ['Signed contract', 'SSP price list']),
     S('Allocate', 'Allocate by Standalone Price', 'The price is split across the three promises by relative standalone selling price.', 'research-rulebook', 'dest-owner-shares', 'Relative SSP', ['SSP policy']),
     S('Recognize', 'Recognize Revenue on the Evidence', 'Hardware on acceptance, subscription over the term, setup as it is completed.', 'system-invoices', 'dest-profit', 'Revenue to date', ['Shipment record', 'Acceptance certificate']),
     S('Inventory', 'Roll Forward Finished Goods', 'Built units, shipped units and the cost variance move through inventory.', 'system-records', 'report-trial-balance', 'Finished goods', ['Build cost report']),
-    S('Entries', 'Prepare Entries for Approval', 'Journal entries are drafted. Nothing posts until a person approves.', 'dest-tax-changes', 'dest-review-package', 'Posting preview', ['Subscription log'])];
+    S('Entries', 'Prepare Entries for Approval', 'Journal entries are drafted. Nothing posts until a person approves.', 'report-trial-balance', 'system-accounting', 'Proposed journal entries', ['Subscription log'])];
   const outs = ['outHardware', 'outRevenue', 'outLiability', 'outEnding'].map($);
-  const blocks = [...document.querySelectorAll('#view-workflow .table-wrap'), $('journal')];
+  const view = $('view-workflow'), hideEls = () => [outs[0].closest('.stat-grid'), ...view.querySelectorAll('.section-title, .table-wrap'), $('journal')].filter(Boolean);
   const mount = document.querySelector('[role="tablist"]') || outs[0].closest('.card');
-  const p = player(mount, {machine: 'Accounting Machine', company: 'Demo hardware company · Contract C-1042', steps});
+  const p = player(mount, {machine: 'Accounting Machine', company: 'Demo hardware company · Contract C-1042', deliverable: 'dest-profit', steps});
   const cells = sel => [...document.querySelectorAll(sel)].map(tr => [...tr.children].map(td => td.textContent.trim()));
   const money = v => new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 0}).format(Number(v) || 0);
   let L = [];
@@ -189,21 +207,21 @@ if (document.getElementById('allocationRows') && document.getElementById('run'))
     const alloc = cells('#allocationRows tr').filter(r => r.length >= 4), inv = cells('#inventoryRows tr').filter(r => r.length >= 3);
     L = [
       [['Transaction price', money($('price').value)], ['Hardware units', $('units').value], ['Subscription months delivered', $('months').value]],
-      alloc.slice(0, 4).map(r => [r[0] + ' allocated', r[2]]),
+      alloc.slice(0, 4).map(r => [r[0] + ' allocated', r[2], /total/i.test(r[0]) ? 'ok' : '']),
       alloc.slice(0, 4).map(r => [r[0] + ' recognized', r[3]]),
       inv.slice(0, 5).map(r => [r[0], r[2]]),
-      [['Remaining contract liability', outs[2].textContent], ['Proposed entries', ($('journal').textContent.match(/^\s*(Dr|Cr)\b/gm) || []).length + ' lines', 'warn']]];
+      [['Remaining contract liability', outs[2].textContent], ['Journal entries', 'Proposed · needs approval', 'warn']]];
   }
   async function finish() {
-    run.click(); outs.concat(blocks).forEach(n => n.classList.remove('f1s-wait'));
+    run.click();
     const finalLines = [...document.querySelectorAll('.stat')].slice(0, 4).map(s => [s.querySelector('label').textContent.replace('*', ''), s.querySelector('strong').textContent]);
-    reveal({stats: outs, blocks, rows: [...document.querySelectorAll('#allocationRows tr, #inventoryRows tr')]});
-    return {title: 'Ready for a Person to Review', text: 'The allocation foots to the contract price. Proposed entries wait for the accounting owner to approve.', cap: 'Review package', stamp: 'Proposed · needs approval', warn: false, after: outs[0].closest('.card'),
-      lines: finalLines};
+    hideEls().forEach(n => n.classList.remove('f1s-wait'));
+    reveal({stats: outs, blocks: [...view.querySelectorAll('.table-wrap')], rows: [...document.querySelectorAll('#allocationRows tr, #inventoryRows tr')]});
+    return {title: 'Ready for a Person to Review', text: 'The allocation foots to the contract price. Proposed entries wait for the accounting owner to approve.', cap: 'Awaiting approval', stamp: 'Proposed · needs approval', warn: false, lines: finalLines};
   }
-  const go = () => { snapshotLines(); outs.concat(blocks).forEach(n => n.classList.add('f1s-wait')); p.play(i => L[i], finish); };
+  const go = () => { snapshotLines(); hideEls().forEach(n => n.classList.add('f1s-wait')); p.play(i => L[i], finish); };
   p.onReplay(go);
-  document.querySelectorAll('#view-workflow input').forEach(i => i.addEventListener('input', () => { p.stop(); outs.concat(blocks).forEach(n => n.classList.remove('f1s-wait')); }));
+  document.querySelectorAll('#view-workflow input').forEach(i => i.addEventListener('input', () => { p.stop(); hideEls().forEach(n => n.classList.remove('f1s-wait')); }));
   setTimeout(go, START_MS);
 }
 })();
