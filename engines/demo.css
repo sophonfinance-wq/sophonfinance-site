@@ -28,3 +28,5 @@ tr{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:7p
 }
 
 .fields{grid-template-columns:minmax(0,1fr)}.grid>article:first-child .card-head{flex-wrap:wrap}
+
+.step.failed{color:var(--red);border-color:#d9a49d;background:var(--red-bg)}
