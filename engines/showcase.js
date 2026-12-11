@@ -50,8 +50,9 @@ function countUp(node, delay) {
   const fmt = v => (neg ? '-' : '') + (dollar ? '$' : '') + v.toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec});
   const t0 = performance.now() + delay, dur = 1100;
   node.textContent = final.replace(tok, fmt(0));
+  setTimeout(() => { node.textContent = final; }, delay + dur + 120); // exact figure even if animation frames are paused
   (function tick(t) { const k = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
-    node.textContent = k < 1 ? final.replace(tok, fmt(target * e)) : final; if (k < 1) requestAnimationFrame(tick); })(performance.now());
+    if (node.textContent === final && k > 0) return; node.textContent = k < 1 ? final.replace(tok, fmt(target * e)) : final; if (k < 1) requestAnimationFrame(tick); })(performance.now());
 }
 function reveal(parts) {
   (parts.stats || []).forEach((n, i) => countUp(n, i * 140));
