@@ -47,6 +47,14 @@ a{ color:inherit; text-decoration:none; }
 .soon{ position:absolute; inset:0; display:none; place-items:center; text-align:center; padding:24px; color:var(--text-2); }
 .soon b{ display:block; font:500 22px/1.2 var(--head); color:var(--ink); margin-bottom:6px; }
 .stage.empty .soon{ display:grid; }
+.engine-cards{background:#f3faf8;border-top:1px solid var(--line);padding:24px max(16px,calc((100% - 1120px)/2)) 32px}
+.engine-cards h2{margin:0 0 5px;color:var(--ink);font:500 24px/1.2 var(--head)}
+.engine-cards>p{margin:0 0 14px;color:var(--text-2);font-size:14px}
+.engine-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.engine-card{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 4px 15px #193e4308;transition:transform .15s,border-color .15s}
+.engine-card:hover{transform:translateY(-2px);border-color:#78cfc4}
+.engine-card b{display:block;color:var(--ink);font:600 15px var(--head)}.engine-card span{display:block;margin-top:4px;color:var(--text-2);font-size:13px}
+body.legacy-tax .engine-cards{display:none}
 
 @media (max-width:640px){
   .bar{ flex-wrap:wrap; gap:8px 10px; padding-top:8px; padding-bottom:8px; }
@@ -57,6 +65,7 @@ a{ color:inherit; text-decoration:none; }
   .tabs button{ flex:1; padding:9px 6px; font-size:12px; }
   .note{ font-size:12px; padding:6px 12px; }
   .subj{ display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:7px 12px; } .subj button{ flex:1; padding:8px 6px; font-size:12.5px; } .subj button small{ display:none; }
+  .engine-cards{padding:20px 12px 26px}.engine-grid{grid-template-columns:1fr 1fr;gap:7px}.engine-card{padding:11px}.engine-card b{font-size:14px}.engine-card span{font-size:12px}
 }
 </style>
 </head>
@@ -79,6 +88,18 @@ a{ color:inherit; text-decoration:none; }
   <iframe id="frame" title="F1 Finance machine demo" allow="fullscreen"></iframe>
   <div class="soon"><div><b>Coming soon</b>This machine's demo is being prepared.</div></div>
 </main>
+<section class="engine-cards" aria-labelledby="accounting-demos-title">
+  <h2 id="accounting-demos-title">Accounting workflow demos</h2>
+  <p>Six browser-based examples using fictional hardware-company records.</p>
+  <div class="engine-grid">
+    <a class="engine-card" href="../engines/workpaper.html"><b>Workpaper Build &amp; Carry-Down</b><span>Audit prep · tickmarks · lead schedule</span></a>
+    <a class="engine-card" href="../engines/investor.html"><b>JV Investor Reporting</b><span>GAAP statements · ownership roll-forward</span></a>
+    <a class="engine-card" href="../engines/close.html"><b>Month-End Close</b><span>Accruals · reconciliations · checklist</span></a>
+    <a class="engine-card" href="../engines/triangulate.html"><b>Triangulate</b><span>Independent checks · exception routing</span></a>
+    <a class="engine-card" href="../engines/expense.html"><b>Expense &amp; P-Card</b><span>GL coding · policy flags · approvals</span></a>
+    <a class="engine-card" href="../engines/rollforward.html"><b>Trial-Balance Roll-Forward</b><span>Account mapping · ERP-ready tie-out</span></a>
+  </div>
+</section>
 <script>
 (function(){
   var M = ['tax', 'accounting', 'audit'];
@@ -96,6 +117,7 @@ a{ color:inherit; text-decoration:none; }
   function pick(id, push){
     var m = machineOf(id) || 'tax';
     if (!machineOf(id)) id = last[m];
+    document.body.classList.toggle('legacy-tax', id === 'tax-1120');
     last[m] = id;
     subjBar.innerHTML = '';
     SUBJ[m].forEach(function(x){
