@@ -14,3 +14,17 @@
 .grid>*{min-width:0}.card-body{min-width:0}.fields,.field{min-width:0}.fields{width:100%}.field input,.field select{min-width:0}
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}}
+
+/* Review tables must expose every column, without hiding statuses. */
+.grid{grid-template-columns:minmax(230px,.65fr) minmax(0,1.7fr)}
+.table-wrap{overflow:visible}table{table-layout:fixed;white-space:normal}td,th{overflow-wrap:anywhere;vertical-align:top;padding:9px 7px}
+.stat,.stat strong{min-width:0;overflow-wrap:anywhere}.tie.failed{background:var(--red-bg);border-color:#d9a49d}.tie.failed b,.tie.failed span{color:#872f25}
+.tieout{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.section-title{align-items:center;flex-wrap:wrap}
+@media(max-width:1050px){.grid{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}.stat-grid{grid-template-columns:minmax(0,1fr)}.stat:last-child:nth-child(odd){grid-column:auto}html,body{overflow-x:visible}
+.table-wrap{border:0}table,tbody,tr,td{display:block;width:100%}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tr{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:7px;background:#fcfefd}td{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px;padding:7px;font-size:13px}td:before{content:attr(data-label);font-weight:700;color:var(--muted);font-size:11px}td:last-child{border:0}.table-wrap td:empty{display:none}
+.tieout{grid-template-columns:minmax(0,1fr)}.card-head{flex-wrap:wrap}.brand{min-width:0}.mark{flex-shrink:0}.qr{flex-shrink:0}.qr span{max-width:60px}
+}
+
+.fields{grid-template-columns:minmax(0,1fr)}.grid>article:first-child .card-head{flex-wrap:wrap}
