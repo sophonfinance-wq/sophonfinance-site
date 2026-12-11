@@ -70,7 +70,7 @@
   var ffIntro = function (then) {
     var go = function () { try { window.F1_INTRO().then(then, then); } catch (e) { then(); } };
     if (window.F1_INTRO) return go();
-    var s = document.createElement('script'); s.src = '/assets/f1-intro.js?v=20261211-fx13'; s.onload = go; s.onerror = then; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = '/assets/f1-intro.js?v=20261211-fx14'; s.onload = go; s.onerror = then; document.head.appendChild(s);
   };
   // ?autoplay=1 (direct links from the demo hub): press the run button for the visitor once it appears.
   if (/[?&]autoplay=1\b/.test(location.search)) {
