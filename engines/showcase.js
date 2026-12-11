@@ -1,46 +1,25 @@
-/* F1 auto-run stage. The demo starts by itself, source files move into the machine step by step,
-   then the computed results count up and slide in. Used by engines/*.html and demo/asc606-hardware.
-   Calculations stay in each page's own script; this file only stages and reveals them. */
+/* F1 machine player. Each demo plays itself as a recorded run in the Tax Machine's look:
+   step tabs, a big headline per step, 3D art with documents travelling between them, and a
+   "Recorded calculations" panel filled from the page's own computed figures. At the end the page's
+   real results are revealed below. Calculations stay in each page's own script.
+   Used by engines/*.html and demo/asc606-hardware. */
 (function () {
 'use strict';
-const STEP_MS = 1250, START_MS = 900;
+const STEP_MS = 3000, START_MS = 700, ART = n => '/demo/tax-941/brand/art/' + n + '.webp';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sleep = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 150) : ms));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd = c => new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'}).format((c || 0) / 100);
+
+// ---- scrolling that follows the run until the visitor scrolls or taps ----
 let touched = false, glideId = 0;
 ['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, () => { touched = true; glideId++; }, {passive: true}));
-function glide(to) { const id = ++glideId, from = scrollY, t0 = performance.now(), dur = reduce ? 0 : 750;
-  (function f(t) { if (id !== glideId) return; const k = dur ? Math.min(1, (t - t0) / dur) : 1; scrollTo(0, from + (to - from) * (k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2)); if (k < 1) requestAnimationFrame(f); })(t0); }
-function follow(el) { if (touched || !el) return; const r = el.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * 0.45) glide(Math.max(0, scrollY + r.top - 70)); }
+function glide(to) { const id = ++glideId, from = scrollY, t0 = performance.now(), dur = reduce ? 0 : 800;
+  (function f(t) { if (id !== glideId) return; const k = dur ? Math.min(1, (t - t0) / dur) : 1; scrollTo(0, from + (to - from) * (k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2)); if (k < 1) requestAnimationFrame(f); })(t0);
+  setTimeout(() => { if (id === glideId) scrollTo(0, to); }, dur + 60); }
+function follow(el, top) { if (touched || !el) return; const r = el.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * (top ? .15 : .45)) glide(Math.max(0, scrollY + r.top - 16)); }
 
-function stage(mount, o) {
-  const el = document.createElement('section');
-  el.className = 'f1s'; el.setAttribute('aria-label', 'Automated run');
-  el.innerHTML = '<div class="f1s-head"><span class="f1s-live"><i></i>Auto run</span><span class="f1s-msg" aria-live="polite">Loading the source files…</span><button class="f1s-replay" type="button" hidden>&#8635; Watch again</button></div>' +
-    '<div class="f1s-floor"><div class="f1s-src">' + o.docs.map(d => '<div class="f1s-doc"><div><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + '</span></div></div>').join('') + '</div>' +
-    '<div class="f1s-pipe f1s-p1"><span></span><span></span><span></span></div><div class="f1s-core"><div class="f1s-ring"></div><div class="f1s-ring2"></div><div class="f1s-chip">F1<small>0%</small></div></div><div class="f1s-pipe f1s-p2"><span></span><span></span><span></span></div>' +
-    '<div class="f1s-out"><div class="f1s-sheet"><h4>' + esc(o.sheet) + '</h4>' + '<div class="f1s-line"><i></i><i></i></div>'.repeat(5) + '</div><div class="f1s-stamp">' + esc(o.stamp || 'Ready for review') + '</div></div></div>' +
-    '<div class="f1s-steps" style="--n:' + o.steps.length + '">' + o.steps.map((s, i) => '<div class="f1s-step"><b>STEP ' + (i + 1) + '</b>' + esc(s) + '</div>').join('') + '</div><div class="f1s-bar"><i></i></div>';
-  mount.parentNode.insertBefore(el, mount);
-  const q = s => el.querySelectorAll(s), msg = el.querySelector('.f1s-msg'), pct = el.querySelector('.f1s-chip small'), bar = el.querySelector('.f1s-bar i'), replay = el.querySelector('.f1s-replay');
-  const docs = q('.f1s-doc'), lines = q('.f1s-line'), steps = q('.f1s-step'), n = o.steps.length;
-  return {
-    el, replay,
-    reset() { el.classList.remove('f1s-go', 'f1s-fin'); replay.hidden = true; docs.forEach(d => d.className = 'f1s-doc'); lines.forEach(l => l.classList.remove('fill')); steps.forEach(s => s.className = 'f1s-step'); bar.style.width = '0'; pct.textContent = '0%'; msg.textContent = 'Loading the source files…'; },
-    step(i) {
-      el.classList.add('f1s-go'); el.classList.remove('f1s-fin');
-      steps.forEach((s, k) => s.className = 'f1s-step' + (k < i ? ' ok' : k === i ? ' on' : ''));
-      msg.textContent = 'Step ' + (i + 1) + ' of ' + n + ' · ' + o.steps[i];
-      docs.forEach((d, k) => { const at = Math.floor(k * n / docs.length); d.className = 'f1s-doc' + (at < i ? ' eaten' : at === i ? ' on' : ''); });
-      setTimeout(() => docs.forEach((d, k) => { if (Math.floor(k * n / docs.length) === i) d.className = 'f1s-doc eaten'; }), reduce ? 0 : STEP_MS * 0.55);
-      lines.forEach((l, k) => l.classList.toggle('fill', k < Math.ceil((i + 1) * lines.length / n)));
-      const p = Math.round((i + 1) / n * 100); bar.style.width = p + '%'; pct.textContent = p + '%';
-    },
-    done(text) { el.classList.remove('f1s-go'); el.classList.add('f1s-fin'); steps.forEach(s => s.className = 'f1s-step ok'); docs.forEach(d => d.className = 'f1s-doc filed'); lines.forEach(l => l.classList.add('fill')); bar.style.width = '100%'; pct.textContent = '100%'; msg.textContent = text; replay.hidden = false; }
-  };
-}
-
-// Count a figure up from zero to the exact computed text, then leave the exact text in place.
+// ---- counting figures up to their exact final text ----
 function countUp(node, delay) {
   const final = node.textContent, m = final.match(/-?\$?\d[\d,]*(?:\.\d+)?/);
   node.classList.remove('f1s-pop'); void node.offsetWidth; node.style.animationDelay = delay + 'ms'; node.classList.add('f1s-pop');
@@ -55,66 +34,176 @@ function countUp(node, delay) {
     if (node.textContent === final && k > 0) return; node.textContent = k < 1 ? final.replace(tok, fmt(target * e)) : final; if (k < 1) requestAnimationFrame(tick); })(performance.now());
 }
 function reveal(parts) {
-  (parts.stats || []).forEach((n, i) => countUp(n, 0));
+  (parts.stats || []).forEach(n => countUp(n, 0));
   let d = 380;
-  (parts.blocks || []).forEach(b => { b.classList.remove('f1s-sweep'); void b.offsetWidth; b.classList.add('f1s-sweep'); });
-  (parts.rows || []).forEach(r => { r.classList.remove('f1s-in'); void r.offsetWidth; r.style.animationDelay = (d += 70) + 'ms'; r.classList.add('f1s-in'); });
-  (parts.ties || []).forEach(t => { t.classList.remove('f1s-pop'); void t.offsetWidth; t.style.animationDelay = (d += 110) + 'ms'; t.classList.add('f1s-pop'); });
+  (parts.blocks || []).forEach(b => { if (!b) return; b.classList.remove('f1s-sweep'); void b.offsetWidth; b.classList.add('f1s-sweep'); });
+  (parts.rows || []).forEach(r => { r.classList.remove('f1s-in'); void r.offsetWidth; r.style.animationDelay = (d += 60) + 'ms'; r.classList.add('f1s-in'); });
+  (parts.ties || []).forEach(t => { t.classList.remove('f1s-pop'); void t.offsetWidth; t.style.animationDelay = (d += 90) + 'ms'; t.classList.add('f1s-pop'); });
 }
 
-/* ---------- engines/*.html (demo.js drives the steps and fires f1:step / f1:done) ---------- */
-const DOCS = {
-  close: {sheet: 'Close checklist', docs: [['Bank statement', 'Oct 2026 · operating'], ['AR subledger', 'Aging detail'], ['Inventory report', 'Finished goods'], ['Accrual support', 'Warranty · freight RNI'], ['Payroll register', 'Benefits included'], ['General ledger', 'Trial balance']]},
-  workpaper: {sheet: 'Lead schedules', docs: [['Prior-year workpapers', 'Carry-down source'], ['Trial balance', 'Unadjusted'], ['AR detail', 'Open invoices'], ['Warranty reserve calc', 'Liability lead'], ['Freight accrual', 'Received not invoiced']]},
-  triangulate: {sheet: 'Control test results', docs: [['ERP extract', 'Source A'], ['General ledger', 'Source B'], ['Bank / vendor evidence', 'Source C'], ['Serial count sheet', 'Lot 6C'], ['Journal approvals', 'JE-1087']]},
-  investor: {sheet: 'Investor package', docs: [['JV income statement', 'Monthly'], ['JV balance sheet', 'Month-end'], ['Operating agreement', 'Ownership %'], ['Distribution log', 'Cash paid'], ['Investment ledger', 'Opening balance']]},
-  rollforward: {sheet: 'Mapped trial balance', docs: [['Prior trial balance', 'Opening balances'], ['GL activity', 'Debits and credits'], ['ERP chart of accounts', 'Mapping table'], ['Independent TB', 'Source tie-out']]},
-  expense: {sheet: 'Coded card statement', docs: [['Card statement', 'Monthly feed'], ['Receipts', 'Matched images'], ['Expense policy', 'Meal limit'], ['Approvals', 'Manager sign-off']]}
+// ---- the player ----
+function player(mount, o) {
+  const el = document.createElement('section');
+  el.className = 'fx'; el.setAttribute('aria-label', 'Recorded run of the ' + o.machine);
+  const route = 'M150 238 C 220 318, 300 150, 352 172';
+  const pk = d => '<g class="fx-pk"><rect x="-11" y="-14" width="22" height="28" rx="4" fill="#fff" stroke="#c4c9f2" stroke-width="1.5"/><rect x="-6" y="-8" width="12" height="3" rx="1.5" fill="#4f5bd5"/><rect x="-6" y="-2" width="10" height="2" rx="1" fill="#c9cdf3"/><rect x="-6" y="3" width="12" height="2" rx="1" fill="#c9cdf3"/><animateMotion dur="2.1s" begin="' + d + 's" repeatCount="indefinite" path="' + route + '"/></g>';
+  el.innerHTML =
+    '<div class="fx-prog"><i></i></div>' +
+    '<header class="fx-top"><div class="fx-id"><span class="fx-mark">F1</span><div><b>F1 Finance · ' + esc(o.machine) + '</b><small>Recorded run, played back · <span class="fx-count"></span> · ' + esc(o.company) + '</small></div></div>' +
+    '<div class="fx-ctl"><button type="button" data-a="pause">Pause</button><button type="button" data-a="skip">Skip to the end</button><button type="button" data-a="replay" class="fx-hot" hidden>&#8635; Watch again</button></div></header>' +
+    '<nav class="fx-tabs" aria-label="Steps">' + o.steps.map((s, i) => '<span class="fx-tab"><i>' + (i + 1) + '</i>' + esc(s.tab) + '</span>').join('') + '</nav>' +
+    '<div class="fx-body"><div class="fx-copy"><div class="fx-step"></div><h3 class="fx-h"></h3><p class="fx-p"></p><div class="fx-src"><small>Where this came from</small><ul></ul></div></div>' +
+    '<div class="fx-scene"><svg viewBox="0 0 600 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="fx-route" d="' + route + '"/>' + pk(0) + pk(.7) + pk(1.4) + '</svg>' +
+    '<img class="fx-a fx-from" alt=""><figure class="fx-dest"><img class="fx-a fx-to" alt=""><figcaption></figcaption></figure><div class="fx-stamp"></div></div>' +
+    '<aside class="fx-calc"><small>Recorded calculations</small><ul class="fx-lines"><li class="fx-empty">The figures appear here as they are worked out.</li></ul><div class="fx-foot">Fixed calculations on the demo files, exact to the cent. A person reviews.</div></aside></div>' +
+    '<footer class="fx-status"><span>Draft for review</span><span>Open items stay open</span><span>A person approves</span><span>Nothing is posted</span></footer>';
+  mount.parentNode.insertBefore(el, mount);
+  const q = s => el.querySelector(s), tabs = el.querySelectorAll('.fx-tab'), n = o.steps.length, lines = q('.fx-lines'), src = q('.fx-src ul'), svg = q('svg');
+  new Set(o.steps.flatMap(s => [s.from, s.to]).concat(['approval-stamp', 'dest-review-package'])).forEach(a => { const i = new Image(); i.src = ART(a); });
+  const btn = a => q('[data-a="' + a + '"]');
+  let paused = false, skip = false, token = 0;
+  function scene(s, label, title, text) {
+    el.classList.remove('fx-swap'); void el.offsetWidth; el.classList.add('fx-swap');
+    q('.fx-from').src = ART(s.from); q('.fx-to').src = ART(s.to); q('.fx-dest figcaption').textContent = s.cap;
+    q('.fx-step').textContent = label; q('.fx-h').textContent = title; q('.fx-p').textContent = text;
+  }
+  function addLine(l, big) {
+    const e = lines.querySelector('.fx-empty'); if (e) e.remove();
+    const li = document.createElement('li'); if (big) li.className = 'big';
+    li.innerHTML = '<span>' + esc(l[0]) + '</span><b class="' + (l[2] || '') + '">' + esc(l[1]) + '</b>';
+    lines.appendChild(li); while (lines.children.length > (big ? 6 : 5)) lines.firstElementChild.remove();
+    countUp(li.querySelector('b'), 0);
+  }
+  async function wait(ms, i, my) { let left = reduce ? 200 : ms; const bar = q('.fx-prog i');
+    while (left > 0) { if (my !== token || skip) return; await sleep(100); if (!paused) left -= 100; bar.style.width = ((i + 1 - left / ms) / n * 100) + '%'; } }
+  async function play(lineFn, finish) {
+    const my = ++token; paused = skip = false; touched = false;
+    el.classList.remove('fin'); el.classList.add('go'); btn('pause').hidden = btn('skip').hidden = false; btn('replay').hidden = true; btn('pause').textContent = 'Pause';
+    svg.unpauseAnimations && svg.unpauseAnimations();
+    lines.innerHTML = '<li class="fx-empty">The figures appear here as they are worked out.</li>'; src.innerHTML = '';
+    follow(el, true);
+    for (let i = 0; i < n; i++) {
+      if (my !== token) return; if (skip) break;
+      const s = o.steps[i];
+      tabs.forEach((t, k) => t.className = 'fx-tab' + (k < i ? ' ok' : k === i ? ' on' : ''));
+      tabs[i].scrollIntoView && tabs[i].parentNode.scrollTo({left: tabs[i].offsetLeft - 20, behavior: 'smooth'});
+      q('.fx-count').textContent = 'Step ' + (i + 1) + ' of ' + n;
+      scene(s, 'Step ' + (i + 1) + ' · ' + s.tab, s.t, s.s);
+      (s.docs || []).forEach((d, k) => setTimeout(() => { if (my === token) { const li = document.createElement('li'); li.textContent = d; li.style.animationDelay = '0s'; src.appendChild(li); while (src.children.length > 4) src.firstElementChild.remove(); } }, 350 + k * 300));
+      const ls = lineFn(i) || [];
+      ls.forEach((l, k) => setTimeout(() => { if (my === token && !skip) addLine(l); }, 900 + k * Math.min(650, 1800 / ls.length)));
+      await wait(STEP_MS, i, my);
+    }
+    if (my !== token) return;
+    const res = await finish();
+    if (my !== token) return;
+    tabs.forEach(t => t.className = 'fx-tab ok'); q('.fx-count').textContent = 'Complete'; q('.fx-prog i').style.width = '100%';
+    el.classList.remove('go'); el.classList.add('fin'); svg.pauseAnimations && svg.pauseAnimations();
+    scene({from: 'dest-review-package', to: 'approval-stamp', cap: res.cap}, 'Complete', res.title, res.text);
+    const st = q('.fx-stamp'); st.textContent = res.stamp; st.className = 'fx-stamp' + (res.warn ? ' warn' : '');
+    lines.innerHTML = ''; res.lines.forEach((l, k) => setTimeout(() => addLine(l, true), k * 160));
+    btn('pause').hidden = btn('skip').hidden = true; btn('replay').hidden = false;
+    setTimeout(() => follow(res.after), reduce ? 0 : 3200);
+  }
+  btn('pause').addEventListener('click', () => { paused = !paused; btn('pause').textContent = paused ? 'Resume' : 'Pause'; el.querySelectorAll('.fx-a').forEach(a => a.style.animationPlayState = paused ? 'paused' : ''); svg[paused ? 'pauseAnimations' : 'unpauseAnimations'] && svg[paused ? 'pauseAnimations' : 'unpauseAnimations'](); });
+  btn('skip').addEventListener('click', () => { skip = true; paused = false; });
+  return {el, play, onReplay: f => btn('replay').addEventListener('click', f), stop: () => { token++; }};
+}
+
+/* ---------- engines/*.html ---------- */
+const S = (tab, t, s, from, to, cap, docs) => ({tab, t, s, from, to, cap, docs});
+const ENG = {
+  close: {machine: 'Accounting Machine', company: 'Demo hardware company · October 2026', steps: [
+    S('Evidence', 'Gather the Month’s Evidence', 'Bank, receivables, inventory and payroll support for the month are read in.', 'folder-this-year', 'system-records', 'October evidence', ['Bank statement', 'AR subledger', 'Payroll register']),
+    S('Subledgers', 'Tie Each Subledger to the Ledger', 'Every subledger balance is compared with the general ledger, to the cent.', 'system-accounting', 'reconciliation', 'Subledger vs GL', ['Inventory report', 'General ledger']),
+    S('Accruals', 'Test the Accrual Threshold', 'Warranty and freight accruals above the threshold become proposed journals.', 'research-rulebook', 'dest-checks', 'Threshold test', ['Accrual support']),
+    S('Checklist', 'Count What Is Done and Pending', 'Completed tasks close. Proposed journals wait for a person to approve.', 'report-trial-balance', 'dest-review-package', 'Close checklist', ['Close checklist'])]},
+  workpaper: {machine: 'Audit Machine', company: 'Demo hardware company · Oct 31, 2026', steps: [
+    S('Records', 'Read the Dated Source Records', 'Prior-year workpapers and the trial balance are pulled for the period end.', 'folder-last-year', 'folder-worksheets', 'Carry-down', ['Prior-year workpapers', 'Unadjusted trial balance']),
+    S('Leads', 'Build the Account Leads', 'Assets and liabilities get separate lead schedules with signed balances.', 'folder-worksheets', 'report-trial-balance', 'Lead schedules', ['AR detail', 'Warranty reserve calc']),
+    S('Tie-out', 'Compare Leads with the Trial Balance', 'Each lead is tied back to the independent trial balance.', 'report-trial-balance', 'reconciliation', 'Lead vs TB', ['Freight accrual']),
+    S('Adjustments', 'Route Proposed Adjustments', 'Adjustments above the threshold are proposed, never posted, until approved.', 'dest-tax-changes', 'dest-review-package', 'Proposed entries', ['Reviewer queue'])]},
+  triangulate: {machine: 'Audit Machine', company: 'Demo hardware company · October 2026', steps: [
+    S('Controls', 'Select the Month’s Controls', 'Five controls are picked for independent testing.', 'system-records', 'folder-tax-details', 'Control set', ['Control register']),
+    S('Three sources', 'Compare Three Independent Sources', 'ERP, general ledger and outside evidence are lined up value by value.', 'system-accounting', 'reconciliation', 'Source A · B · C', ['ERP extract', 'General ledger', 'Bank and vendor evidence']),
+    S('Tolerance', 'Apply the Variance Tolerance', 'Differences inside policy pass. Anything beyond it is flagged.', 'research-rulebook', 'dest-checks', 'Tolerance test', ['Variance policy']),
+    S('Exceptions', 'Report Every Unresolved Exception', 'One open exception holds the whole test for a person.', 'state-missing-document', 'dest-review-package', 'Exception report', ['Journal approvals'])]},
+  investor: {machine: 'Accounting Machine', company: 'Demo joint venture · October 2026', steps: [
+    S('Records', 'Read the Monthly JV Records', 'Income statement, balance sheet and distribution log for the month.', 'folder-this-year', 'system-accounting', 'JV records', ['JV income statement', 'JV balance sheet']),
+    S('Statements', 'Calculate the Statement Totals', 'Net income and equity are recomputed from the source figures.', 'system-accounting', 'dest-profit', 'Statement totals', ['Distribution log']),
+    S('Ownership', 'Apply the Ownership Share', 'The investor’s percentage is applied line by line.', 'ownership-tree', 'dest-owner-shares', 'Investor share', ['Operating agreement']),
+    S('Investment', 'Reconcile the Investment', 'Opening balance, income share and distributions roll to the ending investment.', 'reconciliation', 'dest-review-package', 'Investor package', ['Investment ledger'])]},
+  rollforward: {machine: 'Accounting Machine', company: 'Demo hardware company · October 2026', steps: [
+    S('Opening', 'Read the Opening Trial Balance', 'Signed opening balances are loaded account by account.', 'folder-last-year', 'report-trial-balance', 'Opening TB', ['Prior trial balance']),
+    S('Activity', 'Apply the Debits and Credits', 'Dated activity rolls each account forward to its ending balance.', 'system-accounting', 'dest-starting-figures', 'Ending balances', ['GL activity']),
+    S('Mapping', 'Check the ERP Mapping', 'Large movements are held for a person to confirm the account mapping.', 'system-records', 'ownership-tree', 'Account mapping', ['ERP chart of accounts']),
+    S('Tie-out', 'Reconcile Every Account and Total', 'Debits equal credits, and every account ties to an independent trial balance.', 'reconciliation', 'dest-checks', 'Debits = credits', ['Independent TB'])]},
+  expense: {machine: 'Accounting Machine', company: 'Demo hardware company · October 2026', steps: [
+    S('Statement', 'Read the Card Statement', 'Dated card transactions and receipts for the month.', 'system-email', 'folder-this-year', 'Card statement', ['Card statement', 'Receipts']),
+    S('Foot', 'Foot the Statement', 'Coded rows are added up and tied to the statement total.', 'system-invoices', 'dest-checks', 'Statement total', ['Coding rules']),
+    S('Policy', 'Apply the Meal Limit', 'Meals over the per-person limit are held.', 'research-rulebook', 'state-missing-document', 'Policy test', ['Expense policy']),
+    S('Approvals', 'Separate Approved and Held', 'Approved spend moves on. Held items wait for the controller.', 'approval-stamp', 'dest-review-package', 'Review export', ['Manager approvals'])]}
 };
 const slug = document.body.dataset.demo;
-if (slug && DOCS[slug] && document.getElementById('run') && document.getElementById('process')) {
-  const $ = id => document.getElementById(id), run = $('run');
-  const steps = [...document.querySelectorAll('#process .step b')].map(b => b.textContent);
-  window.F1_STEP_MS = STEP_MS;
+if (slug && ENG[slug] && document.getElementById('run') && typeof window.F1_CALC === 'function') {
+  const $ = id => document.getElementById(id), run = $('run'), cfg = ENG[slug];
   document.body.classList.add('f1s-on');
-  const ctl = stage($('process'), {steps, docs: DOCS[slug].docs, sheet: DOCS[slug].sheet});
-  document.addEventListener('f1:step', e => { if (e.detail === 0) ctl.reset(); ctl.step(e.detail); follow(ctl.el); });
-  document.addEventListener('f1:done', () => {
-    const failed = !!document.querySelector('#ties .tie.failed');
-    ctl.done(failed ? 'Done · exceptions routed to a reviewer' : 'Done · every tie-out check passed');
-    ctl.el.querySelector('.f1s-stamp').textContent = failed ? 'Needs reviewer approval' : 'Ready for review';
+  const p = player(document.querySelector('.grid'), cfg);
+  let internal = false, data = null;
+  const val = c => c.unit === 'USD' ? usd(c.left) : c.left + ' ' + c.unit;
+  const lineFn = i => { if (!data) return []; const per = Math.ceil(data.checks.length / cfg.steps.length);
+    return data.checks.slice(i * per, i * per + per).map(c => [c.label.replace(/ = .*$/, '').replace(/:.*$/, ''), c.pass ? val(c) : 'Needs review', c.pass ? 'ok' : 'warn']); };
+  async function finish() {
+    window.F1_STEP_MS = 0; internal = true;
+    const done = new Promise(r => document.addEventListener('f1:done', r, {once: true}));
+    run.click(); internal = false; await done; window.F1_STEP_MS = 350;
+    const failed = document.querySelectorAll('#ties .tie.failed').length;
     reveal({stats: [...document.querySelectorAll('#stats strong')], blocks: [document.querySelector('#result .table-wrap')], rows: [...document.querySelectorAll('#rows tr')], ties: [...document.querySelectorAll('#ties .tie')]});
-    setTimeout(() => follow($('result')), reduce ? 0 : 2200);
-  });
-  ctl.replay.addEventListener('click', () => { touched = false; run.click(); });
-  setTimeout(() => { if (!run.disabled && run.textContent === 'Run') run.click(); }, START_MS);
+    return {title: failed ? 'Ready for a Person to Review' : 'Every Check Ties Out', text: failed ? failed + ' item' + (failed === 1 ? '' : 's') + ' routed to the reviewer. Nothing is approved or posted for them.' : 'All tie-out checks passed. The package is ready for review.',
+      cap: 'Review package', stamp: failed ? 'Needs reviewer approval' : 'Ready for review', warn: !!failed, after: $('result'),
+      lines: data.labels.map((l, k) => [l, data.stats[k]])};
+  }
+  const go = () => { data = window.F1_CALC(); if (!data) { internal = true; run.click(); internal = false; return; } p.play(lineFn, finish); };
+  document.addEventListener('click', e => { if (!internal && e.target.closest && e.target.closest('#run')) { e.preventDefault(); e.stopImmediatePropagation(); go(); } }, true);
+  p.onReplay(go);
+  setTimeout(go, START_MS);
 }
 
-/* ---------- demo/asc606-hardware (runs its own steps, then the page's calculate) ---------- */
+/* ---------- demo/asc606-hardware ---------- */
 if (document.getElementById('allocationRows') && document.getElementById('run')) {
   const $ = id => document.getElementById(id), run = $('run');
-  const steps = ['Read contract C-1042 and SSP list', 'Allocate price by relative SSP', 'Recognize on acceptance and over the term', 'Roll forward finished goods and COGS', 'Prepare journal entries for approval'];
+  const steps = [
+    S('Contract', 'Read the Signed Contract', 'Contract C-1042 bundles hardware, a 12-month subscription and setup.', 'folder-tax-details', 'research-rulebook', 'Contract C-1042', ['Signed contract', 'SSP price list']),
+    S('Allocate', 'Allocate by Standalone Price', 'The price is split across the three promises by relative standalone selling price.', 'research-rulebook', 'dest-owner-shares', 'Relative SSP', ['SSP policy']),
+    S('Recognize', 'Recognize Revenue on the Evidence', 'Hardware on acceptance, subscription over the term, setup as it is completed.', 'system-invoices', 'dest-profit', 'Revenue to date', ['Shipment record', 'Acceptance certificate']),
+    S('Inventory', 'Roll Forward Finished Goods', 'Built units, shipped units and the cost variance move through inventory.', 'system-records', 'report-trial-balance', 'Finished goods', ['Build cost report']),
+    S('Entries', 'Prepare Entries for Approval', 'Journal entries are drafted. Nothing posts until a person approves.', 'dest-tax-changes', 'dest-review-package', 'Posting preview', ['Subscription log'])];
   const outs = ['outHardware', 'outRevenue', 'outLiability', 'outEnding'].map($);
   const blocks = [...document.querySelectorAll('#view-workflow .table-wrap'), $('journal')];
-  const mount = outs[0].closest('.stat-grid');
-  const ctl = stage(mount, {steps, sheet: 'Revenue schedule', stamp: 'Proposed · needs approval', docs: [['Signed contract', 'C-1042 · 3 obligations'], ['SSP price list', 'Approved policy'], ['Shipment record', 'Hardware units'], ['Acceptance certificate', 'Control transfer'], ['Build cost report', 'Standard vs actual'], ['Subscription log', 'Service months']]});
-  let token = 0;
-  async function play() {
-    const my = ++token; ctl.reset();
-    [...outs, ...blocks].forEach(n => n.classList.add('f1s-wait'));
-    follow(ctl.el);
-    for (let i = 0; i < steps.length; i++) { if (my !== token) return; ctl.step(i); follow(ctl.el); await sleep(STEP_MS); }
-    if (my !== token) return;
-    run.click();
-    [...outs, ...blocks].forEach(n => n.classList.remove('f1s-wait'));
-    const status = $('runStatus').textContent || '';
-    ctl.done(/review|flag|hold|missing/i.test(status) ? 'Done · flags routed to a reviewer' : 'Done · allocation foots to the contract price');
-    reveal({stats: outs, blocks, rows: [...document.querySelectorAll('#allocationRows tr, #inventoryRows tr')]});
-    setTimeout(() => follow(outs[0].closest('.card')), reduce ? 0 : 2400);
+  const mount = document.querySelector('[role="tablist"]') || outs[0].closest('.card');
+  const p = player(mount, {machine: 'Accounting Machine', company: 'Demo hardware company · Contract C-1042', steps});
+  const cells = sel => [...document.querySelectorAll(sel)].map(tr => [...tr.children].map(td => td.textContent.trim()));
+  const money = v => new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 0}).format(Number(v) || 0);
+  let L = [];
+  function snapshotLines() { run.click(); // compute with the current inputs
+    const alloc = cells('#allocationRows tr').filter(r => r.length >= 4), inv = cells('#inventoryRows tr').filter(r => r.length >= 3);
+    L = [
+      [['Transaction price', money($('price').value)], ['Hardware units', $('units').value], ['Subscription months delivered', $('months').value]],
+      alloc.slice(0, 4).map(r => [r[0] + ' allocated', r[2]]),
+      alloc.slice(0, 4).map(r => [r[0] + ' recognized', r[3]]),
+      inv.slice(0, 5).map(r => [r[0], r[2]]),
+      [['Remaining contract liability', outs[2].textContent], ['Proposed entries', ($('journal').textContent.match(/^\s*(Dr|Cr)\b/gm) || []).length + ' lines', 'warn']]];
   }
-  ctl.replay.addEventListener('click', () => { touched = false; play(); });
-  // A visitor who edits an input or presses Recalculate takes over; the auto run stops.
-  document.querySelectorAll('#view-workflow input').forEach(i => i.addEventListener('input', () => { token++; [...outs, ...blocks].forEach(n => n.classList.remove('f1s-wait')); }));
-  setTimeout(play, START_MS);
+  async function finish() {
+    run.click(); outs.concat(blocks).forEach(n => n.classList.remove('f1s-wait'));
+    const finalLines = [...document.querySelectorAll('.stat')].slice(0, 4).map(s => [s.querySelector('label').textContent.replace('*', ''), s.querySelector('strong').textContent]);
+    reveal({stats: outs, blocks, rows: [...document.querySelectorAll('#allocationRows tr, #inventoryRows tr')]});
+    return {title: 'Ready for a Person to Review', text: 'The allocation foots to the contract price. Proposed entries wait for the accounting owner to approve.', cap: 'Review package', stamp: 'Proposed · needs approval', warn: false, after: outs[0].closest('.card'),
+      lines: finalLines};
+  }
+  const go = () => { snapshotLines(); outs.concat(blocks).forEach(n => n.classList.add('f1s-wait')); p.play(i => L[i], finish); };
+  p.onReplay(go);
+  document.querySelectorAll('#view-workflow input').forEach(i => i.addEventListener('input', () => { p.stop(); outs.concat(blocks).forEach(n => n.classList.remove('f1s-wait')); }));
+  setTimeout(go, START_MS);
 }
 })();
