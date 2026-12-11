@@ -251,7 +251,7 @@ if (slug && ENG[slug] && document.getElementById('run') && typeof window.F1_CALC
     $('result').hidden = true; $('download').disabled = true; p.play(lineFn, finish); };
   document.addEventListener('click', e => { if (!internal && e.target.closest && e.target.closest('#run')) { e.preventDefault(); e.stopImmediatePropagation(); go(); } }, true);
   p.onReplay(go);
-  setTimeout(go, START_MS);
+  (window.F1_INTRO ? window.F1_INTRO() : Promise.resolve()).then(() => setTimeout(go, 250));
 }
 
 /* ---------- demo/asc606-hardware ---------- */
@@ -289,6 +289,6 @@ if (document.getElementById('allocationRows') && document.getElementById('run'))
   const go = () => { snapshotLines(); hideEls().forEach(n => n.classList.add('f1s-wait')); p.play(i => L[i], finish); };
   p.onReplay(go);
   document.querySelectorAll('#view-workflow input').forEach(i => i.addEventListener('input', () => { p.stop(); hideEls().forEach(n => n.classList.remove('f1s-wait')); }));
-  setTimeout(go, START_MS);
+  (window.F1_INTRO ? window.F1_INTRO() : Promise.resolve()).then(() => setTimeout(go, 250));
 }
 })();

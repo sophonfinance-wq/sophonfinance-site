@@ -66,18 +66,24 @@
     }
   };
   new MutationObserver(accept).observe(document.documentElement, { childList: true, subtree: true });
+  // The F1 Finance intro (jet pass and sonic boom) plays before an autoplay run; then the run starts.
+  var ffIntro = function (then) {
+    var go = function () { try { window.F1_INTRO().then(then, then); } catch (e) { then(); } };
+    if (window.F1_INTRO) return go();
+    var s = document.createElement('script'); s.src = '/assets/f1-intro.js?v=20261211-fx12'; s.onload = go; s.onerror = then; document.head.appendChild(s);
+  };
   // ?autoplay=1 (direct links from the demo hub): press the run button for the visitor once it appears.
   if (/[?&]autoplay=1\b/.test(location.search)) {
     var tries = 0, auto = sI.call(window, function () {
       var b = document.querySelector('button.simple-primary, .simple-primary button');
-      if ((b && !b.disabled && b.offsetParent) || ++tries > 80) { clearInterval(auto); if (b && !b.disabled) sT.call(window, function () { b.click(); }, 700); }
+      if ((b && !b.disabled && b.offsetParent) || ++tries > 80) { clearInterval(auto); if (b && !b.disabled) ffIntro(function () { sT.call(window, function () { b.click(); }, 300); }); }
     }, 250);
   }
 
   // ---- 3. web-demo polish: replay wording, and hide controls that only work in the desktop machine ----
   var hide = document.createElement('style');
   hide.textContent =
-    '.sys-restore, .simple-filing:has(.simple-filing-badge.is-coming), a[href*="/api/hangs/accounting/export/"], .ff-hidden{ display:none !important; }';
+    '.sys-restore, .simple-filing:has(.simple-filing-badge.is-coming), a[href*="/api/hangs/accounting/export/"], .ff-hidden, .magic-edge{ display:none !important; }';
   (document.head || document.documentElement).appendChild(hide);
   var WORDS = [
     [/^Watch the Live (.+)$/, 'Watch the $1'],
