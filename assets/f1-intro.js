@@ -84,7 +84,7 @@
       const A = (el, k, opt) => { const a = el.animate(k, Object.assign({fill: 'forwards'}, opt)); anims.push(a); return a; };
       let over = false;
       const finish = () => { if (over) return; over = true; anims.forEach(a => { try { if (a.effect && a.effect.target === document.body) a.cancel(); else a.pause(); } catch (e) {} });
-        const f = o.animate([{opacity: 1}, {opacity: 0}], {duration: 420, fill: 'forwards'}); f.onfinish = () => { o.remove(); st.remove(); resolve(); }; };
+        const f = o.animate([{opacity: 1}, {opacity: 0}], {duration: 420, fill: 'forwards'}); let gone = false; const end = () => { if (gone) return; gone = true; o.remove(); st.remove(); resolve(); }; f.onfinish = end; setTimeout(end, 700); }; // the timer covers a phone that pauses animations
       $('.f1i-skip').addEventListener('click', finish);
       const T0 = 2300, BOOM = 2520; // slow-motion pass, then the break
       const x = p => (p * W - jw / 2) + 'px';

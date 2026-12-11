@@ -70,7 +70,7 @@
   var ffIntro = function (then) {
     var go = function () { try { window.F1_INTRO().then(then, then); } catch (e) { then(); } };
     if (window.F1_INTRO) return go();
-    var s = document.createElement('script'); s.src = '/assets/f1-intro.js?v=20261211-fx15'; s.onload = go; s.onerror = then; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = '/assets/f1-intro.js?v=20261211-fx16'; s.onload = go; s.onerror = then; document.head.appendChild(s);
   };
   // ?autoplay=1 (direct links from the demo hub): press the run button for the visitor once it appears.
   if (/[?&]autoplay=1\b/.test(location.search)) {
@@ -580,7 +580,8 @@
       '.ff-zoom-ctl .ff-bar{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}' +
       '.ff-zoom-ctl .ff-bar i{display:block;height:100%;background:#5fd0c3;transform-origin:0 50%}' +
       '.ff-zoom-ctl small{color:#fff;font:500 13px system-ui,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.4)}' +
-      'body.ff-holding .flight-layer{visibility:hidden!important}';
+      'body.ff-holding .flight-layer{visibility:hidden!important}' +
+      '@media (max-width:640px){.ff-zoom-ctl{flex-wrap:wrap;gap:8px 10px}.ff-zoom-ctl small{width:100%}}';
     document.head.appendChild(css);
     var btn = function () { return document.querySelector('[data-action="playback-pause"],[data-action="pause-run"],[data-action="playback-play"],[data-action="resume-run"]'); };
     var isPaused = function () { var b = btn(); return !!(b && /^(Play|Resume|Continue)/i.test((b.textContent || '').trim())); };
@@ -600,9 +601,11 @@
     }
     function hold(card) {
       if (holding || isPaused() || !card.isConnected) return;
-      var r = card.getBoundingClientRect(); if (r.width < 120) return;
+      var r = card.getBoundingClientRect(); if (r.width < 60) return;
       var w = card.offsetWidth || r.width, h0 = card.offsetHeight || r.height, s0 = r.width / w;
-      var k = Math.min(2, (innerWidth * 0.94) / w, (innerHeight * 0.78) / h0); if (k < 1.05) k = Math.min(1.05, k);
+      // on a phone, leave room for the buttons and the caption bar under the document
+      var dock = document.querySelector('.ffn-dock'), room = innerHeight - 70 - (innerWidth <= 640 && dock ? dock.offsetHeight : 0);
+      var k = Math.min(2, (innerWidth * 0.94) / w, (innerWidth <= 640 ? room - 16 : innerHeight * 0.78) / h0); if (k < 1.05) k = Math.min(1.05, k);
       // the copy sits in a plain fixed frame, so none of the replay's own positioning can move it
       var inner = card.cloneNode(true);
       ['position', 'left', 'top', 'right', 'bottom', 'margin', 'transform', 'translate', 'scale', 'rotate', 'animation', 'transition', 'box-shadow'].forEach(function (p) { inner.style.setProperty(p, p === 'position' ? 'relative' : p === 'margin' ? '0' : p === 'left' || p === 'top' ? '0' : p === 'right' || p === 'bottom' ? 'auto' : 'none', 'important'); });
@@ -612,7 +615,7 @@
       var veil = document.createElement('div'); veil.className = 'ff-zoom-veil';
       document.body.appendChild(veil); document.body.appendChild(frame);
       var fh = h0;
-      var tx = (innerWidth - w * k) / 2, ty = Math.max(8, (innerHeight - fh * k) / 2 - 26);
+      var tx = (innerWidth - w * k) / 2, ty = innerWidth <= 640 ? Math.max(8, (room - fh * k) / 2) : Math.max(8, (innerHeight - fh * k) / 2 - 26);
       var ctl = document.createElement('div'); ctl.className = 'ff-zoom-ctl';
       ctl.style.cssText = 'left:' + tx + 'px;top:' + (ty + fh * k + 12) + 'px;width:' + (w * k) + 'px';
       ctl.innerHTML = '<button type="button">\u275A\u275A Pause to inspect</button><div class="ff-bar"><i></i></div><small>Continues in 5 seconds</small>';
@@ -623,11 +626,12 @@
       ctl.querySelector('button').addEventListener('click', function () { if (holding && holding.held) end(true); else inspect(); });
       ['wheel', 'touchmove'].forEach(function (ev) { frame.addEventListener(ev, inspect, {passive: true}); });
       var bar = ctl.querySelector('.ff-bar i');
-      requestAnimationFrame(function () { requestAnimationFrame(function () {
+      frame.getBoundingClientRect(); // commit the start position, then grow (a timer, since phones can hold back animation frames)
+      setTimeout(function () {
         veil.classList.add('on'); ctl.classList.add('on');
         frame.style.height = fh + 'px'; frame.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + k + ')';
         bar.style.transition = 'transform ' + HOLD + 'ms linear'; bar.style.transform = 'scaleX(0)';
-      }); });
+      }, 30);
       holding = {card: frame, veil: veil, ctl: ctl, held: false, from: 'translate(' + r.left + 'px,' + r.top + 'px) scale(' + s0 + ')', t: setTimeout(function () { end(true); }, HOLD + 550)};
     }
     // the replay's own Skip, Next, Stop, Pause or Resume ends the close-up at once

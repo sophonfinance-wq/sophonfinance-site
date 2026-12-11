@@ -36,6 +36,11 @@ function reveal(parts) {
 }
 
 // ---- the player ----
+// On a phone the player sits below the page copy: bring it on screen before the intro and the run start.
+function startRun(go) {
+  if (innerWidth <= 700) { const fx = document.querySelector('.fx'); if (fx) scrollTo({top: fx.getBoundingClientRect().top + scrollY - 8, behavior: 'instant'}); }
+  (window.F1_INTRO ? window.F1_INTRO() : Promise.resolve()).then(() => setTimeout(go, 250));
+}
 function player(mount, o) {
   const el = document.createElement('section');
   el.className = 'fx'; el.setAttribute('aria-label', 'Recorded run of the ' + o.machine);
@@ -251,7 +256,7 @@ if (slug && ENG[slug] && document.getElementById('run') && typeof window.F1_CALC
     $('result').hidden = true; $('download').disabled = true; p.play(lineFn, finish); };
   document.addEventListener('click', e => { if (!internal && e.target.closest && e.target.closest('#run')) { e.preventDefault(); e.stopImmediatePropagation(); go(); } }, true);
   p.onReplay(go);
-  (window.F1_INTRO ? window.F1_INTRO() : Promise.resolve()).then(() => setTimeout(go, 250));
+  startRun(go);
 }
 
 /* ---------- demo/asc606-hardware ---------- */
@@ -289,6 +294,6 @@ if (document.getElementById('allocationRows') && document.getElementById('run'))
   const go = () => { snapshotLines(); hideEls().forEach(n => n.classList.add('f1s-wait')); p.play(i => L[i], finish); };
   p.onReplay(go);
   document.querySelectorAll('#view-workflow input').forEach(i => i.addEventListener('input', () => { p.stop(); hideEls().forEach(n => n.classList.remove('f1s-wait')); }));
-  (window.F1_INTRO ? window.F1_INTRO() : Promise.resolve()).then(() => setTimeout(go, 250));
+  startRun(go);
 }
 })();
