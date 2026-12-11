@@ -42,21 +42,32 @@ function startRun(go) {
   if (innerWidth <= 700) { const fx = document.querySelector('.fx'); if (fx) scrollTo({top: fx.getBoundingClientRect().top + scrollY - 8, behavior: 'instant'}); }
   (window.F1_INTRO ? window.F1_INTRO() : Promise.resolve()).then(() => setTimeout(go, 250));
 }
+const ICO = (() => { const sv = d => '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
+  return {pause: sv('<rect x="6" y="4.5" width="4" height="15" rx="1.3"/><rect x="14" y="4.5" width="4" height="15" rx="1.3"/>'),
+    play: sv('<path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8c.6-.4.6-1.4 0-1.8L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/>'),
+    next: sv('<path d="M5 6.2v11.6c0 .8.9 1.3 1.5.8l8.3-5.8c.6-.4.6-1.2 0-1.6L6.5 5.4C5.9 4.9 5 5.4 5 6.2z"/><rect x="16.5" y="5" width="3" height="14" rx="1"/>'),
+    skip: sv('<path d="M2.5 6.6v10.8c0 .7.8 1.1 1.4.7l7.4-5.4c.5-.4.5-1.1 0-1.4L3.9 5.9c-.6-.4-1.4 0-1.4.7zM11.5 6.6v10.8c0 .7.8 1.1 1.4.7l7.4-5.4c.5-.4.5-1.1 0-1.4l-7.4-5.4c-.6-.4-1.4 0-1.4.7z"/>'),
+    vol: sv('<path d="M4 9.5v5c0 .6.4 1 1 1h3l4.3 3.6c.6.5 1.7.1 1.7-.8V5.7c0-.9-1.1-1.3-1.7-.8L8 8.5H5c-.6 0-1 .4-1 1z"/><path class="w" d="M16.5 8.3a5 5 0 0 1 0 7.4M18.9 5.8a8.5 8.5 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+    replay: sv('<path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 4.5v5.2h5.2z"/>')}; })();
 function player(mount, o) {
   const el = document.createElement('section');
-  el.className = 'fx'; el.setAttribute('aria-label', 'Recorded run of the ' + o.machine);
+  el.className = 'fx'; el.setAttribute('aria-label', 'Recorded run of the ' + o.machine); const n0 = o.steps.length;
   const route = 'M150 238 C 220 318, 300 150, 352 172';
   const pk = d => '<g class="fx-pk"><rect x="-11" y="-14" width="22" height="28" rx="4" fill="#fff" stroke="#c4c9f2" stroke-width="1.5"/><rect x="-6" y="-8" width="12" height="3" rx="1.5" fill="#4f5bd5"/><rect x="-6" y="-2" width="10" height="2" rx="1" fill="#c9cdf3"/><rect x="-6" y="3" width="12" height="2" rx="1" fill="#c9cdf3"/><animateMotion dur="2.1s" begin="' + d + 's" repeatCount="indefinite" path="' + route + '"/></g>';
   el.innerHTML =
     '<div class="fx-prog"><i></i></div>' +
     '<header class="fx-top"><div class="fx-id"><span class="fx-mark">F1</span><div><b>F1 Finance · ' + esc(o.machine) + '</b><small>Recorded run, played back · <span class="fx-count"></span> · ' + esc(o.company) + '</small></div></div>' +
-    '<div class="fx-ctl"><button type="button" data-a="sound" class="fx-snd">Tap for sound</button><button type="button" data-a="pause">Pause</button><button type="button" data-a="next">Next step</button><button type="button" data-a="slow">Slower</button><button type="button" data-a="skip">Skip to the end</button><button type="button" data-a="replay" class="fx-hot" hidden>&#8635; Watch again</button></div></header>' +
-    '<nav class="fx-tabs" aria-label="Steps">' + o.steps.map((s, i) => '<span class="fx-tab"><i>' + (i + 1) + '</i><span>' + esc(s.tab) + '</span></span>').join('') + '</nav>' +
+    '</header>' +
     '<div class="fx-body"><div class="fx-copy"><div class="fx-step"></div><h3 class="fx-h"></h3><p class="fx-p"></p><div class="fx-src"><small>Where this came from</small><ul></ul></div></div>' +
     '<div class="fx-scene"><svg viewBox="0 0 600 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="fx-route" d="' + route + '"/>' + pk(0) + pk(.7) + pk(1.4) + '</svg>' +
     '<img class="fx-a fx-from" alt=""><figure class="fx-dest"><img class="fx-a fx-to" alt=""><figcaption></figcaption></figure><div class="fx-stamp"></div></div>' +
     '<aside class="fx-calc"><small>Recorded calculations</small><ul class="fx-lines"><li class="fx-empty">The figures appear here as they are worked out.</li></ul><div class="fx-foot">Fixed calculations on the demo files, exact to the cent. A person reviews.</div></aside><div class="fx-doc" aria-hidden="true"></div></div>' +
     '<div class="fx-cc" aria-live="polite"><span></span></div>' +
+    '<div class="fx-sb" role="group" aria-label="Playback controls"><div class="fx-sb-track"><div class="fx-prog"><i></i></div>' + o.steps.map((_, i) => '<span class="fx-tick" style="left:' + (i / n0 * 100) + '%"></span>').join('') + '<span class="fx-tick fx-tick-end" style="left:100%"></span></div>' +
+    '<nav class="fx-tabs" aria-label="Steps">' + o.steps.map((s, i) => '<span class="fx-tab"><i>' + (i + 1) + '</i><span>' + esc(s.tab) + '</span></span>').join('') + '</nav>' +
+    '<div class="fx-ctl"><button type="button" data-a="pause" class="fx-ic fx-play" aria-label="Pause">' + ICO.pause + '</button><button type="button" data-a="replay" class="fx-ic fx-play" aria-label="Watch again" hidden>' + ICO.replay + '</button>' +
+    '<button type="button" data-a="next" class="fx-ic" aria-label="Next step">' + ICO.next + '</button><button type="button" data-a="sound" class="fx-ic fx-snd" aria-label="Sound">' + ICO.vol + '<span>Tap for sound</span></button>' +
+    '<span class="fx-sp"></span><button type="button" data-a="slow" class="fx-chip" aria-label="Playback speed">1\u00D7</button><button type="button" data-a="skip" class="fx-end">' + ICO.skip + '<span>Skip to end</span></button></div></div>' +
     '<footer class="fx-status"><span>Draft for review</span><span>Open items stay open</span><span>A person approves</span><span>Nothing is posted</span></footer>';
   mount.parentNode.insertBefore(el, mount);
   const q = s => el.querySelector(s), tabs = el.querySelectorAll('.fx-tab'), n = o.steps.length, lines = q('.fx-lines'), src = q('.fx-src ul'), svg = q('svg');
@@ -72,7 +83,10 @@ function player(mount, o) {
   const say = f => { if (!soundOn || !nr || !f) return; stopFade(); clearTimeout(breathT);
     try { speaking = true; au.onended = () => { breathT = setTimeout(() => { speaking = false; }, 450); }; au.onerror = () => { speaking = false; };
       au.src = NARR_BASE + f + '.mp3'; au.currentTime = 0; au.volume = 1; const p = au.play(); if (p && p.then) p.then(() => setBlocked(false), err => { speaking = false; if (err && err.name === 'NotAllowedError') setBlocked(true); }); } catch (e) { speaking = false; } };
-  const paintSnd = () => { const b = btn('sound'); b.textContent = blocked ? 'Tap for sound' : soundOn ? 'Sound on' : 'Sound off'; b.classList.toggle('on', soundOn && !blocked); };
+  const paintSnd = () => { const b = btn('sound'); b.classList.toggle('blk', blocked); b.classList.toggle('off', !soundOn && !blocked); b.classList.toggle('on', soundOn && !blocked); b.setAttribute('aria-label', blocked ? 'Tap for sound' : soundOn ? 'Sound on' : 'Sound off'); };
+  const setPause = p => { const b = btn('pause'); b.innerHTML = p ? ICO.play : ICO.pause; b.setAttribute('aria-label', p ? 'Resume' : 'Pause'); };
+  const ticks = [...el.querySelectorAll('.fx-tick')];
+  const syncTicks = () => { tabs.forEach((t, k) => ticks[k].classList.toggle('on', /ok|on/.test(t.className))); ticks[ticks.length - 1].classList.toggle('on', el.classList.contains('fin')); };
   function setBlocked(v) { blocked = v; paintSnd(); }
   const lastFile = () => cur >= 0 ? stepFile(cur) : el.classList.contains('fin') ? nr.done : null;
   ['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, e => { if (!blocked || !soundOn || (e.target.closest && e.target.closest('.fx-snd'))) return; blocked = false; paintSnd(); const f = lastFile(); if (f) say(f); }, true));
@@ -98,7 +112,7 @@ function player(mount, o) {
     countUp(li.querySelector('b'), 0);
   }
   async function wait(msOf, i, my, at) { let done = 0, over = 0, t = 0; const bar = q('.fx-prog i'); next = false;
-    while (true) { if (my !== token || skip || next) return; await sleep(100); if (!paused && !docHeld) { done += 100 / ((reduce ? 200 : msOf()) * speed); t += 100 / speed; } if (at && !paused) at(t); bar.style.width = ((i + Math.min(done, 1)) / n * 100) + '%';
+    while (true) { if (my !== token || skip || next) return; await sleep(100); if (!paused && !docHeld) { done += 100 / ((reduce ? 200 : msOf()) * speed); t += 100 / speed; } if (at && !paused) at(t); bar.style.width = ((i + Math.min(done, 1)) / n * 100) + '%'; syncTicks();
       if (done >= 1) { if (!(soundOn && speaking)) return; if (!paused) over += 100; if (over > 8000) return; } } }
   function showDoc(title, sub, rows) { const d = q('.fx-doc'); if (!title) return;
     docHeld = false; docGo = false;
@@ -112,7 +126,7 @@ function player(mount, o) {
   const docOut = () => { const d = q('.fx-doc'); docHold(false); if (d.classList.contains('show')) d.classList.add('out'); };
   async function play(lineFn, finish) {
     const my = ++token; hush(); caption(''); paused = false; skip = preSkip; preSkip = false; touched = false;
-    el.classList.remove('fin'); el.classList.add('go'); ['pause', 'next', 'slow', 'skip'].forEach(a => btn(a).hidden = false); btn('replay').hidden = true; btn('pause').textContent = 'Pause';
+    el.classList.remove('fin'); el.classList.add('go'); ['pause', 'next', 'slow', 'skip'].forEach(a => btn(a).hidden = false); btn('replay').hidden = true; setPause(false);
     svg.unpauseAnimations && svg.unpauseAnimations();
     lines.innerHTML = '<li class="fx-empty">The figures appear here as they are worked out.</li>'; src.innerHTML = '';
     follow(el, true);
@@ -133,7 +147,7 @@ function player(mount, o) {
     if (my !== token) return; cur = -1;
     const res = await finish();
     if (my !== token) return;
-    tabs.forEach(t => t.className = 'fx-tab ok'); q('.fx-count').textContent = 'Complete'; q('.fx-prog i').style.width = '100%';
+    tabs.forEach(t => t.className = 'fx-tab ok'); q('.fx-count').textContent = 'Complete'; q('.fx-prog i').style.width = '100%'; setTimeout(syncTicks, 0);
     el.classList.remove('go'); el.classList.add('fin'); svg.pauseAnimations && svg.pauseAnimations();
     scene({from: o.deliverable || 'report-trial-balance', to: 'approval-stamp', cap: res.cap}, 'Complete', res.title, res.text);
     const st = q('.fx-stamp'); st.textContent = res.stamp; st.className = 'fx-stamp' + (res.warn ? ' warn' : '');
@@ -141,9 +155,9 @@ function player(mount, o) {
     lines.innerHTML = ''; res.lines.forEach((l, k) => setTimeout(() => addLine(l, true), k * 160));
     ['pause', 'next', 'slow', 'skip'].forEach(a => btn(a).hidden = true); q('.fx-doc').classList.remove('show'); btn('replay').hidden = false;
   }
-  btn('pause').addEventListener('click', () => { paused = !paused; btn('pause').textContent = paused ? 'Resume' : 'Pause'; el.classList.toggle('fx-paused', paused); if (paused) au.pause(); else if (soundOn && cur >= 0 && au.src) { const p = au.play(); if (p && p.catch) p.catch(() => {}); } svg[paused ? 'pauseAnimations' : 'unpauseAnimations'] && svg[paused ? 'pauseAnimations' : 'unpauseAnimations'](); });
-  btn('next').addEventListener('click', () => { hush(); next = true; paused = false; el.classList.remove('fx-paused'); btn('pause').textContent = 'Pause'; });
-  btn('slow').addEventListener('click', () => { speed = speed === 1 ? 1.7 : 1; btn('slow').textContent = speed === 1 ? 'Slower' : 'Normal speed'; });
+  btn('pause').addEventListener('click', () => { paused = !paused; setPause(paused); el.classList.toggle('fx-paused', paused); if (paused) au.pause(); else if (soundOn && cur >= 0 && au.src) { const p = au.play(); if (p && p.catch) p.catch(() => {}); } svg[paused ? 'pauseAnimations' : 'unpauseAnimations'] && svg[paused ? 'pauseAnimations' : 'unpauseAnimations'](); });
+  btn('next').addEventListener('click', () => { hush(); next = true; paused = false; el.classList.remove('fx-paused'); setPause(false); });
+  btn('slow').addEventListener('click', () => { speed = speed === 1 ? 1.7 : 1; btn('slow').textContent = speed === 1 ? '1\u00D7' : '0.6\u00D7'; btn('slow').classList.toggle('on', speed !== 1); });
   btn('skip').addEventListener('click', () => { hush(); skip = true; paused = false; if (!el.classList.contains('go')) preSkip = true; });
   btn('sound').hidden = !nr;
   btn('sound').addEventListener('click', () => { if (blocked) { blocked = false; soundOn = true; } else soundOn = !soundOn; try { localStorage.setItem('f1Sound', soundOn ? 'on' : 'off'); } catch (e) {} paintSnd();

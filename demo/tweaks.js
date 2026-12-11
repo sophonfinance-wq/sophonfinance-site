@@ -652,3 +652,73 @@
     }).observe(document.documentElement, {childList: true, subtree: true});
   } catch (e) { /* never block the demo */ }
 })();
+
+// Studio bar: the replay's own Pause / Next / Skip / Slower buttons become one slim video-player row
+// (play · next · sound · timeline · speed · skip), pinned just above the caption bar. The row proxies clicks
+// to the replay's buttons, so the replay keeps all its own logic.
+(function () {
+  try {
+    if (!/\/demo\/[^/]+\/(index\.html)?$/.test(location.pathname)) return;
+    var sv = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>'; };
+    var I = {
+      pause: sv('<rect x="6" y="4.5" width="4" height="15" rx="1.3"/><rect x="14" y="4.5" width="4" height="15" rx="1.3"/>'),
+      play: sv('<path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8c.6-.4.6-1.4 0-1.8L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/>'),
+      next: sv('<path d="M5 6.2v11.6c0 .8.9 1.3 1.5.8l8.3-5.8c.6-.4.6-1.2 0-1.6L6.5 5.4C5.9 4.9 5 5.4 5 6.2z"/><rect x="16.5" y="5" width="3" height="14" rx="1"/>'),
+      skip: sv('<path d="M2.5 6.6v10.8c0 .7.8 1.1 1.4.7l7.4-5.4c.5-.4.5-1.1 0-1.4L3.9 5.9c-.6-.4-1.4 0-1.4.7zM11.5 6.6v10.8c0 .7.8 1.1 1.4.7l7.4-5.4c.5-.4.5-1.1 0-1.4l-7.4-5.4c-.6-.4-1.4 0-1.4.7z"/>'),
+      vol: sv('<path d="M4 9.5v5c0 .6.4 1 1 1h3l4.3 3.6c.6.5 1.7.1 1.7-.8V5.7c0-.9-1.1-1.3-1.7-.8L8 8.5H5c-.6 0-1 .4-1 1z"/><path class="w" d="M16.5 8.3a5 5 0 0 1 0 7.4M18.9 5.8a8.5 8.5 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>')
+    };
+    var css = document.createElement('style');
+    css.textContent =
+      '.ffsb{position:fixed;left:10px;right:10px;bottom:calc(var(--ffsb-b,0px) + 8px);border-radius:18px;z-index:2147482990;display:flex;align-items:center;gap:8px;padding:8px 14px;background:linear-gradient(180deg,#0f4650,#0a3239);color:#fff;box-shadow:0 14px 30px -14px rgba(10,50,57,.6);font:700 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif}' +
+      '.ffsb button{flex:none;border:0;padding:0;color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .15s,background .2s;-webkit-tap-highlight-color:transparent}' +
+      '.ffsb button:active{transform:scale(.94)}.ffsb svg{width:17px;height:17px;fill:currentColor;display:block}' +
+      '.ffsb .i{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.09)}' +
+      '.ffsb .p{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#0e9384,#0aa5c8);box-shadow:0 6px 16px -8px #0aa5c8}.ffsb .p svg{width:20px;height:20px}' +
+      '.ffsb .s .x{display:none}.ffsb .s.off .x{display:inline}.ffsb .s.off .w{display:none}.ffsb .s.off{color:#8fc9c1}' +
+      '.ffsb .t{position:relative;flex:1;min-width:60px;height:4px;margin:0 8px;border-radius:2px;background:rgba(255,255,255,.18)}' +
+      '.ffsb .t i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:linear-gradient(90deg,#5fd0c3,#0aa5c8);transition:width .3s}' +
+      '.ffsb .t b{position:absolute;top:-3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #0e9384;transition:left .3s}' +
+      '.ffsb .n{flex:none;color:#bfe3de;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}' +
+      '.ffsb .c{height:30px;min-width:40px;padding:0 9px;border-radius:999px;background:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);font:700 12px/1 system-ui,sans-serif}.ffsb .c.on{color:#5fd0c3;box-shadow:inset 0 0 0 1.5px #5fd0c3}' +
+      '.ffsb .e{width:34px;height:34px;border-radius:50%;background:#fff;color:#0c3b43}.ffsb .e svg{width:16px;height:16px}' +
+      '@media (max-width:420px){.ffsb{gap:6px;padding:7px 10px}.ffsb .n{display:none}.ffsb .t{margin:0 6px}}' +
+      'html.ffsb-on .property-play-controls [data-action="playback-pause"],html.ffsb-on .property-play-controls [data-action="playback-play"],html.ffsb-on .property-play-controls [data-action="playback-next"],html.ffsb-on .property-play-controls [data-action="playback-skip"],html.ffsb-on .property-play-controls [data-action="playback-pace"]{display:none!important}' +
+      'html.ffsb-on .dialog-backdrop{bottom:calc(var(--ffn-res,0px) + var(--ffsb-h,0px))!important}';
+    document.head.appendChild(css);
+    var bar = null, q = function (s) { return document.querySelector(s); };
+    var act = function (a) { return q('.property-play-controls [data-action="' + a + '"]'); };
+    function build() {
+      bar = document.createElement('div'); bar.className = 'ffsb'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Playback controls');
+      bar.innerHTML = '<button type="button" class="p" data-k="pause" aria-label="Pause">' + I.pause + '</button><button type="button" class="i" data-k="next" aria-label="Next step">' + I.next + '</button>' +
+        '<button type="button" class="i s" data-k="snd" aria-label="Sound">' + I.vol + '</button><div class="t"><i></i><b></b></div><span class="n"></span>' +
+        '<button type="button" class="c" data-k="pace" aria-label="Playback speed">1\u00D7</button><button type="button" class="e" data-k="skip" aria-label="Skip to the end">' + I.skip + '</button>';
+      bar.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return; var k = b.getAttribute('data-k');
+        if (k === 'snd') { var t = [].slice.call(document.querySelectorAll('.ffn-ctl button')).filter(function (x) { return /narration/i.test(x.getAttribute('aria-label') || x.textContent || ''); })[0]; if (t) t.click(); sync(); return; }
+        var target = k === 'pause' ? (act('playback-pause') || act('playback-play')) : act('playback-' + k);
+        if (target) target.click(); setTimeout(sync, 60);
+      });
+      document.body.appendChild(bar);
+    }
+    function sync() {
+      var ctl = q('.property-play-controls');
+      var live = ctl && ctl.offsetParent !== null && (act('playback-pause') || act('playback-play'));
+      document.documentElement.classList.toggle('ffsb-on', !!live);
+      if (!live) { if (bar) bar.style.display = 'none'; document.documentElement.style.setProperty('--ffsb-h', '0px'); return; }
+      if (!bar) build();
+      bar.style.display = '';
+      var dock = q('.ffn-dock'); var db = dock && !dock.hidden && dock.classList.contains('is-bar') ? dock.offsetHeight : 0;
+      document.documentElement.style.setProperty('--ffsb-b', db + 'px');
+      document.documentElement.style.setProperty('--ffsb-h', (bar.offsetHeight + 16) + 'px');
+      var pb = act('playback-pause') || act('playback-play'); var paused = /^(Resume|Play|Continue)/i.test((pb.textContent || '').trim());
+      var p = bar.querySelector('.p'); if (p.getAttribute('data-s') !== String(paused)) { p.setAttribute('data-s', String(paused)); p.innerHTML = paused ? I.play : I.pause; p.setAttribute('aria-label', paused ? 'Resume' : 'Pause'); }
+      var pace = act('playback-pace'), slow = pace && /normal|faster/i.test(pace.textContent || ''); var c = bar.querySelector('.c'); c.textContent = slow ? '0.6\u00D7' : '1\u00D7'; c.classList.toggle('on', !!slow);
+      var st = q('.property-status'), m = st && /Step (\d+) of (\d+)/.exec(st.textContent || '');
+      var pct = m ? Math.min(100, (+m[1] / +m[2]) * 100) : (/complete|done|ready/i.test(st ? st.textContent : '') ? 100 : 0);
+      bar.querySelector('.t i').style.width = pct + '%'; bar.querySelector('.t b').style.left = pct + '%';
+      bar.querySelector('.n').textContent = m ? m[1] + ' / ' + m[2] : '';
+      var N = window.__ffNarration; bar.querySelector('.s').classList.toggle('off', !!(N && !N.on));
+    }
+    setInterval(sync, 250);
+  } catch (e) { /* never block the demo */ }
+})();
