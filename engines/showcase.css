@@ -50,7 +50,8 @@
 /* reveal of the computed results */
 .f1s-in{animation:f1in .55s cubic-bezier(.2,.8,.2,1) both}
 .f1s-pop{animation:f1pop .5s cubic-bezier(.2,1.4,.4,1) both}
-.f1s-wait{opacity:.15;filter:blur(1.5px);transition:opacity .5s,filter .5s}
+.f1s-wait{opacity:0;transition:opacity .5s}
+body.f1s-on .grid{align-items:start}
 .f1s-sweep{position:relative}
 .f1s-sweep::after{content:"";position:absolute;left:0;right:0;top:0;height:40px;background:linear-gradient(#5fd0c300,#5fd0c350,#5fd0c300);animation:f1scan 1.4s ease-in-out both;pointer-events:none}
 body.f1s-on #process,body.f1s-on #motion-track{display:none}

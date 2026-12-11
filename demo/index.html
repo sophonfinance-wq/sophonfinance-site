@@ -42,7 +42,7 @@ a{ color:inherit; text-decoration:none; }
 .subj button small{ margin-left:6px; font:500 12px/1 var(--body); color:var(--text-2); }
 .subj button[aria-pressed="true"]{ border-color:#0e9384; box-shadow:0 0 0 1px #0e9384 inset; color:#0a7469; }
 .note{ margin:0; padding:7px 16px; text-align:center; font-size:13px; color:var(--text-2); background:#fff; border-bottom:1px solid var(--line); }
-.stage{ position:relative; height:calc(100vh - 190px); min-height:70vh; }
+.stage{ position:relative; height:max(720px, calc(100vh - 110px)); }
 .stage iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; background:#fff; }
 .soon{ position:absolute; inset:0; display:none; place-items:center; text-align:center; padding:24px; color:var(--text-2); }
 .soon b{ display:block; font:500 22px/1.2 var(--head); color:var(--ink); margin-bottom:6px; }
@@ -83,7 +83,7 @@ a{ color:inherit; text-decoration:none; }
   <a class="home" href="../">&larr; Site</a>
 </header>
 <nav class="subj" id="subj" aria-label="Choose what the machine works on"></nav>
-<p class="note">A recorded run of the real machine on an invented demo company. Press the run button to watch it work.</p>
+<p class="note" id="demoNote">A recorded run of the real machine on an invented demo company. Press the run button to watch it work.</p>
 <main class="stage" id="stage" role="tabpanel">
   <iframe id="frame" title="F1 Finance machine demo" allow="fullscreen"></iframe>
   <div class="soon"><div><b>Coming soon</b>This machine's demo is being prepared.</div></div>
@@ -133,6 +133,7 @@ a{ color:inherit; text-decoration:none; }
     if (READY[m]) { stage.classList.remove('empty'); if (frame.getAttribute('src') !== src) frame.src = src; }
     else { stage.classList.add('empty'); frame.removeAttribute('src'); }
     if (push) history.replaceState(null, '', '#' + id);
+    var nt = document.getElementById('demoNote'); if (nt) nt.textContent = 'A recorded run of the real machine on an invented demo company. ' + (autoRun ? 'It plays by itself; use Pause or Skip to the End at any time.' : 'Press the run button to watch it work.');
   }
   tabs.forEach(function(t){ t.addEventListener('click', function(){ pick(last[t.getAttribute('data-m')], true); }); });
   var autoRun = !!location.hash; // a direct link to one demo plays it by itself
