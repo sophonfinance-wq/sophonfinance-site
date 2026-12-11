@@ -55,7 +55,7 @@ function countUp(node, delay) {
     if (node.textContent === final && k > 0) return; node.textContent = k < 1 ? final.replace(tok, fmt(target * e)) : final; if (k < 1) requestAnimationFrame(tick); })(performance.now());
 }
 function reveal(parts) {
-  (parts.stats || []).forEach((n, i) => countUp(n, i * 140));
+  (parts.stats || []).forEach((n, i) => countUp(n, 0));
   let d = 380;
   (parts.blocks || []).forEach(b => { b.classList.remove('f1s-sweep'); void b.offsetWidth; b.classList.add('f1s-sweep'); });
   (parts.rows || []).forEach(r => { r.classList.remove('f1s-in'); void r.offsetWidth; r.style.animationDelay = (d += 70) + 'ms'; r.classList.add('f1s-in'); });
