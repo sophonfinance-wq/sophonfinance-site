@@ -29,8 +29,9 @@
   var audio = null;
   try {
     // tweaks.js unlocked this one inside the visitor's tap if the run started before this file had loaded
-    audio = window.__ffAudio || new Audio();
-    if (window.__ffAudio) S.unlocked = true;
+    var hubA = null; try { if (window.parent !== window && window.parent.__ffHubAudio) hubA = window.parent.__ffHubAudio; } catch (x) { }
+    audio = window.__ffAudio || hubA || new Audio();
+    if (window.__ffAudio || (hubA && window.parent.__ffHubUnlocked)) S.unlocked = true;
     audio.preload = 'auto';
     audio.setAttribute('playsinline', '');
     audio.setAttribute('webkit-playsinline', '');
@@ -56,6 +57,8 @@
       'padding:0 max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));pointer-events:none;' +
       'font:500 15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}' +
       '.ffn-dock[hidden]{display:none}' +
+      '.ffn-tap{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483646;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;font:700 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fff;background:linear-gradient(90deg,#0e9384,#0aa5c8);box-shadow:0 10px 26px -10px rgba(14,147,132,.9);animation:ffnPulse 1.6s ease-in-out infinite}' +
+      '.ffn-tap[hidden]{display:none}@keyframes ffnPulse{50%{transform:translateX(-50%) scale(1.06)}}' +
       '.ffn-cap{display:none}' +
       '.ffn-ctl{pointer-events:auto;flex:none;display:flex;align-items:center;gap:8px}' +
       '.ffn-toggle,.ffn-cc{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 13px 0 11px;border-radius:999px;border:0;cursor:pointer;' +
@@ -212,6 +215,29 @@
     return null;
   }
   var capTimer = 0, fadeT = 0;
+  // The browser would not start the voice without a tap (it happens on a link opened straight from an email):
+  // show one "Tap for sound" button; the first tap anywhere starts the voice on the current line.
+  var tapPill = null;
+  function soundBlocked(v) {
+    S.blocked = v;
+    if (v && !tapPill && document.body) {
+      tapPill = document.createElement('button'); tapPill.type = 'button'; tapPill.className = 'ffn-tap';
+      tapPill.innerHTML = '<span aria-hidden="true">\uD83D\uDD0A</span> Tap for sound';
+      document.body.appendChild(tapPill);
+    }
+    if (tapPill) tapPill.hidden = !v;
+  }
+  function onTap(e) {
+    if (!S.blocked || !S.on || !audio) return;
+    S.blocked = false; S.unlocked = true; if (tapPill) tapPill.hidden = true;
+    var c = S.current || S.pending;
+    if (c && S.active) { S.pending = null; play(c); }
+    else { try { audio.src = SILENT; var p = audio.play(); if (p && p.catch) p.catch(function () { }); } catch (x) { } }
+  }
+  ['touchend', 'click', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, onTap, true);
+    try { if (window.parent !== window) window.parent.document.addEventListener(ev, onTap, true); } catch (x) { }
+  });
   function stopAudio() {
     clearTimeout(capTimer); clearInterval(fadeT); clearInterval(cutT);
     if (audio) { try { audio.pause(); audio.volume = 1; } catch (e) { } }
@@ -243,7 +269,7 @@
       audio.src = BASE + c.file;
       audio.volume = 1;
       var p = audio.play();
-      if (p && p.catch) p.catch(function (err) { log('play blocked ' + c.id + ' ' + (err && err.name)); fallback(); });
+      if (p && p.then) p.then(function () { soundBlocked(false); }, function (err) { log('play blocked ' + c.id + ' ' + (err && err.name)); if (err && err.name === 'NotAllowedError') soundBlocked(true); fallback(); });
       // safety net: never hang the queue on a clip that stalls
       capTimer = setTimeout(function () { log('stall ' + c.id); finished(session); }, ((c.duration || 10) + 6) * 1000);
     } catch (e) { fallback(); }
