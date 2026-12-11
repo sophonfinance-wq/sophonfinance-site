@@ -92,6 +92,18 @@ html:not(.ffs-seen) .top, html:not(.ffs-seen) #services{ animation:ffsReveal 2.0
 @keyframes ffsSay{ from{ opacity:0; filter:blur(5px); transform:translate(-50%,calc(-50% + 10px)); } to{ opacity:1; filter:none; transform:translate(-50%,-50%); } }
 @keyframes ffsOut{ to{ opacity:0; } }
 @keyframes ffsGone{ to{ visibility:hidden; } }
+/* one card (Dec 12): logos, statement and progress bar together */
+.ff-splash{ --h:min(46px, 9.5vw); }
+.ffs-card{ position:relative; width:min(560px, calc(100vw - 32px)); background:#fff; border-radius:24px; padding:clamp(24px, 6vw, 40px); box-shadow:0 30px 70px -34px rgba(12,59,67,.45), 0 0 0 1px rgba(12,59,67,.06); overflow:hidden; animation:ffsCardIn .7s cubic-bezier(.2,.8,.2,1) .05s both; }
+.ffs-card::before{ content:""; position:absolute; left:0; right:0; top:0; height:4px; background:linear-gradient(90deg,#0b7d71,#0e9384 55%,#5fd0c3 85%,var(--race)); }
+.ffs-pair{ gap:calc(var(--h) * .45); animation:none; }
+.ffs-say{ position:static; transform:none; width:auto; margin:clamp(22px, 5vw, 30px) 0 0; font-size:clamp(24px, 6.4vw, 36px); line-height:1.15; animation:ffsSay2 .7s cubic-bezier(.2,.8,.2,1) 1.3s both; opacity:1; }
+.ffs-foot{ display:flex; align-items:center; gap:12px; margin-top:clamp(20px, 5vw, 26px); }
+.ffs-tag{ flex:none; font:600 11px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#5b7a7d; }
+.ffs-foot .ffs-bar{ flex:1; margin-top:0; }
+.ffs-bar i{ animation:ffsBar 5.3s linear 1.7s forwards; }
+@keyframes ffsCardIn{ from{ opacity:0; transform:translateY(18px) scale(.98); } }
+@keyframes ffsSay2{ from{ opacity:0; filter:blur(4px); transform:translateY(10px); } to{ opacity:1; filter:none; transform:none; } }
 
 /* headline: accounting, marketing, tech in a slow rotation */
 .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
@@ -1077,12 +1089,14 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
 </head>
 <body>
 <div class="ff-splash" aria-hidden="true">
+ <div class="ffs-card">
   <div class="ffs-pair">
     <div class="ffs-ff"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#0c3b43"/><g transform="translate(7.2 0) skewX(-12)"><path d="M13 14h22.5v6.8H20.6v6.6H32.4v6.8H20.6V48H13z" fill="#fff"/><path d="M38.6 20.2 45 14h6.6v34H44V23.6l-5.4 3.6z" fill="#fff"/><path d="M13 52.5h41v4H13z" fill="#5fd0c3"/></g></svg><b><span>F1</span><span>FINANCE</span></b></div>
     <i class="ffs-rule"></i>
     <img class="ffs-en" src="assets/enasal-logo-dark.png" alt="">
   </div>
-  <p class="ffs-say"><span class="ffs-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#0c3b43"/><g transform="translate(7.2 0) skewX(-12)"><path d="M13 14h22.5v6.8H20.6v6.6H32.4v6.8H20.6V48H13z" fill="#fff"/><path d="M38.6 20.2 45 14h6.6v34H44V23.6l-5.4 3.6z" fill="#fff"/><path d="M13 52.5h41v4H13z" fill="#5fd0c3"/></g></svg><b><span>F1</span><span>FINANCE</span></b></span>Built with enterprise-grade security, and held to the highest standards of compliance and safety.<span class="ffs-bar" aria-hidden="true"><i></i></span></p>
+  <p class="ffs-say">Built with enterprise-grade security, and held to the highest standards of compliance and safety.<span class="ffs-foot"><span class="ffs-tag">System starting</span><span class="ffs-bar" aria-hidden="true"><i></i></span></span></p>
+ </div>
 </div>
 <a class="skip" href="#main">Skip to content</a>
 
