@@ -40,11 +40,11 @@ function player(mount, o) {
   el.innerHTML =
     '<div class="fx-prog"><i></i></div>' +
     '<header class="fx-top"><div class="fx-id"><span class="fx-mark">F1</span><div><b>F1 Finance · ' + esc(o.machine) + '</b><small>Recorded run, played back · <span class="fx-count"></span> · ' + esc(o.company) + '</small></div></div>' +
-    '<div class="fx-ctl"><button type="button" data-a="pause">Pause</button><button type="button" data-a="skip">Skip to the end</button><button type="button" data-a="replay" class="fx-hot" hidden>&#8635; Watch again</button></div></header>' +
-    '<nav class="fx-tabs" aria-label="Steps">' + o.steps.map((s, i) => '<span class="fx-tab"><i>' + (i + 1) + '</i>' + esc(s.tab) + '</span>').join('') + '</nav>' +
+    '<div class="fx-ctl"><button type="button" data-a="pause">Pause</button><button type="button" data-a="next">Next step</button><button type="button" data-a="slow">Slower</button><button type="button" data-a="skip">Skip to the end</button><button type="button" data-a="replay" class="fx-hot" hidden>&#8635; Watch again</button></div></header>' +
+    '<nav class="fx-tabs" aria-label="Steps">' + o.steps.map((s, i) => '<span class="fx-tab"><i>' + (i + 1) + '</i><span>' + esc(s.tab) + '</span></span>').join('') + '</nav>' +
     '<div class="fx-body"><div class="fx-copy"><div class="fx-step"></div><h3 class="fx-h"></h3><p class="fx-p"></p><div class="fx-src"><small>Where this came from</small><ul></ul></div></div>' +
     '<div class="fx-scene"><svg viewBox="0 0 600 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="fx-route" d="' + route + '"/>' + pk(0) + pk(.7) + pk(1.4) + '</svg>' +
-    '<img class="fx-a fx-from" alt=""><figure class="fx-dest"><img class="fx-a fx-to" alt=""><figcaption></figcaption></figure><div class="fx-stamp"></div></div>' +
+    '<img class="fx-a fx-from" alt=""><figure class="fx-dest"><img class="fx-a fx-to" alt=""><figcaption></figcaption></figure><div class="fx-stamp"></div><div class="fx-doc" aria-hidden="true"></div></div>' +
     '<aside class="fx-calc"><small>Recorded calculations</small><ul class="fx-lines"><li class="fx-empty">The figures appear here as they are worked out.</li></ul><div class="fx-foot">Fixed calculations on the demo files, exact to the cent. A person reviews.</div></aside></div>' +
     '<footer class="fx-status"><span>Draft for review</span><span>Open items stay open</span><span>A person approves</span><span>Nothing is posted</span></footer>';
   mount.parentNode.insertBefore(el, mount);
@@ -53,7 +53,7 @@ function player(mount, o) {
   const btn = a => q('[data-a="' + a + '"]');
   q('.fx-count').textContent = 'Step 1 of ' + n; q('.fx-from').src = ART(o.steps[0].from); q('.fx-to').src = ART(o.steps[0].to); q('.fx-dest figcaption').textContent = o.steps[0].cap;
   q('.fx-step').textContent = 'Step 1 \u00B7 ' + o.steps[0].tab; q('.fx-h').textContent = o.steps[0].t; q('.fx-p').textContent = o.steps[0].s; tabs[0].className = 'fx-tab on';
-  let paused = false, skip = false, preSkip = false, token = 0;
+  let cur = -1, paused = false, skip = false, preSkip = false, next = false, speed = 1, token = 0;
   function scene(s, label, title, text) {
     el.classList.remove('fx-swap'); void el.offsetWidth; el.classList.add('fx-swap');
     q('.fx-from').src = ART(s.from); q('.fx-to').src = ART(s.to); q('.fx-dest figcaption').textContent = s.cap;
@@ -66,27 +66,31 @@ function player(mount, o) {
     lines.appendChild(li); while (lines.children.length > (big ? 6 : 5)) lines.firstElementChild.remove();
     countUp(li.querySelector('b'), 0);
   }
-  async function wait(ms, i, my) { let left = reduce ? 200 : ms; const bar = q('.fx-prog i');
-    while (left > 0) { if (my !== token || skip) return; await sleep(100); if (!paused) left -= 100; bar.style.width = ((i + 1 - left / ms) / n * 100) + '%'; } }
+  async function wait(ms, i, my) { let done = 0; const bar = q('.fx-prog i'); next = false;
+    while (done < 1) { if (my !== token || skip || next) return; await sleep(100); if (!paused) done += 100 / ((reduce ? 200 : ms) * speed); bar.style.width = ((i + Math.min(done, 1)) / n * 100) + '%'; } }
+  function showDoc(title, sub, rows) { const d = q('.fx-doc'); if (!title) return;
+    d.innerHTML = '<header><i></i><div><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></div></header>' + rows.slice(0, 4).map(r => '<div class="r"><span>' + esc(r[0]) + '</span><em>' + esc(r[1]) + '</em></div>').join('');
+    d.classList.remove('show'); void d.offsetWidth; d.classList.add('show'); }
   async function play(lineFn, finish) {
     const my = ++token; paused = false; skip = preSkip; preSkip = false; touched = false;
-    el.classList.remove('fin'); el.classList.add('go'); btn('pause').hidden = btn('skip').hidden = false; btn('replay').hidden = true; btn('pause').textContent = 'Pause';
+    el.classList.remove('fin'); el.classList.add('go'); ['pause', 'next', 'slow', 'skip'].forEach(a => btn(a).hidden = false); btn('replay').hidden = true; btn('pause').textContent = 'Pause';
     svg.unpauseAnimations && svg.unpauseAnimations();
     lines.innerHTML = '<li class="fx-empty">The figures appear here as they are worked out.</li>'; src.innerHTML = '';
     follow(el, true);
     for (let i = 0; i < n; i++) {
       if (my !== token) return; if (skip) break;
-      const s = o.steps[i];
+      const s = o.steps[i]; cur = i; const here = () => my === token && cur === i && !skip;
       tabs.forEach((t, k) => t.className = 'fx-tab' + (k < i ? ' ok' : k === i ? ' on' : ''));
       tabs[i].scrollIntoView && tabs[i].parentNode.scrollTo({left: tabs[i].offsetLeft - 20, behavior: 'smooth'});
       q('.fx-count').textContent = 'Step ' + (i + 1) + ' of ' + n;
       scene(s, 'Step ' + (i + 1) + ' · ' + s.tab, s.t, s.s);
-      (s.docs || []).forEach((d, k) => setTimeout(() => { if (my === token) { const li = document.createElement('li'); li.textContent = d; li.style.animationDelay = '0s'; src.appendChild(li); while (src.children.length > 4) src.firstElementChild.remove(); } }, 350 + k * 300));
+      (s.docs || []).forEach((d, k) => setTimeout(() => { if (here()) { const li = document.createElement('li'); li.textContent = d; li.style.animationDelay = '0s'; src.appendChild(li); while (src.children.length > 4) src.firstElementChild.remove(); } }, 350 + k * 300));
       const ls = lineFn(i) || [];
-      ls.forEach((l, k) => setTimeout(() => { if (my === token && !skip) addLine(l); }, 900 + k * Math.min(650, 1800 / ls.length)));
+      setTimeout(() => { if (here()) showDoc((s.docs || [])[0] || s.cap, o.company.split(' · ').pop() + ' · demo file', ls); }, 250);
+      ls.forEach((l, k) => setTimeout(() => { if (here()) addLine(l); }, 900 + k * Math.min(650, 1800 / ls.length)));
       await wait(STEP_MS, i, my);
     }
-    if (my !== token) return;
+    if (my !== token) return; cur = -1;
     const res = await finish();
     if (my !== token) return;
     tabs.forEach(t => t.className = 'fx-tab ok'); q('.fx-count').textContent = 'Complete'; q('.fx-prog i').style.width = '100%';
@@ -94,9 +98,11 @@ function player(mount, o) {
     scene({from: o.deliverable || 'report-trial-balance', to: 'approval-stamp', cap: res.cap}, 'Complete', res.title, res.text);
     const st = q('.fx-stamp'); st.textContent = res.stamp; st.className = 'fx-stamp' + (res.warn ? ' warn' : '');
     lines.innerHTML = ''; res.lines.forEach((l, k) => setTimeout(() => addLine(l, true), k * 160));
-    btn('pause').hidden = btn('skip').hidden = true; btn('replay').hidden = false;
+    ['pause', 'next', 'slow', 'skip'].forEach(a => btn(a).hidden = true); q('.fx-doc').classList.remove('show'); btn('replay').hidden = false;
   }
   btn('pause').addEventListener('click', () => { paused = !paused; btn('pause').textContent = paused ? 'Resume' : 'Pause'; el.classList.toggle('fx-paused', paused); svg[paused ? 'pauseAnimations' : 'unpauseAnimations'] && svg[paused ? 'pauseAnimations' : 'unpauseAnimations'](); });
+  btn('next').addEventListener('click', () => { next = true; paused = false; el.classList.remove('fx-paused'); btn('pause').textContent = 'Pause'; });
+  btn('slow').addEventListener('click', () => { speed = speed === 1 ? 1.7 : 1; btn('slow').textContent = speed === 1 ? 'Slower' : 'Normal speed'; });
   btn('skip').addEventListener('click', () => { skip = true; paused = false; if (!el.classList.contains('go')) preSkip = true; });
   return {el, play, onReplay: f => btn('replay').addEventListener('click', f), stop: () => { token++; }};
 }

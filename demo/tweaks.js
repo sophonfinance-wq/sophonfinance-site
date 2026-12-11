@@ -543,3 +543,13 @@
     }
   }, true);
 })();
+
+// Preload the recorded document page images (PDF pages) so a document close-up never opens blank.
+(function () {
+  try {
+    if (!/\/demo\/[^/]+\/(index\.html)?$/.test(location.pathname)) return;
+    fetch('data/manifest.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (m) {
+      Object.keys(m).forEach(function (k) { var v = m[k]; if (v && typeof v.f === 'string' && v.f.indexOf('img/') === 0) { var i = new Image(); i.decoding = 'async'; i.src = 'data/' + v.f; } });
+    }).catch(function () {});
+  } catch (e) { /* never block the demo */ }
+})();

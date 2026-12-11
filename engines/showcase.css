@@ -60,6 +60,15 @@
 .fx.fin .fx-stamp{transform:rotate(-8deg) scale(1);opacity:1}
 .fx-paused .fx-route{animation-play-state:paused}
 .fx.fin .fx-route{animation:none;opacity:.5}
+.fx-doc{position:absolute;left:0;top:0;width:max(52%,200px);z-index:3;background:#fff;border-radius:10px;box-shadow:0 26px 50px -18px #1b214066,0 0 0 1px #e4e7f4;padding:10px 12px 11px;opacity:0;pointer-events:none;transform-origin:left center}
+.fx-doc header{display:flex;align-items:center;gap:8px;padding-bottom:7px;margin-bottom:5px;border-bottom:2px solid var(--acc)}
+.fx-doc header i{flex:none;width:16px;height:20px;border-radius:3px;background:linear-gradient(var(--acc) 0 5px,#eef0fc 5px)}
+.fx-doc b{display:block;font:600 12.5px/1.15 Jost,sans-serif;color:var(--ink)}.fx-doc small{display:block;font-size:10px;color:var(--ink2);margin-top:1px}
+.fx-doc .r{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dotted #e1e4f3;font-size:11px}
+.fx-doc .r span{color:var(--ink2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fx-doc .r em{flex:none;font-style:normal;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.fx-doc.show{animation:fxDoc 2.7s cubic-bezier(.3,.7,.2,1) both}.fx-paused .fx-doc{animation-play-state:paused}
+@keyframes fxDoc{0%{opacity:0;transform:translateY(18px) scale(.7)}14%{opacity:1;transform:none}74%{opacity:1;transform:none}100%{opacity:0;transform:translate(95%,12%) scale(.32)}}
+#view-workflow table{white-space:normal}
 body.f1s-on #process,body.f1s-on #motion-track,body.f1s-on #empty-hint{display:none}
 body.f1s-on .grid{align-items:start}
 /* reveal of the computed results below the player */
@@ -82,7 +91,9 @@ body.f1s-on .grid{align-items:start}
 }
 @media (max-width:640px){
  .fx{border-radius:18px}
- .fx-top{flex-wrap:wrap;padding:14px 14px 10px}.fx-ctl{width:100%}.fx-ctl button{flex:1;padding:9px 6px}
+ .fx-top{flex-wrap:wrap;padding:14px 14px 10px}.fx-ctl{width:100%;flex-wrap:wrap}.fx-ctl button{flex:1 1 40%;padding:9px 6px}
+ .fx-tab:not(.on)>span{display:none}.fx-tab{padding:4px}.fx-tab.on{padding-right:12px}.fx-tabs{gap:6px}
+ .fx-doc{width:60%}
  .fx-tabs{padding:10px 14px}
  .fx-body{grid-template-columns:1fr;gap:14px;padding:18px 14px 14px}
  .fx-h{font-size:25px}.fx-p{font-size:14.5px}
