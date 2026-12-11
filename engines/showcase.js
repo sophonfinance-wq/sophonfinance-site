@@ -6,6 +6,10 @@
 (function () {
 'use strict';
 const STEP_MS = 3000, START_MS = 700, ART = n => '/demo/tax-941/brand/art/' + n + '.webp';
+// Narration (Vesper voice). Sound starts only after the visitor taps "Tap for sound".
+const NARR = {"close":{"text":["Step one. The machine gathers the month’s evidence: the bank statement, receivables, inventory and payroll support.","Step two. Each subledger is tied to the general ledger, to the cent.","Step three. Warranty and freight accruals are tested against the threshold. Anything above it becomes a proposed journal.","Step four. Completed close tasks are counted. Proposed journals wait for a person to approve them."],"dur":[9.26,5.92,8.73,8.89],"done":"done","doneText":"Done. Every figure ties back to its source, and anything open is routed to a person for review. The machine approves and posts nothing on its own."},"workpaper":{"text":["Step one. Prior-year workpapers and the trial balance are pulled for the period end.","Step two. Assets and liabilities get their own lead schedules, with signed balances.","Step three. Each lead is tied back to the independent trial balance.","Step four. Adjustments above the threshold are proposed, never posted, until a reviewer approves them."],"dur":[6,7.14,5.27,7.34],"done":"done","doneText":"Done. Every figure ties back to its source, and anything open is routed to a person for review. The machine approves and posts nothing on its own."},"triangulate":{"text":["Step one. Five controls are selected for independent testing.","Step two. Three independent sources, the ERP, the general ledger and outside evidence, are lined up value by value.","Step three. Differences inside the variance policy pass. Anything beyond it is flagged for a person.","Step four. Every unresolved exception is reported, and one open exception holds the whole test for review."],"dur":[5.21,10.2,7.63,8.87],"done":"done","doneText":"Done. Every figure ties back to its source, and anything open is routed to a person for review. The machine approves and posts nothing on its own."},"investor":{"text":["Step one. The joint venture’s monthly income statement, balance sheet and distribution log are read in.","Step two. Net income and equity are recomputed from the source figures.","Step three. The investor’s ownership percentage is applied to income and to distributions.","Step four. The opening investment, plus the income share, less distributions, rolls forward to the ending investment."],"dur":[7.45,5.84,6.47,10.68],"done":"done","doneText":"Done. Every figure ties back to its source, and anything open is routed to a person for review. The machine approves and posts nothing on its own."},"rollforward":{"text":["Step one. The opening trial balance is loaded, account by account, with signed balances.","Step two. Dated debits and credits roll each account forward to its ending balance.","Step three. Large movements are held for a person to confirm the ERP account mapping.","Step four. Debits must equal credits, and every account must tie to an independent trial balance."],"dur":[7.3,6.14,6.08,8.41],"done":"done","doneText":"Done. Every figure ties back to its source, and anything open is routed to a person for review. The machine approves and posts nothing on its own."},"asc":{"text":["Step one. The signed contract is read. It bundles hardware, a twelve-month subscription and setup.","Step two. The price is split across the three promises by relative standalone selling price.","Step three. Revenue is recognized on the evidence: hardware on customer acceptance, the subscription over its term, and setup as it is completed.","Step four. Built units, shipped units and the cost variance roll through finished goods inventory.","Step five. Journal entries are drafted for approval. Nothing posts until a person approves."],"dur":[7.82,7.36,10.86,7.52,7.76],"done":"asc/done","doneText":"Done. The allocation foots to the contract price, and the proposed entries wait for the accounting owner to approve."}};
+const NARR_BASE = '/engines/narration/';
+let soundOn = false;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -40,12 +44,13 @@ function player(mount, o) {
   el.innerHTML =
     '<div class="fx-prog"><i></i></div>' +
     '<header class="fx-top"><div class="fx-id"><span class="fx-mark">F1</span><div><b>F1 Finance · ' + esc(o.machine) + '</b><small>Recorded run, played back · <span class="fx-count"></span> · ' + esc(o.company) + '</small></div></div>' +
-    '<div class="fx-ctl"><button type="button" data-a="pause">Pause</button><button type="button" data-a="next">Next step</button><button type="button" data-a="slow">Slower</button><button type="button" data-a="skip">Skip to the end</button><button type="button" data-a="replay" class="fx-hot" hidden>&#8635; Watch again</button></div></header>' +
+    '<div class="fx-ctl"><button type="button" data-a="sound" class="fx-snd">Tap for sound</button><button type="button" data-a="pause">Pause</button><button type="button" data-a="next">Next step</button><button type="button" data-a="slow">Slower</button><button type="button" data-a="skip">Skip to the end</button><button type="button" data-a="replay" class="fx-hot" hidden>&#8635; Watch again</button></div></header>' +
     '<nav class="fx-tabs" aria-label="Steps">' + o.steps.map((s, i) => '<span class="fx-tab"><i>' + (i + 1) + '</i><span>' + esc(s.tab) + '</span></span>').join('') + '</nav>' +
     '<div class="fx-body"><div class="fx-copy"><div class="fx-step"></div><h3 class="fx-h"></h3><p class="fx-p"></p><div class="fx-src"><small>Where this came from</small><ul></ul></div></div>' +
     '<div class="fx-scene"><svg viewBox="0 0 600 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="fx-route" d="' + route + '"/>' + pk(0) + pk(.7) + pk(1.4) + '</svg>' +
     '<img class="fx-a fx-from" alt=""><figure class="fx-dest"><img class="fx-a fx-to" alt=""><figcaption></figcaption></figure><div class="fx-stamp"></div><div class="fx-doc" aria-hidden="true"></div></div>' +
     '<aside class="fx-calc"><small>Recorded calculations</small><ul class="fx-lines"><li class="fx-empty">The figures appear here as they are worked out.</li></ul><div class="fx-foot">Fixed calculations on the demo files, exact to the cent. A person reviews.</div></aside></div>' +
+    '<div class="fx-cc" aria-live="polite"><span></span></div>' +
     '<footer class="fx-status"><span>Draft for review</span><span>Open items stay open</span><span>A person approves</span><span>Nothing is posted</span></footer>';
   mount.parentNode.insertBefore(el, mount);
   const q = s => el.querySelector(s), tabs = el.querySelectorAll('.fx-tab'), n = o.steps.length, lines = q('.fx-lines'), src = q('.fx-src ul'), svg = q('svg');
@@ -53,6 +58,11 @@ function player(mount, o) {
   const btn = a => q('[data-a="' + a + '"]');
   q('.fx-count').textContent = 'Step 1 of ' + n; q('.fx-from').src = ART(o.steps[0].from); q('.fx-to').src = ART(o.steps[0].to); q('.fx-dest figcaption').textContent = o.steps[0].cap;
   q('.fx-step').textContent = 'Step 1 \u00B7 ' + o.steps[0].tab; q('.fx-h').textContent = o.steps[0].t; q('.fx-p').textContent = o.steps[0].s; tabs[0].className = 'fx-tab on';
+  const nr = o.narr || null, au = new Audio(); au.preload = 'auto'; au.setAttribute('playsinline', '');
+  const say = f => { if (!soundOn || !nr || !f) return; try { au.src = NARR_BASE + f + '.mp3'; au.currentTime = 0; const p = au.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+  const caption = t => { const c = q('.fx-cc span'); if (!t) { c.textContent = ''; return; } c.textContent = t; c.classList.remove('fx-cc-in'); void c.offsetWidth; c.classList.add('fx-cc-in'); };
+  const stepFile = i => nr ? o.narrKey + '/' + (i + 1) : null;
+  const stepMs = i => { if (!nr) return STEP_MS; const d = nr.dur[i] * 1000; return soundOn ? Math.max(STEP_MS, d + 700) : Math.max(STEP_MS, Math.min(d * 0.7, 6500)); };
   let cur = -1, paused = false, skip = false, preSkip = false, next = false, speed = 1, token = 0;
   function scene(s, label, title, text) {
     el.classList.remove('fx-swap'); void el.offsetWidth; el.classList.add('fx-swap');
@@ -66,13 +76,13 @@ function player(mount, o) {
     lines.appendChild(li); while (lines.children.length > (big ? 6 : 5)) lines.firstElementChild.remove();
     countUp(li.querySelector('b'), 0);
   }
-  async function wait(ms, i, my) { let done = 0; const bar = q('.fx-prog i'); next = false;
-    while (done < 1) { if (my !== token || skip || next) return; await sleep(100); if (!paused) done += 100 / ((reduce ? 200 : ms) * speed); bar.style.width = ((i + Math.min(done, 1)) / n * 100) + '%'; } }
+  async function wait(msOf, i, my) { let done = 0; const bar = q('.fx-prog i'); next = false;
+    while (done < 1) { if (my !== token || skip || next) return; await sleep(100); if (!paused) done += 100 / ((reduce ? 200 : msOf()) * speed); bar.style.width = ((i + Math.min(done, 1)) / n * 100) + '%'; } }
   function showDoc(title, sub, rows) { const d = q('.fx-doc'); if (!title) return;
     d.innerHTML = '<header><i></i><div><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></div></header>' + rows.slice(0, 4).map(r => '<div class="r"><span>' + esc(r[0]) + '</span><em>' + esc(r[1]) + '</em></div>').join('');
     d.classList.remove('show'); void d.offsetWidth; d.classList.add('show'); }
   async function play(lineFn, finish) {
-    const my = ++token; paused = false; skip = preSkip; preSkip = false; touched = false;
+    const my = ++token; au.pause(); caption(''); paused = false; skip = preSkip; preSkip = false; touched = false;
     el.classList.remove('fin'); el.classList.add('go'); ['pause', 'next', 'slow', 'skip'].forEach(a => btn(a).hidden = false); btn('replay').hidden = true; btn('pause').textContent = 'Pause';
     svg.unpauseAnimations && svg.unpauseAnimations();
     lines.innerHTML = '<li class="fx-empty">The figures appear here as they are worked out.</li>'; src.innerHTML = '';
@@ -88,7 +98,8 @@ function player(mount, o) {
       const ls = lineFn(i) || [];
       setTimeout(() => { if (here()) showDoc((s.docs || [])[0] || s.cap, o.company.split(' · ').pop() + ' · demo file', ls); }, 250);
       ls.forEach((l, k) => setTimeout(() => { if (here()) addLine(l); }, 900 + k * Math.min(650, 1800 / ls.length)));
-      await wait(STEP_MS, i, my);
+      if (nr) { caption(nr.text[i]); say(stepFile(i)); }
+      await wait(() => stepMs(i), i, my); au.pause();
     }
     if (my !== token) return; cur = -1;
     const res = await finish();
@@ -97,14 +108,18 @@ function player(mount, o) {
     el.classList.remove('go'); el.classList.add('fin'); svg.pauseAnimations && svg.pauseAnimations();
     scene({from: o.deliverable || 'report-trial-balance', to: 'approval-stamp', cap: res.cap}, 'Complete', res.title, res.text);
     const st = q('.fx-stamp'); st.textContent = res.stamp; st.className = 'fx-stamp' + (res.warn ? ' warn' : '');
+    if (nr) { caption(nr.doneText); say(nr.done); }
     lines.innerHTML = ''; res.lines.forEach((l, k) => setTimeout(() => addLine(l, true), k * 160));
     ['pause', 'next', 'slow', 'skip'].forEach(a => btn(a).hidden = true); q('.fx-doc').classList.remove('show'); btn('replay').hidden = false;
   }
-  btn('pause').addEventListener('click', () => { paused = !paused; btn('pause').textContent = paused ? 'Resume' : 'Pause'; el.classList.toggle('fx-paused', paused); svg[paused ? 'pauseAnimations' : 'unpauseAnimations'] && svg[paused ? 'pauseAnimations' : 'unpauseAnimations'](); });
-  btn('next').addEventListener('click', () => { next = true; paused = false; el.classList.remove('fx-paused'); btn('pause').textContent = 'Pause'; });
+  btn('pause').addEventListener('click', () => { paused = !paused; btn('pause').textContent = paused ? 'Resume' : 'Pause'; el.classList.toggle('fx-paused', paused); if (paused) au.pause(); else if (soundOn && cur >= 0 && au.src) { const p = au.play(); if (p && p.catch) p.catch(() => {}); } svg[paused ? 'pauseAnimations' : 'unpauseAnimations'] && svg[paused ? 'pauseAnimations' : 'unpauseAnimations'](); });
+  btn('next').addEventListener('click', () => { au.pause(); next = true; paused = false; el.classList.remove('fx-paused'); btn('pause').textContent = 'Pause'; });
   btn('slow').addEventListener('click', () => { speed = speed === 1 ? 1.7 : 1; btn('slow').textContent = speed === 1 ? 'Slower' : 'Normal speed'; });
-  btn('skip').addEventListener('click', () => { skip = true; paused = false; if (!el.classList.contains('go')) preSkip = true; });
-  return {el, play, onReplay: f => btn('replay').addEventListener('click', f), stop: () => { token++; }};
+  btn('skip').addEventListener('click', () => { au.pause(); skip = true; paused = false; if (!el.classList.contains('go')) preSkip = true; });
+  btn('sound').hidden = !nr;
+  btn('sound').addEventListener('click', () => { soundOn = !soundOn; const b = btn('sound'); b.textContent = soundOn ? 'Sound on' : 'Sound off'; b.classList.toggle('on', soundOn);
+    if (!soundOn) { au.pause(); return; } if (cur >= 0) say(stepFile(cur)); else if (el.classList.contains('fin')) say(nr.done); });
+  return {el, play, onReplay: f => btn('replay').addEventListener('click', f), stop: () => { token++; au.pause(); }};
 }
 
 /* ---------- engines/*.html ---------- */
@@ -145,7 +160,7 @@ const slug = document.body.dataset.demo;
 if (slug && ENG[slug] && document.getElementById('run') && typeof window.F1_CALC === 'function') {
   const $ = id => document.getElementById(id), run = $('run'), cfg = ENG[slug];
   document.body.classList.add('f1s-on');
-  const p = player(document.querySelector('.grid'), cfg);
+  const p = player(document.querySelector('.grid'), Object.assign({}, cfg, NARR[slug] ? {narr: NARR[slug], narrKey: slug} : {}));
   let internal = false, data = null;
   const val = c => c.unit === 'USD' ? usd(c.left) : c.left + ' ' + c.unit;
   const short = l => l.replace(/ = .*$/, '').replace(/: source$/, '').replace(/:.*$/, '');
@@ -205,7 +220,7 @@ if (document.getElementById('allocationRows') && document.getElementById('run'))
   const outs = ['outHardware', 'outRevenue', 'outLiability', 'outEnding'].map($);
   const view = $('view-workflow'), hideEls = () => [outs[0].closest('.stat-grid'), ...view.querySelectorAll('.section-title, .table-wrap'), $('journal')].filter(Boolean);
   const mount = document.querySelector('[role="tablist"]') || outs[0].closest('.card');
-  const p = player(mount, {machine: 'Accounting Machine', company: 'Demo hardware company · Contract C-1042', deliverable: 'dest-profit', steps});
+  const p = player(mount, {machine: 'Accounting Machine', company: 'Demo hardware company · Contract C-1042', deliverable: 'dest-profit', steps, narr: NARR.asc, narrKey: 'asc'});
   const cells = sel => [...document.querySelectorAll(sel)].map(tr => [...tr.children].map(td => td.textContent.trim()));
   const money = v => new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 0}).format(Number(v) || 0);
   let L = [];

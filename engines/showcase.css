@@ -53,6 +53,13 @@
 .fx-lines li.big{border-bottom:1px solid #dfe2f2}.fx-lines li.big b{font-size:19px}
 .fx-lines li.fx-empty{color:var(--ink2);font-size:13.5px;border:0;justify-content:center;text-align:center;padding:40px 6px}
 .fx-calc .fx-foot{margin-top:10px;color:var(--ink2);font-size:12px}
+.fx-cc{min-height:52px;padding:11px 24px 12px;text-align:center;border-top:1px solid var(--line);background:#fff}
+.fx-cc span{display:inline-block;max-width:780px;font:500 15.5px/1.45 "Source Sans 3","Segoe UI",sans-serif;color:var(--ink)}
+.fx-cc span:empty{display:none}.fx-cc-in{animation:fxIn .5s cubic-bezier(.2,.8,.2,1) both}
+.fx-ctl .fx-snd{border:0;color:#fff;background:linear-gradient(90deg,#0e9384,#0aa5c8);box-shadow:0 8px 20px -10px #0e9384;animation:fxPulse 1.8s ease-in-out infinite}
+.fx-ctl .fx-snd:hover{background:linear-gradient(90deg,#0b7d71,#0a93b3);border:0}
+.fx-ctl .fx-snd.on{animation:none;background:#e7f6f3;color:#0a7167}
+@keyframes fxPulse{50%{box-shadow:0 0 0 6px #0e938426,0 8px 20px -10px #0e9384}}
 .fx-status{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;padding:11px 18px 14px;color:var(--ink2);font-size:12.5px;border-top:1px solid var(--line);background:#fbfbfe}
 .fx-status span::before{content:"\00B7";margin-right:14px;color:#c3c7e2}.fx-status span:first-child::before{content:none}
 .fx-stamp{position:absolute;left:2%;top:6%;padding:6px 12px;border:2.5px solid var(--ok);border-radius:10px;color:var(--ok);background:#ffffffe6;font:700 12px/1.15 'Jost',sans-serif;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-8deg) scale(2.4);opacity:0;transition:transform .5s cubic-bezier(.2,1.6,.4,1),opacity .3s}
@@ -100,6 +107,7 @@ body.f1s-on .grid{align-items:start}
  .fx-src{padding-top:14px;margin-top:0}.fx-src ul{flex-direction:row;flex-wrap:wrap;gap:6px 14px}
  .fx-scene{order:-1}
  .fx-lines li.fx-empty{padding:18px 6px}
+ .fx-cc{padding:10px 14px 11px}.fx-cc span{font-size:14.5px}
  .fx-status{font-size:11.5px;gap:2px 10px}.fx-status span::before{margin-right:10px}
 }
 @media (prefers-reduced-motion:reduce){.fx *,.f1s-in,.f1s-pop,.f1s-sweep::after{animation:none!important;transition:none!important}}
