@@ -23,7 +23,7 @@ Amounts below are USD unless marked KHR. Calculations use the source records in 
 ## Remaining limitations
 
 - Expense has no `engines/narration/expense/1-4.mp3` and no narration configuration. Its sound button is hidden. Matching voice assets were unavailable; no substitute voice was introduced.
-- The lease's [finance classification](../../engines/demo-more.js#L70) and [narration](../../engines/demo-more.js#L90), operating narration and requested ROU figure conflict as explained above. A clarification was requested; the supplied expected default figures remain unchanged.
+- The lease's [finance classification](../../engines/demo-more.js#L70), [operating narration](../../engines/demo-more.js#L90) and requested ROU figure conflict as explained above. A clarification was requested; the supplied expected default figures remain unchanged.
 - [Cambodia Monthly Tax Review](../../demo/cambodia-tax-review/index.html#L3) is a separate manual walkthrough with CSV source downloads and an HTML reviewer report. It has no shared autoplay player, narration, zoom player or XLSX report. It also explicitly mentions QuickBooks in its explanatory text. Existing wording was preserved under the instruction not to change wording/branding.
 - [engines/intercompany.html:2](../../engines/intercompany.html#L2) is a legacy redirect to a GitHub code repository, not an interactive engine. It is not linked from a hub engine card; `consol.html` is the working consolidation demo.
 - Content/fixture checks found no prohibited brands in the compiled hub apps. No real likeness was identified in inspected player art. Physical Safari and audible speaker quality were not tested.
