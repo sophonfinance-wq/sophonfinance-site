@@ -210,6 +210,9 @@ const ENG = {
     S('Liability', 'Build the Monthly Liability', 'Each month’s tax liability is recorded, and the three months must total line 12.', 'report-trial-balance', 'dest-checks', 'Line 16 schedule', ['Pay-date schedule']),
     S('Deposits', 'Match the EFTPS Deposits', 'Deposits are matched to the liability. Any shortfall is held for a person.', 'system-invoices', 'state-empty-inbox', 'Deposits vs liability', ['EFTPS confirmations'])]}
 };
+// Demos defined in demo-more.js: their steps, and their narration when the clips exist.
+Object.entries(window.F1_MORE || {}).forEach(([k, m]) => { ENG[k] = Object.assign({}, m.eng, {steps: m.eng.steps.map(a => S(...a))});
+  if (m.dur) NARR[k] = {text: m.narr, dur: m.dur, done: 'done', doneText: NARR.close.doneText}; });
 const slug = document.body.dataset.demo;
 if (slug && ENG[slug] && document.getElementById('run') && typeof window.F1_CALC === 'function') {
   const $ = id => document.getElementById(id), run = $('run'), cfg = ENG[slug];
@@ -254,7 +257,7 @@ if (slug && ENG[slug] && document.getElementById('run') && typeof window.F1_CALC
         [['Controls tested', String(rows.length)], ['Passed', String(rows.filter(okr).length), 'ok'], ...rows.filter(x => !okr(x)).map(x => [x[0], 'Needs review', 'warn'])]][i];
     }
   };
-  const lineFn = i => { if (!data) return []; if (CUSTOM[slug]) return CUSTOM[slug](i);
+  const lineFn = i => { if (!data) return []; if (CUSTOM[slug]) return CUSTOM[slug](i); if (data.x && data.x.steps) return data.x.steps[i] || [];
     const per = Math.ceil(data.checks.length / cfg.steps.length);
     return data.checks.slice(i * per, i * per + per).map(c => [short(c.label), c.pass ? val(c) : 'Needs review', c.pass ? 'ok' : 'warn']); };
   const why = c => { const first = (c.reason || '').split(/\.\s|;\s/)[0].replace(/\.$/, '');
