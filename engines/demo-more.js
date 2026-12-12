@@ -425,9 +425,9 @@ M.qbotax = {
       [['Rebuilt from sources', khr(due)], ['Declared in TAXSET-2610', khr(QBO.filed.total)], ['Difference', sk(QBO.filed.total - due), off.length ? 'warn' : 'ok'], ['Written to QuickBooks', 'Nothing · read-only', 'ok']]]};
     return r;
   },
-  eng: {machine: 'Tax Machine', company: 'Hangs Construction Co., Ltd. · QuickBooks Online · October 2026', deliverable: 'dest-review-package', steps: [
+  eng: {machine: 'Tax Machine', company: 'Hangs Construction · QuickBooks Online · Oct 2026', docSub: 'Pulled from QuickBooks Online', deliverable: 'dest-review-package', steps: [
     ['QuickBooks', 'Pull the Month from QuickBooks Online', 'Invoices, bills, journal entries and the profit and loss, read through the QuickBooks Online API.', 'system-accounting', 'folder-this-year', 'QuickBooks Online pull', ['QuickBooks Online API', 'Profit and loss · October 2026']],
-    ['Output VAT', 'Rebuild Output VAT from the Tax Invoices', 'Each tax invoice in riel at the NBC rate printed on it, then compared with what was declared.', 'system-invoices', 'dest-tax-changes', 'Output VAT in riel', ['Tax invoices INV-2610-01 to 09']],
+    ['Output VAT', 'Rebuild Output VAT from the Tax Invoices', 'Each tax invoice in riel at the NBC rate printed on it, then compared with what was declared.', 'system-invoices', 'dest-tax-changes', 'Output VAT in riel', ['October tax invoices']],
     ['Input & WHT', 'Test Input VAT and Withholding', 'Every bill needs a supplier VAT TIN. Withholding is recomputed on rent and services.', 'research-rulebook', 'research-verified', 'Input VAT and WHT', ['Supplier bills', 'Withholding entries']],
     ['Return', 'Tie the Return to the Books', 'Line by line against the return booked in QuickBooks. Differences go to the tax manager.', 'reconciliation', 'dest-review-package', 'GDT monthly return', ['TAXSET-2610 return entry', 'Payroll entry PAY-2610']]]}
 };

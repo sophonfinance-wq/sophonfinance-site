@@ -139,7 +139,7 @@ function player(mount, o) {
       scene(s, 'Step ' + (i + 1) + ' · ' + s.tab, s.t, s.s);
       (s.docs || []).forEach((d, k) => setTimeout(() => { if (here()) { const li = document.createElement('li'); li.textContent = d; li.style.animationDelay = '0s'; src.appendChild(li); while (src.children.length > 4) src.firstElementChild.remove(); } }, 350 + k * 300));
       const ls = lineFn(i) || [];
-      setTimeout(() => { if (here()) showDoc((s.docs || [])[0] || s.cap, o.company.split(' · ').pop() + ' · demo file', ls); }, 250);
+      setTimeout(() => { if (here()) showDoc((s.docs || [])[0] || s.cap, o.docSub || o.company.split(' · ').pop() + ' · demo file', ls); }, 250);
       ls.forEach((l, k) => setTimeout(() => { if (here()) addLine(l); }, 900 + k * Math.min(650, 1800 / ls.length)));
       if (nr) { caption(nr.text[i]); say(stepFile(i)); }
       let out = false; await wait(() => stepMs(i), i, my, t => { const bar = q('.fx-doc-bar i'); if (bar && !out) bar.style.transform = 'scaleX(' + Math.max(0, 1 - Math.max(0, t - DOC_IN) / DOC_HOLD) + ')'; if (!out && (docGo || (!docHeld && t >= DOC_IN + DOC_HOLD))) { out = true; docOut(); } }); docOut();
