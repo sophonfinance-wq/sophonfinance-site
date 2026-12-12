@@ -62,12 +62,12 @@ function player(mount, o) {
     '<div class="fx-scene"><svg viewBox="0 0 600 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="fx-route" d="' + route + '"/>' + pk(0) + pk(.7) + pk(1.4) + '</svg>' +
     '<img class="fx-a fx-from" alt=""><figure class="fx-dest"><img class="fx-a fx-to" alt=""><figcaption></figcaption></figure><div class="fx-stamp"></div></div>' +
     '<aside class="fx-calc"><small>Recorded calculations</small><ul class="fx-lines"><li class="fx-empty">The figures appear here as they are worked out.</li></ul><div class="fx-foot">Fixed calculations on the demo files, exact to the cent. A person reviews.</div></aside><div class="fx-doc" aria-hidden="true" inert></div></div>' +
-    '<div class="fx-cc" aria-live="polite"><span></span></div>' +
     '<div class="fx-sb" role="group" aria-label="Playback controls"><div class="fx-sb-track"><div class="fx-prog"><i></i></div>' + o.steps.map((_, i) => '<span class="fx-tick" style="left:' + (i / n0 * 100) + '%"></span>').join('') + '<span class="fx-tick fx-tick-end" style="left:100%"></span></div>' +
     '<nav class="fx-tabs" aria-label="Steps">' + o.steps.map((s, i) => '<span class="fx-tab"><i>' + (i + 1) + '</i><span>' + esc(s.tab) + '</span></span>').join('') + '</nav>' +
     '<div class="fx-ctl"><button type="button" data-a="pause" class="fx-ic fx-play" aria-label="Pause">' + ICO.pause + '</button><button type="button" data-a="replay" class="fx-ic fx-play" aria-label="Watch again" hidden>' + ICO.replay + '</button>' +
     '<button type="button" data-a="next" class="fx-ic" aria-label="Next step">' + ICO.next + '</button><button type="button" data-a="sound" class="fx-ic fx-snd" aria-label="Sound">' + ICO.vol + '<span>Tap for sound</span></button>' +
     '<span class="fx-sp"></span><button type="button" data-a="slow" class="fx-chip" aria-label="Playback speed">1\u00D7</button><button type="button" data-a="skip" class="fx-end" aria-label="Skip to end">' + ICO.skip + '<span>Skip to end</span></button></div></div>' +
+    '<div class="fx-cc" aria-live="polite"><span></span></div>' +
     '<footer class="fx-status"><span>Draft for review</span><span>Open items stay open</span><span>A person approves</span><span>Nothing is posted</span></footer>';
   mount.parentNode.insertBefore(el, mount);
   const q = s => el.querySelector(s), tabs = el.querySelectorAll('.fx-tab'), n = o.steps.length, lines = q('.fx-lines'), src = q('.fx-src ul'), svg = q('svg');
