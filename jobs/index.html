@@ -138,6 +138,7 @@ function home(){setBar();app.innerHTML=`<section class="hero"><div class="photo"
 <button class="big b3" onclick="go('hire')"><img class="th" src="assets/ph-hire.jpg" alt=""><span>${t('hire')}<small>${t('hireS')}</small></span><span class="ar">›</span></button></section>
 ${P?cvCard(P)+`<button class="btn back" style="width:100%;margin-top:10px" onclick="startReg()">✏️ ${t('editProfile')}</button>`:''}
 <img class="office" src="assets/office.jpg" alt="" loading="lazy">
+<a class="big b3" href="hr-centre/" style="text-decoration:none"><span class="ic">🏢</span><span>HR Centre<small>How it works · results · kiosk concept</small></span><span class="ar">›</span></a>
 ${contactBox()}<div class="card"><b>💡 ${t('tipsT')}</b><ul class="tips">${T.tips.map(x=>`<li>${x[L==='km'?0:1]}</li>`).join('')}</ul></div><footer>${t('footer')}</footer>`}
 function startReg(){step=1;D={job_types:[],...(P||{})};D.job_types=[...(D.job_types||[])];go('reg')}
 const chips=(key,list)=>`<div class="chips">${list.map(x=>`<button type="button" class="chip ${D[key]===x[0]?'on':''}" onclick="D['${key}']='${x[0]}';render()">${o(x)}</button>`).join('')}</div>`;

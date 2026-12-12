@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Find Jobs Fast HR Centre · រកការងារលឿន</title>
+<meta name="description" content="Find Jobs Fast: walk-in job help in Cambodia. A real recruiter, a Khmer/English CV with a WhatsApp QR code, and AI job matching checked by a person.">
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#C8102E;--red2:#9E0B23;--yel:#FFC20E;--ink:#1c1c1c;--mut:#555;--bg:#fff;--soft:#fff7f2;--cream:#fff4d1;--line:#eadfd8}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Kantumruy Pro','Khmer UI','Leelawadee UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5;overflow-x:clip}
+a{color:var(--red2)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.top{background:var(--red);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.top img{height:38px}
+.top a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;border-radius:999px;padding:8px 16px;white-space:nowrap}
+h1{font-size:clamp(36px,7vw,60px);line-height:1.1;font-weight:700}
+h2{font-size:clamp(28px,4.4vw,40px);line-height:1.15;font-weight:700;margin-bottom:18px}
+h3{font-size:21px;line-height:1.25}
+section{padding:52px 0}
+.alt{background:var(--soft)}
+.hero{background:linear-gradient(180deg,var(--cream),#fff);padding:40px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.kh{color:var(--red);font-weight:700;font-size:24px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.lead{font-size:20px;margin-top:14px;color:#333}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:14px;font-weight:700;font-size:19px;text-decoration:none}
+.btn.tg{background:var(--red);color:#fff}
+.btn.wa{background:var(--yel);color:#4a0410}
+.btn.ghost{background:#fff;color:var(--red2);border:2px solid var(--red)}
+.phone{margin-top:16px;font-size:26px;font-weight:700;color:var(--red2)}
+.phone a{text-decoration:none;color:inherit}
+.hero .pic{border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -22px #9e0b2380}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;list-style:none;padding:0}
+.steps li{background:#fff;border:1px solid var(--line);border-top:6px solid var(--red);border-radius:0 0 14px 14px;padding:16px}
+.steps b{display:block;font-size:38px;line-height:1;color:var(--red)}
+.steps h3{margin:8px 0 6px}
+.steps p{color:var(--mut);font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.nums div{background:#fff;border:2px solid var(--yel);border-radius:18px;padding:20px 16px}
+.nums b{display:block;white-space:nowrap;font-size:clamp(40px,4.6vw,60px);line-height:1;color:var(--red);font-weight:700}
+.nums span{display:block;margin-top:8px;font-size:19px;font-weight:600}
+.sub{font-size:19px;color:#333;margin:-6px 0 22px;max-width:760px}
+.badge{display:inline-block;background:var(--yel);color:#3a0008;font-weight:700;font-size:19px;border-radius:12px;padding:10px 16px;margin-bottom:16px}
+.kiosk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.stage{position:relative;background:linear-gradient(#ffe38a,#fff7dc);border-radius:20px;overflow:hidden;height:min(70vh,560px);min-height:380px}
+model-viewer{width:100%;height:100%;--poster-color:transparent}
+.views{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap}
+.views button{font:700 17px 'Kantumruy Pro',system-ui,sans-serif;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--red2);background:#fff;color:var(--red2);cursor:pointer}
+.views button[aria-pressed=true]{background:var(--red2);color:#fff}
+.views button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hint{position:absolute;left:12px;top:12px;background:#fff;color:var(--red2);font-weight:600;font-size:16px;padding:6px 12px;border-radius:10px}
+.size{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.size div{background:var(--cream);border-radius:14px;padding:14px 10px;text-align:center}
+.size b{display:block;font-size:32px;line-height:1.1;color:var(--red)}
+.size span{font-weight:600}
+.plus{margin-top:8px;font-weight:600}
+.inside{list-style:none;padding:0;margin-top:18px}
+.inside li{padding:12px 0;border-bottom:1px solid var(--line);font-weight:600;display:flex;gap:10px;align-items:center}
+.inside li:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--red);flex:none}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.gallery figure{margin:0}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.gallery figcaption{margin-top:8px;font-weight:600}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.feat div{background:var(--soft);border-left:6px solid var(--red);border-radius:0 14px 14px 0;padding:16px 18px}
+.feat h3{color:var(--red2);margin-bottom:6px}
+.goal{margin-top:18px;font-size:20px;font-weight:600}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0}
+.plan li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.plan b{display:block;color:var(--red);font-size:19px}
+.plan h3{margin:6px 0}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.offer div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.offer h3{color:var(--red2);margin-bottom:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.box{background:#fff;border:2px solid var(--red);border-radius:20px;padding:24px}
+.box p{margin:8px 0 16px}
+.partner{background:var(--cream);border-radius:20px;padding:24px;margin-top:18px;font-size:20px;font-weight:600}
+.partner a{white-space:nowrap}
+footer{background:var(--yel);color:#2a1300;padding:30px 0 calc(30px + env(safe-area-inset-bottom))}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 36px;align-items:center;justify-content:space-between}
+footer b{font-size:24px}
+footer a{color:#2a1300;font-weight:700}
+@media(max-width:980px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero .wrap,.kiosk,.two{grid-template-columns:minmax(0,1fr)}.plan,.offer,.gallery{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.feat{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.btn{flex:1 1 100%}.size b{font-size:26px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="../" style="border:0;padding:0"><img src="../assets/logo-white.png" alt="Find Jobs Fast"></a>
+  <a href="../">Open the job app</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="kh">រកការងារលឿន</p>
+    <h1>Find Jobs Fast. <em>Walk in, get help, get hired.</em></h1>
+    <p class="lead">Job help you can walk into. A real recruiter talks with you, builds your CV and applies for jobs with you. No computer needed.</p>
+    <div class="cta">
+      <a class="btn tg" href="https://t.me/+85515216917">Message on Telegram</a>
+      <a class="btn wa" href="https://wa.me/85515216917">Message on WhatsApp</a>
+    </div>
+    <p class="phone">Telegram / WhatsApp:<br><a href="tel:+85515216917" style="white-space:nowrap">+855 15 216 917</a></p>
+  </div>
+  <div class="pic"><img src="kiosk-day.jpg" width="1168" height="880" alt="Concept image of a red and yellow Find Jobs Fast kiosk on a city street"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>1</b><h3>Walk in or message us</h3><p>No appointment needed.</p></li>
+    <li><b>2</b><h3>Talk to a real recruiter</h3><p>A person asks about your skills and the work you want.</p></li>
+    <li><b>3</b><h3>Get a Khmer/English CV</h3><p>With a WhatsApp QR code so employers can reach you in one tap.</p></li>
+    <li><b>4</b><h3>We find and apply</h3><p>Our AI finds matching openings and sends tailored applications. A person checks each match.</p></li>
+    <li><b>5</b><h3>Interviews within days</h3><p>We follow up with employers for you.</p></li>
+  </ol>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Results for one real client</h2>
+  <p class="sub">One job seeker, name kept private.</p>
+  <div class="nums">
+    <div><b>324</b><span>applications sent</span></div>
+    <div><b>303</b><span>delivered</span></div>
+    <div><b>8 min</b><span>to the first employer reply</span></div>
+    <div><b>8</b><span>personal replies on day one</span></div>
+    <div><b>5</b><span>next steps with employers</span></div>
+  </div>
+</div></section>
+
+<section id="kiosk"><div class="wrap">
+  <span class="badge">Concept design. No kiosks are open yet.</span>
+  <h2>The Find Jobs Fast kiosk</h2>
+  <div class="kiosk">
+    <div class="stage">
+      <model-viewer id="mv" src="kiosk.glb" alt="Interactive 3D model of the Find Jobs Fast kiosk concept" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="18deg" shadow-intensity="1" exposure="1.05" camera-orbit="25deg 78deg 7.5m" camera-target="0m 1.5m 0m" min-camera-orbit="auto auto 0.4m" max-camera-orbit="auto 95deg 14m" field-of-view="38deg" interaction-prompt="none"></model-viewer>
+      <div class="hint" id="hint">Loading 3D model…</div>
+      <div class="views" role="group" aria-label="Camera views">
+        <button type="button" id="v-out" aria-pressed="true">Outside</button>
+        <button type="button" id="v-front" aria-pressed="false">Front</button>
+        <button type="button" id="v-in" aria-pressed="false">Inside</button>
+      </div>
+    </div>
+    <div>
+      <div class="size">
+        <div><b>3.2 m</b><span>wide</span></div>
+        <div><b>2.4 m</b><span>deep</span></div>
+        <div><b>2.7 m</b><span>tall</span></div>
+      </div>
+      <p class="plus">Plus the lit sign on top.</p>
+      <ul class="inside">
+        <li>Screen with a live recruiter</li>
+        <li>Table and 3 chairs</li>
+        <li>Air conditioning</li>
+        <li>Lit Find Jobs Fast sign</li>
+      </ul>
+    </div>
+  </div>
+  <div class="feat">
+    <div><h3>Secure entry</h3>Planned design: scan a QR code on your phone to unlock the glass door.</div>
+    <div><h3>High-tech</h3>A TV screen with a live recruiter, and AI that builds your CV and applies you to hundreds of matching jobs.</div>
+    <div><h3>Fast answers</h3>Employers can call back the same day.</div>
+    <div><h3>Reputable employers</h3>We only work with reputable employers.</div>
+  </div>
+  <!-- AD VIDEO SLOT: 15-second kiosk ad goes here (muted, autoplay, loop, playsinline, tap to unmute).
+       Swap in the Khmer-caption version when ready. Keep the file under 6 MB.
+       <div class="ad"><video id="ad" src="kiosk-ad.mp4" muted autoplay loop playsinline preload="metadata"></video><button type="button" id="adSound">Tap for sound</button></div> -->
+  <div class="gallery">
+    <figure><img src="kiosk-day.jpg" loading="lazy" width="1168" height="880" alt="Kiosk concept on a city street by day"><figcaption>Concept: city street, day</figcaption></figure>
+    <figure><img src="kiosk-evening.jpg" loading="lazy" width="1168" height="880" alt="Kiosk concept near a market in the evening"><figcaption>Concept: market, evening</figcaption></figure>
+    <figure><img src="kiosk-night.jpg" loading="lazy" width="1400" height="1050" alt="3D render of the kiosk concept at night"><figcaption>Concept: 3D render, night</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Our roll-out plan</h2>
+  <p class="sub">This is a plan, not a promise. Each step depends on the pilot.</p>
+  <ol class="plan">
+    <li><b>Step 1</b><h3>Month-one pilot</h3>One pilot in Phnom Penh, measured every week.</li>
+    <li><b>Step 2</b><h3>Provincial capitals</h3>Next, kiosks in provincial capitals.</li>
+    <li><b>Step 3</b><h3>Every district</h3>Then a kiosk in every district, hosted in partner spaces where possible.</li>
+  </ol>
+  <p class="goal">The plan: kiosks in every district of Phnom Penh and in cities across Cambodia, so people find jobs and companies get quality staff fast.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>AI-in-the-workplace classes</h2>
+  <p class="sub">Practical classes for teams and job seekers, in Khmer and English.</p>
+  <div class="offer">
+    <div><h3>Workshops</h3>Hands-on sessions: using AI tools safely for everyday office work.</div>
+    <div><h3>Train-the-trainer</h3>We train your staff so they can teach the course themselves.</div>
+    <div><h3>Khmer and English</h3>Every class is taught in either language.</div>
+  </div>
+  <div class="cta"><a class="btn ghost" href="https://t.me/+85515216917">Ask about a class</a></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="two">
+    <div class="box">
+      <h2>Hire through us</h2>
+      <p>Tell us the job. We screen candidates and send you people who fit.</p>
+      <div class="cta" style="margin-top:0">
+        <a class="btn tg" href="https://t.me/+85515216917">Telegram</a>
+        <a class="btn wa" href="https://wa.me/85515216917">WhatsApp</a>
+      </div>
+      <p class="phone">+855 15 216 917</p>
+    </div>
+    <div class="box">
+      <h2>Looking for work?</h2>
+      <p>Sign up on your phone in 2 minutes, or message us.</p>
+      <div class="cta" style="margin-top:0"><a class="btn tg" href="../">Open the job app</a></div>
+      <p class="phone">+855 15 216 917</p>
+    </div>
+  </div>
+  <p class="partner">Government agencies, development partners and investors: let's talk about a pilot. <a href="https://t.me/+85515216917">Telegram</a> or <a href="https://wa.me/85515216917">WhatsApp</a> +855 15 216 917.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <b>Find Jobs Fast · រកការងារលឿន</b>
+  <div>Telegram / WhatsApp: <a href="tel:+85515216917">+855 15 216 917</a><br><a href="../">sophonfinance.com/jobs</a></div>
+</div></footer>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>
+{
+  const mv = document.getElementById("mv"), hint = document.getElementById("hint");
+  const narrow = mv.parentElement.clientWidth < 600;
+  const views = {
+    "v-out": [narrow ? "25deg 78deg 11m" : "25deg 78deg 7.5m", "0m 1.5m 0m"],
+    "v-front": [narrow ? "0deg 85deg 10m" : "0deg 85deg 6.5m", "0m 1.6m 0m"],
+    "v-in": ["0deg 88deg 0.9m", "0m 1.45m 0.2m"]
+  };
+  mv.cameraOrbit = views["v-out"][0];
+  for (const id in views) {
+    document.getElementById(id).addEventListener("click", e => {
+      for (const b of document.querySelectorAll(".views button")) b.setAttribute("aria-pressed", String(b === e.currentTarget));
+      mv.autoRotate = id === "v-out";
+      mv.cameraTarget = views[id][1];
+      mv.cameraOrbit = views[id][0];
+    });
+  }
+  let done = false;
+  const ready = () => { done = true; hint.textContent = "Drag to turn · pinch to zoom"; };
+  mv.addEventListener("progress", e => { if (done) return; const p = e.detail.totalProgress; if (p >= 1 || mv.loaded) ready(); else hint.textContent = "Loading 3D model… " + Math.round(p * 100) + "%"; });
+  mv.addEventListener("load", ready);
+  mv.addEventListener("error", () => { hint.textContent = "3D model could not load"; });
+}
+</script>
+</body>
+</html>

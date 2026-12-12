@@ -987,6 +987,14 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
   .top .hl h1 .rot{ font-size:26px; }
   .hdr-ins{ letter-spacing:.1em; }
 }
+@media (min-width:981px) and (max-width:1800px){ /* the header row was wider than the screen on laptops */
+  .top-in{ gap:12px; }
+  .nav{ gap:14px; }
+  .nav a{ letter-spacing:.05em; }
+  .nav .btn{ padding:10px 14px; font-size:11.5px; letter-spacing:.04em; }
+  .hdr-ins span{ display:none; }
+}
+@media (min-width:981px) and (max-width:1180px){ .top-in{ gap:10px; } .nav{ gap:11px; } .nav a{ font-size:11.5px; letter-spacing:.02em; } .nav .btn{ padding:9px 11px; font-size:11px; letter-spacing:0; } .hdr-ins{ display:none; } .top .hl h1 .rot{ font-size:22px; } }
 @media (max-width:389px){ .contact h2{ font-size:7.2vw; } }
 @media (max-width:374px){ /* small phones: the header row was wider than the screen */
   .top .hl .h1-mark svg{ width:40px; height:40px; margin-right:8px; }
@@ -1123,6 +1131,7 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#find-jobs-fast">Find Jobs Fast</a>
+      <a href="/jobs/hr-centre/">HR Centre</a>
       <a href="#apps">Apps</a>
       <a href="#websites">Websites</a>
       <a href="#marketing">Marketing</a>
