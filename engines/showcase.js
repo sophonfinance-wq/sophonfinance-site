@@ -111,8 +111,8 @@ function player(mount, o) {
     lines.appendChild(li); while (lines.children.length > (big ? 6 : 5)) lines.firstElementChild.remove();
     countUp(li.querySelector('b'), 0);
   }
-  async function wait(msOf, i, my, at) { let done = 0, over = 0, t = 0; const bar = q('.fx-prog i'); next = false;
-    while (true) { if (my !== token || skip || next) return; await sleep(100); if (!paused && !docHeld) { done += 100 / ((reduce ? 200 : msOf()) * speed); t += 100 / speed; } if (at && !paused) at(t); bar.style.width = ((i + Math.min(done, 1)) / n * 100) + '%'; syncTicks();
+  async function wait(msOf, i, my, at) { let done = 0, over = 0, t = 0; const bars = el.querySelectorAll('.fx-prog i'); next = false;
+    while (true) { if (my !== token || skip || next) return; await sleep(100); if (!paused && !docHeld) { done += 100 / ((reduce ? 200 : msOf()) * speed); t += 100 / speed; } if (at && !paused) at(t); bars.forEach(bar => { bar.style.width = ((i + Math.min(done, 1)) / n * 100) + '%'; }); syncTicks();
       if (done >= 1) { if (!(soundOn && speaking)) return; if (!paused) over += 100; if (over > 8000) return; } } }
   function showDoc(title, sub, rows) { const d = q('.fx-doc'); if (!title) return;
     docHeld = false; docGo = false;
@@ -147,7 +147,7 @@ function player(mount, o) {
     if (my !== token) return; cur = -1;
     const res = await finish();
     if (my !== token) return;
-    tabs.forEach(t => t.className = 'fx-tab ok'); q('.fx-count').textContent = 'Complete'; q('.fx-prog i').style.width = '100%'; setTimeout(syncTicks, 0);
+    tabs.forEach(t => t.className = 'fx-tab ok'); q('.fx-count').textContent = 'Complete'; el.querySelectorAll('.fx-prog i').forEach(bar => { bar.style.width = '100%'; }); setTimeout(syncTicks, 0);
     el.classList.remove('go'); el.classList.add('fin'); svg.pauseAnimations && svg.pauseAnimations();
     scene({from: o.deliverable || 'report-trial-balance', to: 'approval-stamp', cap: res.cap}, 'Complete', res.title, res.text);
     const st = q('.fx-stamp'); st.textContent = res.stamp; st.className = 'fx-stamp' + (res.warn ? ' warn' : '');
@@ -156,7 +156,7 @@ function player(mount, o) {
     ['pause', 'next', 'slow', 'skip'].forEach(a => btn(a).hidden = true); q('.fx-doc').classList.remove('show'); btn('replay').hidden = false;
   }
   btn('pause').addEventListener('click', () => { paused = !paused; setPause(paused); el.classList.toggle('fx-paused', paused); if (paused) au.pause(); else if (soundOn && cur >= 0 && au.src) { const p = au.play(); if (p && p.catch) p.catch(() => {}); } svg[paused ? 'pauseAnimations' : 'unpauseAnimations'] && svg[paused ? 'pauseAnimations' : 'unpauseAnimations'](); });
-  btn('next').addEventListener('click', () => { hush(); next = true; paused = false; el.classList.remove('fx-paused'); setPause(false); });
+  btn('next').addEventListener('click', () => { hush(); docOut(); next = true; paused = false; el.classList.remove('fx-paused'); setPause(false); });
   btn('slow').addEventListener('click', () => { speed = speed === 1 ? 1.7 : 1; btn('slow').textContent = speed === 1 ? '1\u00D7' : '0.6\u00D7'; btn('slow').classList.toggle('on', speed !== 1); });
   btn('skip').addEventListener('click', () => { hush(); skip = true; paused = false; if (!el.classList.contains('go')) preSkip = true; });
   btn('sound').hidden = !nr;
@@ -296,6 +296,20 @@ if (document.getElementById('allocationRows') && document.getElementById('run'))
   const mount = document.querySelector('[role="tablist"]') || outs[0].closest('.card');
   const p = player(mount, {machine: 'Accounting Machine', company: 'Demo hardware company · Contract C-1042', deliverable: 'dest-profit', steps, narr: NARR.asc, narrKey: 'asc'});
   const cells = sel => [...document.querySelectorAll(sel)].map(tr => [...tr.children].map(td => td.textContent.trim()));
+  const report = document.createElement('button'); report.type = 'button'; report.className = 'run'; report.textContent = 'Download Excel report'; report.hidden = true;
+  view.appendChild(report);
+  report.addEventListener('click', async () => {
+    if (!window.F1_XLSX) return;
+    report.disabled = true;
+    try { await window.F1_XLSX({title: 'ASC 606 + Hardware Cost Machine', eyebrow: 'Revenue · inventory · audit trail', period: '2026-10',
+      inputs: [...view.querySelectorAll('.field input')].map(i => [i.previousElementSibling.textContent, i.value]),
+      data: {labels: outs.map(n => n.previousElementSibling.textContent), stats: outs.map(n => n.textContent),
+        cols: ['Performance obligation / movement', 'Pattern / units', 'Allocated / value', 'Recognized', 'Remaining'],
+        rows: cells('#allocationRows tr').concat(cells('#inventoryRows tr').map(r => r.concat(['', '']))), checks: [],
+        note: 'Proposed entries require reviewer approval. ' + $('journal').textContent}});
+    } finally { report.disabled = false; }
+  });
+
   const money = v => new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', maximumFractionDigits: 0}).format(Number(v) || 0);
   let L = [];
   function snapshotLines() { run.click(); // compute with the current inputs
@@ -310,11 +324,12 @@ if (document.getElementById('allocationRows') && document.getElementById('run'))
   async function finish() {
     run.click();
     const finalLines = [...document.querySelectorAll('.stat')].slice(0, 4).map(s => [s.querySelector('label').textContent.replace('*', ''), s.querySelector('strong').textContent]);
+    report.hidden = false;
     hideEls().forEach(n => n.classList.remove('f1s-wait'));
     reveal({stats: outs, blocks: [...view.querySelectorAll('.table-wrap')], rows: [...document.querySelectorAll('#allocationRows tr, #inventoryRows tr')]});
     return {title: 'Ready for a Person to Review', text: 'The allocation foots to the contract price. Proposed entries wait for the accounting owner to approve.', cap: 'Awaiting approval', stamp: 'Proposed · needs approval', warn: false, lines: finalLines};
   }
-  const go = () => { snapshotLines(); hideEls().forEach(n => n.classList.add('f1s-wait')); p.play(i => L[i], finish); };
+  const go = () => { report.hidden = true; snapshotLines(); hideEls().forEach(n => n.classList.add('f1s-wait')); p.play(i => L[i], finish); };
   p.onReplay(go);
   document.querySelectorAll('#view-workflow input').forEach(i => i.addEventListener('input', () => { p.stop(); hideEls().forEach(n => n.classList.remove('f1s-wait')); }));
   startRun(go);

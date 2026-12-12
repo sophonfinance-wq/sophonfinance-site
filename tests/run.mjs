@@ -14,7 +14,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const t0 = Date.now();
 const rows = [];
 
-for (const [name, file] of [['accounting demos', 'accounting.test.mjs'], ['content', 'content.test.mjs'], ['consistency', 'consistency.test.mjs'], ['reconciliation', 'reconcile.test.mjs']]) {
+for (const [name, file] of [['new engine calculations', 'demo-more.test.mjs'], ['accounting demos', 'accounting.test.mjs'], ['content', 'content.test.mjs'], ['consistency', 'consistency.test.mjs'], ['reconciliation', 'reconcile.test.mjs']]) {
   const mod = await import(new URL('./' + file, import.meta.url));
   const r = mod.run();
   rows.push({ name, ok: !r.fail, detail: `${r.pass} passed, ${r.fail} failed${r.known ? ` (${r.known} expected until fixed)` : ''}`, known: r.known, fail: r.fail });

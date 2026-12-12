@@ -123,7 +123,7 @@
     toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'ffn-toggle';
-    toggle.addEventListener('click', function (e) { e.stopPropagation(); setOn(!S.on, true); });
+    toggle.addEventListener('click', function (e) { e.stopPropagation(); if (!e.__ffSoundStarted) setOn(!S.on, true); });
     ctl.appendChild(ccBtn);
     ctl.appendChild(toggle);
     dock.appendChild(cap);
@@ -229,6 +229,9 @@
   }
   function onTap(e) {
     if (!S.blocked || !S.on || !audio) return;
+    var speaker = e.target && e.target.closest && e.target.closest('.ffn-toggle, .ffsb [data-k="snd"]');
+    if (speaker && e.type !== 'click') return;
+    if (speaker) e.__ffSoundStarted = true;
     S.blocked = false; S.unlocked = true; if (tapPill) tapPill.hidden = true;
     var c = S.current || S.pending;
     if (c && S.active) { S.pending = null; play(c); }

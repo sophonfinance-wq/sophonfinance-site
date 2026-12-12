@@ -245,3 +245,10 @@ body.f1s-on .callout{font-size:16px}
 .fx-sb .fx-prog{background:rgba(12,59,67,.22)}
 .fx-sb .fx-chip{background:rgba(12,59,67,.88)!important;box-shadow:0 6px 16px -8px rgba(10,50,57,.7)!important}
 .fx-sb .fx-end{box-shadow:0 0 0 1.5px rgba(12,59,67,.25),0 6px 16px -8px rgba(10,50,57,.7)!important}
+
+/* Keep the complete document readable in either scroll direction. */
+.fx-doc-body .r{min-width:560px}
+.fx-doc-body .r span{overflow:visible;text-overflow:clip}
+@media(max-width:640px){.fx-doc header{flex-wrap:wrap}.fx-doc-btn{margin-left:auto}.fx-sb .fx-snd.blk span{max-width:52px;white-space:normal;line-height:1.1}}
+/* Captions follow the floating controls without sitting underneath them. */
+.fx-cc{position:sticky;bottom:76px;z-index:5}
