@@ -112,6 +112,11 @@ html:not(.ffs-seen) .top, html:not(.ffs-seen) #services{ animation:ffsReveal 2.0
 .ffs-foot{ margin-top:clamp(18px, 4.5vw, 22px); gap:10px; }
 .ffs-tag{ font-size:10px; letter-spacing:.18em; color:#7d9497; }
 .ffs-bar{ height:3px; }
+/* 3 seconds in all (Dec 12): card in, caption at .5s, bar fills to 2.4s, fade done by 3s */
+.ff-splash{ animation:ffsOut .6s cubic-bezier(.4,0,.2,1) 2.4s forwards, ffsGone 0s linear 3s forwards; }
+.ffs-say{ animation-delay:.5s; }
+.ffs-bar i{ animation:ffsBar 1.8s linear .6s forwards; }
+html:not(.ffs-seen) .top, html:not(.ffs-seen) #services{ animation:ffsReveal 1.2s cubic-bezier(.16,.8,.2,1) 2.4s backwards; }
 
 /* headline: accounting, marketing, tech in a slow rotation */
 .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
@@ -1650,11 +1655,11 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
 
   // Every visit: the Tax video plays on its own WITHOUT sound (owner, Nov 14: no automatic sound on any machine video). Sound comes on only when
   // the visitor taps the "Tap for sound" button; after that, tab taps keep the sound on. First visit: it waits at 0:00 behind the intro and
-  // starts as the intro clears (8.2s). Browsers that block sound before a tap (iPhone Safari, some Chrome) play it
+  // starts as the intro clears (3s). Browsers that block sound before a tap (iPhone Safari, some Chrome) play it
   // muted and the first tap anywhere turns the sound on. Tapping a tab first skips all of this. (No spoken intro since Nov 8.)
   var wantSound = false, MED = 0.75, GAP = 3000, intro = !document.documentElement.classList.contains('ffs-seen') && !reduced;
   var hi = null; // the spoken intro was removed (Nov 8); the video starts with sound as the intro clears
-  var greeted = false, speaking = false, userTook = false, wait = 0, t0 = Date.now(), INTRO_END = 7380;
+  var greeted = false, speaking = false, userTook = false, wait = 0, t0 = Date.now(), INTRO_END = 2400;
   function withSound(){
     wait = 0; if (userTook || cur !== 0) return;
     v.autoplay = true;
