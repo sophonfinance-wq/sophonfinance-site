@@ -245,3 +245,36 @@ body.f1s-on .callout{font-size:16px}
 .fx-sb .fx-prog{background:rgba(12,59,67,.22)}
 .fx-sb .fx-chip{background:rgba(12,59,67,.88)!important;box-shadow:0 6px 16px -8px rgba(10,50,57,.7)!important}
 .fx-sb .fx-end{box-shadow:0 0 0 1.5px rgba(12,59,67,.25),0 6px 16px -8px rgba(10,50,57,.7)!important}
+/* phone: the caption rides just above the floating controls, so the bar never covers it (Dec 12) */
+@media (max-width:640px){.fx-cc{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:5}}
+/* table cells wrap between words only, so figures such as -125,257,618 KHR never split mid-number (Dec 12) */
+body.f1s-on td,body.f1s-on th{overflow-wrap:break-word}
+/* phone (Dec 12): close-up header wraps, title on its own line, a full-width Pause button under it */
+@media (max-width:640px){
+ .fx-doc header{flex-wrap:wrap}
+ .fx-doc header>div{flex:1 1 0;min-width:0}
+ .fx-doc-btn{flex:1 1 100%;order:3;padding:11px 14px;font-size:15px}
+}
+/* phone-first QuickBooks review: the whole run fits one screen, results read as short cards */
+@media (max-width:640px){
+ body[data-demo="qbotax"] .fx-top{padding:10px 14px 8px}
+ body[data-demo="qbotax"] .fx-id small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ body[data-demo="qbotax"] .fx-body{gap:10px;padding:10px 14px 12px}
+ body[data-demo="qbotax"] .fx-scene{width:78%;justify-self:center}
+ body[data-demo="qbotax"] .fx-h{font-size:21px}
+ body[data-demo="qbotax"] .fx-p{font-size:14px;margin-top:4px}
+ body[data-demo="qbotax"] .fx-src{padding-top:8px}
+ body[data-demo="qbotax"] .fx-src li{font-size:12.5px}
+ body[data-demo="qbotax"] .fx-src li::before{width:13px;height:16px}
+ body[data-demo="qbotax"] .fx-calc{padding:12px 14px}
+ body[data-demo="qbotax"] .fx-lines li{font-size:13.5px;padding:7px 0}
+ body[data-demo="qbotax"] .fx-lines li b{font-size:16px}
+ body[data-demo="qbotax"] .fx-foot{display:none}
+ body[data-demo="qbotax"] .fx-status{display:none}
+ body[data-demo="qbotax"] #rows tr{padding:4px 0}
+ body[data-demo="qbotax"] #rows td{padding:6px 12px;font-size:14px}
+ body[data-demo="qbotax"] #rows td:first-child{font-weight:700;font-size:16px;color:var(--ink,#102d33)}
+ body[data-demo="qbotax"] #rows td:first-child::before{display:none}
+ body[data-demo="qbotax"] #rows td:first-child{display:block}
+ body[data-demo="qbotax"] .fx-cc{display:none}
+}
