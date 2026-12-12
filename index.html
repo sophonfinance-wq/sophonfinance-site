@@ -1331,7 +1331,7 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
       </div>
       <figure class="fjf-kiosk">
         <div class="fjf-kiosk-v">
-          <video id="fjfKiosk" muted autoplay loop playsinline webkit-playsinline preload="metadata" poster="jobs/hr-centre/m/film-20s.jpg" aria-label="Concept film: our walk-in job kiosk"><source src="jobs/hr-centre/m/film-20s-hero.mp4" type="video/mp4"></video>
+          <video id="fjfKiosk" class="auto" muted autoplay loop playsinline webkit-playsinline preload="metadata" poster="jobs/hr-centre/m/film-20s.jpg" aria-label="Concept film: our walk-in job kiosk"><source src="jobs/hr-centre/m/film-20s-hero.mp4" type="video/mp4"></video>
           <button type="button" class="fjf-snd" id="fjfKioskSnd" aria-pressed="false">Tap for sound</button>
         </div>
         <figcaption>Concept film: our walk-in job kiosk. Coming soon.</figcaption>
@@ -1987,7 +1987,7 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
   // Find Jobs Fast kiosk film: plays muted; the pill turns the sound on from the start
   var kv = document.getElementById('fjfKiosk'), ks = document.getElementById('fjfKioskSnd');
   if (kv && ks) {
-    all.push(kv);
+    if (all.indexOf(kv) < 0) all.push(kv);
     if (reduced) { kv.removeAttribute('autoplay'); kv.pause(); }
     ks.addEventListener('click', function(){
       if (kv.muted) { all.forEach(function(o){ if (o !== kv) o.muted = true; }); kv.muted = false; kv.currentTime = 0; play(kv); ks.textContent = 'Mute'; ks.setAttribute('aria-pressed','true'); }
