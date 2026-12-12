@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/icon-192.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Kantumruy+Pro:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Barlow+Condensed:ital,wght@1,800&family=Kantumruy+Pro:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f4f4f6;--panel:#ebebef;--btn:#cacad0;--ink:#3a3a3d;--mut:#76767c;--line:#dcdce1;--red:#C8102E;--r:28px}
 *{box-sizing:border-box;margin:0;min-width:0}
@@ -128,6 +128,10 @@ footer .fine{color:var(--mut);font-size:16px;max-width:720px}
   .kiosk,.emp{grid-template-columns:minmax(0,1fr);gap:28px}
   .stage{min-height:380px;height:62vh}
 }
+.lead.tagline{font-family:"Barlow Condensed",Inter,sans-serif;font-style:italic;font-weight:800;color:#C8102E;white-space:nowrap;font-size:clamp(14px,5vw,28px) !important;line-height:1.1;letter-spacing:-.2px;display:inline-block;max-width:100%}
+.tagline .swoosh{display:block;width:100%;height:.42em;margin-top:.08em}
+.phone-only{display:none}
+@media(max-width:760px){.desk-only{display:none}.phone-only{display:block}.contact-under{margin-top:18px}}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -143,17 +147,26 @@ footer .fine{color:var(--mut);font-size:16px;max-width:720px}
   <div class="hero-copy">
     <p class="eyebrow">Find Jobs Fast · <span class="kh" style="letter-spacing:0">រកការងារលឿន</span></p>
     <h1>Find a job fast.</h1>
-    <p class="lead">Walk in. Talk to a live recruiter. We apply for you.</p>
+    <p class="lead tagline">Walk in. Talk to a live recruiter. We apply for you.<svg class="swoosh" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 20 C 180 8, 420 4, 560 6 L 548 0 L 598 8 L 550 18 L 558 11 C 420 10, 200 14, 2 20 Z" fill="#FFC20E"/></svg></p>
+    <div class="desk-only">
     <div class="cta">
       <a class="pill red" href="https://t.me/+85515216917">Telegram</a>
       <a class="pill" href="https://wa.me/85515216917">WhatsApp</a>
     </div>
     <p class="num">Telegram / WhatsApp <a href="tel:+85515216917">+855 15 216 917</a></p>
+    </div>
   </div>
   <div class="hero-film">
     <div class="phone">
       <video id="heroFilm" data-src="m/film-20s-hero.mp4" poster="m/film-20s.jpg" muted autoplay loop playsinline preload="none" aria-label="Concept film: our walk-in job kiosk"></video>
       <button type="button" class="pill sound" id="heroSound" aria-pressed="false">Tap for sound</button>
+    </div>
+    <div class="phone-only contact-under">
+    <div class="cta">
+      <a class="pill red" href="https://t.me/+85515216917">Telegram</a>
+      <a class="pill" href="https://wa.me/85515216917">WhatsApp</a>
+    </div>
+    <p class="num">Telegram / WhatsApp <a href="tel:+85515216917">+855 15 216 917</a></p>
     </div>
   </div>
 </section>
