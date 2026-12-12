@@ -228,7 +228,15 @@ footer .fine{color:var(--mut);font-size:16px;max-width:720px}
 
 <section id="kiosk" style="background:var(--panel)"><div class="wrap">
   <div class="kiosk">
-    <div class="stage kiosk-film"><video src="m/clip-K.mp4" poster="m/clip-K.jpg" muted autoplay loop playsinline preload="metadata" aria-label="Concept footage: walking up to a Find Jobs Fast kiosk"></video></div>
+    <div class="stage">
+      <model-viewer id="mv" src="kiosk.glb" alt="Interactive 3D model of the Find Jobs Fast kiosk concept" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="16deg" shadow-intensity="0.8" exposure="1.05" camera-orbit="25deg 78deg 7.5m" camera-target="0m 1.5m 0m" min-camera-orbit="auto auto 0.4m" max-camera-orbit="auto 95deg 14m" field-of-view="38deg" interaction-prompt="none" loading="lazy"></model-viewer>
+      <span class="tag small hint" id="hint">Loading 3D…</span>
+      <div class="views" role="group" aria-label="Camera views">
+        <button type="button" id="v-out" aria-pressed="true">Outside</button>
+        <button type="button" id="v-front" aria-pressed="false">Front</button>
+        <button type="button" id="v-in" aria-pressed="false">Inside</button>
+      </div>
+    </div>
     <div>
       <span class="tag small">Concept design. No kiosks are open yet.</span>
       <h2 style="margin:18px 0 16px">The kiosk.</h2>
@@ -315,7 +323,34 @@ footer .fine{color:var(--mut);font-size:16px;max-width:720px}
     v.onended = () => p.classList.remove("on");
   }));
 
+  // 3D kiosk
+  const mv = document.getElementById("mv"), hint = document.getElementById("hint");
+  const narrow = mv.parentElement.clientWidth < 600;
+  const views = {
+    "v-out": [narrow ? "25deg 78deg 11m" : "25deg 78deg 7.5m", "0m 1.5m 0m"],
+    "v-front": [narrow ? "0deg 85deg 10m" : "0deg 85deg 6.5m", "0m 1.6m 0m"],
+    "v-in": ["0deg 88deg 0.9m", "0m 1.45m 0.2m"]
+  };
+  mv.cameraOrbit = views["v-out"][0];
+  for (const id in views) {
+    document.getElementById(id).addEventListener("click", e => {
+      for (const b of document.querySelectorAll(".views button")) b.setAttribute("aria-pressed", String(b === e.currentTarget));
+      mv.autoRotate = id === "v-out" && !reduce;
+      mv.cameraTarget = views[id][1];
+      mv.cameraOrbit = views[id][0];
+    });
+  }
+  if (reduce) mv.autoRotate = false;
+  let done = false;
+  const ready = () => { done = true; hint.textContent = "Drag to turn"; };
+  mv.addEventListener("progress", e => { if (done) return; const p = e.detail.totalProgress; if (p >= 1 || mv.loaded) ready(); else hint.textContent = "Loading 3D… " + Math.round(p * 100) + "%"; });
+  mv.addEventListener("load", ready);
+  const fixGlass = () => { try { for (const m of mv.model.materials) { if (m.name === "glass" || m.name === "frost") { m.setAlphaMode("BLEND"); const c = m.pbrMetallicRoughness.baseColorFactor; m.pbrMetallicRoughness.setBaseColorFactor([c[0], c[1], c[2], m.name === "glass" ? 0.12 : 0.7]); m.pbrMetallicRoughness.setRoughnessFactor(m.name === "glass" ? 0.05 : 0.5); } } } catch (e) {} };
+  mv.addEventListener("load", fixGlass);
+
+  mv.addEventListener("error", () => { hint.textContent = "3D could not load"; });
 }
 </script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 </body>
 </html>
