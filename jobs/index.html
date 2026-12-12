@@ -80,6 +80,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)}
 footer{text-align:center;color:var(--mut);font-size:13px;margin-top:28px}
 .hide{display:none!important}
 .office{width:100%;border-radius:16px;display:block;margin-top:14px}
+.kad{position:relative}.kad video.office{aspect-ratio:9/16;object-fit:cover;max-height:620px}.kad-snd{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:rgba(255,255,255,.92);font:600 15px system-ui,sans-serif;color:#3a3a3d;cursor:pointer}
 </style>
 </head>
 <body>
@@ -137,8 +138,8 @@ function home(){setBar();app.innerHTML=`<section class="hero"><div class="photo"
 <button class="big b2" onclick="go('jobs')"><img class="th" src="assets/ph-jobs.jpg" alt=""><span>${t('seeJobs')}<small>${t('seeJobsS')}</small></span><span class="ar">›</span></button>
 <button class="big b3" onclick="go('hire')"><img class="th" src="assets/ph-hire.jpg" alt=""><span>${t('hire')}<small>${t('hireS')}</small></span><span class="ar">›</span></button></section>
 ${P?cvCard(P)+`<button class="btn back" style="width:100%;margin-top:10px" onclick="startReg()">✏️ ${t('editProfile')}</button>`:''}
-<img class="office" src="assets/office.jpg" alt="" loading="lazy">
-<a class="big b3" href="hr-centre/" style="text-decoration:none"><span class="ic">🏢</span><span>HR Centre<small>How it works · results · kiosk concept</small></span><span class="ar">›</span></a>
+<div class="kad"><video class="office" src="hr-centre/m/film-20s-hero.mp4" poster="hr-centre/m/film-20s.jpg" muted autoplay loop playsinline preload="metadata" aria-label="Find Jobs Fast kiosk film"></video><button type="button" class="kad-snd" onclick="var v=this.previousElementSibling;v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}this.textContent=v.muted?'Tap for sound':'Mute'">Tap for sound</button></div>
+<a class="big b3" href="hr-centre/" style="text-decoration:none"><span class="ic">🏢</span><span>HR Centre<small>Walk-in job kiosk · film · how it works</small></span><span class="ar">›</span></a>
 ${contactBox()}<div class="card"><b>💡 ${t('tipsT')}</b><ul class="tips">${T.tips.map(x=>`<li>${x[L==='km'?0:1]}</li>`).join('')}</ul></div><footer>${t('footer')}</footer>`}
 function startReg(){step=1;D={job_types:[],...(P||{})};D.job_types=[...(D.job_types||[])];go('reg')}
 const chips=(key,list)=>`<div class="chips">${list.map(x=>`<button type="button" class="chip ${D[key]===x[0]?'on':''}" onclick="D['${key}']='${x[0]}';render()">${o(x)}</button>`).join('')}</div>`;
