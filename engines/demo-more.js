@@ -358,4 +358,77 @@ M.nssf = {
     'Step three. The dependant allowance comes off first, then the progressive Tax on Salary brackets are applied, employee by employee.',
     'Step four. NSSF pension, health and occupational risk contributions are calculated. One employee has no NSSF number, and is flagged before filing.']
 };
+
+/* ---------------- 10. Cambodia monthly tax review on a live QuickBooks Online file ---------------- */
+// Snapshot pulled read-only from a QuickBooks Online test company (Hangs Construction Co., Ltd.) through the
+// QuickBooks Online API on 2026-12-12. Every document number, amount and rate below is what QuickBooks returned.
+const QBO = {pulled: '2026-12-12', company: 'Hangs Construction Co., Ltd.', revenue: 51180000, bookRate: 0.000246,
+  // [doc, date, customer, net USD, VAT USD, NBC rate printed on the tax invoice]
+  inv: [['INV-2610-01', '2026-10-09', 'Phsar Kandal Dental Supplies', 300000, 30000, 4069], ['INV-2610-02', '2026-10-12', 'Tonle Krom Basin Drainage Works Authority', 3850000, 385000, 4069],
+    ['INV-2610-03', '2026-10-15', 'Meanchey Crest Properties', 16170000, 1617000, 4070], ['INV-2610-04', '2026-10-20', 'Veal Phkay Hotel & Resort', 7870000, 787000, 4070],
+    ['INV-2610-05', '2026-10-20', 'Meanchey Crest Properties', 1740000, 174000, 4070], ['INV-2610-06', '2026-10-22', 'Stueng Saen Cold Chain Logistics', 3740000, 374000, 4077],
+    ['INV-2610-07', '2026-10-25', 'Tonle Krom Basin Drainage Works Authority', 6110000, 611000, 4079], ['INV-2610-08', '2026-10-27', 'Veal Phkay Hotel & Resort', 2980000, 298000, 4084],
+    ['INV-2610-09', '2026-10-28', 'Meanchey Crest Properties', 8420000, 842000, 4083]],
+  // [doc, date, supplier, VAT USD cents (or KHR for a riel bill), currency, supplier VAT TIN]
+  bills: [['KRM-2610-902', '2026-10-03', 'Kirirom Ready-Mix & Cement Supply', 382000, 'USD', 'L001-902601201'], ['KLF-2610-304', '2026-10-05', 'KhmerLink Fibre', 6800, 'USD', 'L001-902601214'],
+    ['DST-2610-132', '2026-10-06', 'Dangrek Steel Trading', 439000, 'USD', 'L001-902601202'], ['MKP-2610-751', '2026-10-08', 'Mekong Krong Power Distribution', 1285000, 'KHR', 'L001-902601213'],
+    ['SRQ-2610-249', '2026-10-10', 'Sen River Quarry & Aggregates', 112000, 'USD', 'K009-902601203'], ['RTI-2610-998', '2026-10-14', 'Rumduol Timber & Interiors', 315000, 'USD', 'K009-902601205'],
+    ['PSA-2610-242', '2026-10-15', 'Pich & Seng Advisory', 35000, 'USD', 'L001-902601218'], ['MSP-2610-719', '2026-10-16', 'Moha Stationery & Print', 6000, 'USD', 'L001-902601219'],
+    ['KRM-2610-656', '2026-10-17', 'Kirirom Ready-Mix & Cement Supply', 156000, 'USD', 'L001-902601201'], ['TMT-2610-956', '2026-10-18', 'Tep Machinery Tools & Safety', 39000, 'USD', 'L001-902601220'],
+    ['AVE-2610-117', '2026-10-21', 'Apsara Volt Electrical Supply', 201000, 'USD', 'L001-902601206'], ['KHE-2610-594', '2026-10-25', 'Kouprey Heavy Equipment Rental', 137000, 'USD', 'L001-902601207'],
+    ['BPE-2610-910', '2026-10-26', 'Banteay Piling & Earthworks', 661000, 'USD', 'K009-902601208'], ['STM-2610-626', '2026-10-27', 'Samnang Thmey M&E Contractors', 462000, 'USD', 'L001-902601209'],
+    ['GSS-2610-656', '2026-10-28', 'Garuda Shield Security Services', 24000, 'USD', 'L001-902601215'], ['PDF-2610-586', '2026-10-28', 'Phnom Dek Fuel Station', 62000, 'USD', 'K009-902601210']],
+  // [doc, date, payee, payment, base USD cents, rate, WHT booked USD cents]
+  wht: [['WHT-RENT-2610-809', '2026-10-05', 'Site office landlord, Siem Reap', 'Rent', 220000, 0.10, 22000], ['WHT-KD-2610-845', '2026-10-16', 'Truck owner-operator', 'Haulage with driver', 200000, 0.15, 30000]],
+  // general-ledger balances QuickBooks returned for October (USD cents)
+  gl: {vatOut: 5118000, vatIn: 3069411, wht: 52000, prepay: 511800, tos: 497340, fbt: 30000, nssf: 262138, gdt: 3150754},
+  // payroll entry PAY-2610: amounts withheld in riel
+  pay: {tosKhr: 20241796, fbtKhr: 1221000, nssfKhr: 10656000},
+  // the October return as booked in TAXSET-2610 (riel)
+  filed: {vatOut: 208865580, vatIn: 125257618, prepay: 20886558, wht: 2122120, tos: 20241796, fbt: 1221000, total: 128079436}};
+M.qbotax = {
+  spec: {title: 'Cambodia Tax Review · Live QuickBooks Online', eyebrow: 'Tax · monthly GDT return on a real QuickBooks file', lede: 'Pull the month from QuickBooks Online, rebuild the GDT monthly return from the invoices, bills and payroll behind it, and tie every line to what the books declared.', badge: 'QuickBooks Online · read-only',
+    foot: 'Data pulled read-only from a QuickBooks Online test company on ' + QBO.pulled + ' for October 2026. Change the rate or the tolerance and the review recalculates.',
+    inputs: [['period', 'Return month', 'month', '2026-10'], ['rate', 'Return exchange rate (KHR per USD)', 'number', '4081'], ['prepay', 'Prepayment of income tax (% of turnover)', 'number', '1'], ['tol', 'Tolerance per tax line (KHR)', 'number', '1000']],
+    steps: ['Pull the month from QuickBooks Online', 'Rebuild output VAT from the tax invoices', 'Test input VAT and withholding', 'Tie the return to the books']},
+  calc(v, h) {
+    const {usd, sum, check, pack} = h, R = Number(v.rate), tol = Math.round(Number(v.tol)), pp = Number(v.prepay) / 100;
+    const khr = n => Math.round(n).toLocaleString('en-US') + ' KHR', sk = d => (d > 0 ? '+' : d < 0 ? '−' : '') + khr(Math.abs(d));
+    if (v.period !== '2026-10') return pack(['Period', 'QuickBooks snapshot', 'Status'], [v.period, 'None', 'No data pulled'], ['Period', 'Status'], [[v.period, 'Only October 2026 was pulled from QuickBooks Online for this demo']],
+      [check('Source availability', 0, 1, 'Choose October 2026, the month pulled from QuickBooks Online.', 'records')], 'No figures have been made up for a month that was not pulled.');
+    const toKhr = c => Math.round(c / 100 * R);
+    const net = sum(QBO.inv.map(i => i[3])), outVat = sum(QBO.inv.map(i => i[4])), outKhr = sum(QBO.inv.map(i => Math.round(i[4] / 100 * i[5])));
+    const usdBills = QBO.bills.filter(b => b[4] === 'USD'), khrBills = QBO.bills.filter(b => b[4] === 'KHR');
+    const inUsd = sum(usdBills.map(b => b[3])) + sum(khrBills.map(b => Math.round(b[3] * QBO.bookRate * 100))), inKhr = toKhr(sum(usdBills.map(b => b[3]))) + sum(khrBills.map(b => b[3]));
+    const noTin = QBO.bills.filter(b => !b[5]), whtCalc = sum(QBO.wht.map(w => Math.round(w[4] * w[5]))), prepay = Math.round(QBO.revenue * pp);
+    const L = [
+      ['Output VAT', QBO.inv.length + ' tax invoices · NBC rate of each invoice', outVat, outKhr, QBO.filed.vatOut],
+      ['Input VAT (credit)', QBO.bills.length + ' supplier bills · return rate', -inUsd, -inKhr, -QBO.filed.vatIn],
+      ['Prepayment of income tax', v.prepay + '% × turnover ' + usd(QBO.revenue), prepay, toKhr(prepay), QBO.filed.prepay],
+      ['Withholding tax', QBO.wht.length + ' payments · rent 10%, services 15%', whtCalc, toKhr(whtCalc), QBO.filed.wht],
+      ['Tax on Salary', 'Payroll entry PAY-2610 (riel)', QBO.gl.tos, QBO.pay.tosKhr, QBO.filed.tos],
+      ['Fringe benefit tax', 'Payroll entry PAY-2610 (riel)', QBO.gl.fbt, QBO.pay.fbtKhr, QBO.filed.fbt]];
+    const due = sum(L.map(l => l[3])), filedSum = sum(L.map(l => l[4])), off = L.filter(l => Math.abs(l[3] - l[4]) > tol);
+    const rows = L.map(l => [l[0], l[1], usd(l[2]), khr(l[3]), khr(l[4]), sk(l[4] - l[3]), Math.abs(l[3] - l[4]) > tol ? 'Review · declared differs' : 'Ties']);
+    rows.push(['Total due to the GDT', 'Monthly return, October 2026', usd(sum(L.map(l => l[2]))), khr(due), khr(filedSum), sk(filedSum - due), off.length ? off.length + ' line' + (off.length === 1 ? '' : 's') + ' to review' : 'Ties']);
+    const checks = [check('Invoice VAT = QuickBooks VAT output account', outVat, QBO.gl.vatOut), check('Invoice net sales = QuickBooks P&L revenue', net, QBO.revenue),
+      check('Bill VAT = QuickBooks VAT input claimed', inUsd, QBO.gl.vatIn), check('Every supplier bill carries a VAT TIN', noTin.length, 0, noTin.length ? noTin.map(b => b[0]).join(', ') + ' has no supplier VAT TIN' : '', 'bills'),
+      check('Withholding recomputed = QuickBooks withholding account', whtCalc, QBO.gl.wht), check('Prepayment recomputed = QuickBooks prepayment account', prepay, QBO.gl.prepay),
+      ...L.map(l => check(l[0] + ': rebuilt = declared in QuickBooks (KHR)', Math.abs(l[3] - l[4]) > tol ? Math.abs(l[4] - l[3]) : 0, 0, Math.abs(l[3] - l[4]) > tol ? 'Declared ' + khr(l[4]) + ', the sources give ' + khr(l[3]) + (l[0] === 'Output VAT' ? ': QuickBooks converted all output VAT at one rate; the tax invoices carry each day’s NBC rate' : '') + '. Held for the tax manager.' : '', 'KHR')),
+      check('Declared lines add to the return booked in TAXSET-2610', filedSum, QBO.filed.total, '', 'KHR')];
+    const r = pack(['Due to the GDT (rebuilt from sources)', 'Declared in QuickBooks', 'Lines to review'], [khr(due), khr(QBO.filed.total), String(off.length)], ['Tax line', 'QuickBooks source', 'USD per QuickBooks', 'Rebuilt (KHR)', 'Declared in QuickBooks (KHR)', 'Difference', 'Status'], rows, checks,
+      'Pulled read-only from QuickBooks Online on ' + QBO.pulled + ': ' + QBO.inv.length + ' tax invoices, ' + QBO.bills.length + ' supplier bills, ' + QBO.wht.length + ' withholding entries, the October payroll entry and the October profit and loss. Output VAT is rebuilt at the NBC rate printed on each tax invoice; other USD lines at ' + R.toLocaleString('en-US') + ' KHR per USD. Rates and rules are demo settings to confirm against current GDT guidance. Nothing is written back to QuickBooks and nothing is filed.');
+    r.x = {steps: [
+      [['Company file', QBO.company], ['Tax invoices read', String(QBO.inv.length)], ['Supplier bills read', String(QBO.bills.length)], ['October revenue (P&L)', usd(QBO.revenue), 'ok']],
+      [...QBO.inv.slice(-3).map(i => [i[0] + ' · NBC ' + i[5].toLocaleString('en-US'), khr(Math.round(i[4] / 100 * i[5]))]), ['Output VAT rebuilt', khr(outKhr), 'ok'], ['Declared in QuickBooks', khr(QBO.filed.vatOut), Math.abs(outKhr - QBO.filed.vatOut) > tol ? 'warn' : 'ok']],
+      [['Input VAT on ' + QBO.bills.length + ' bills', usd(inUsd), 'ok'], ['Bills with a supplier VAT TIN', (QBO.bills.length - noTin.length) + ' of ' + QBO.bills.length, noTin.length ? 'warn' : 'ok'], ...QBO.wht.map(w => [w[3] + ' ' + (w[5] * 100) + '% × ' + usd(w[4]), usd(Math.round(w[4] * w[5]))])],
+      [['Rebuilt from sources', khr(due)], ['Declared in TAXSET-2610', khr(QBO.filed.total)], ['Difference', sk(QBO.filed.total - due), off.length ? 'warn' : 'ok'], ['Written to QuickBooks', 'Nothing · read-only', 'ok']]]};
+    return r;
+  },
+  eng: {machine: 'Tax Machine', company: 'Hangs Construction Co., Ltd. · QuickBooks Online · October 2026', deliverable: 'dest-review-package', steps: [
+    ['QuickBooks', 'Pull the Month from QuickBooks Online', 'Invoices, bills, journal entries and the profit and loss, read through the QuickBooks Online API.', 'system-accounting', 'folder-this-year', 'QuickBooks Online pull', ['QuickBooks Online API', 'Profit and loss · October 2026']],
+    ['Output VAT', 'Rebuild Output VAT from the Tax Invoices', 'Each tax invoice in riel at the NBC rate printed on it, then compared with what was declared.', 'system-invoices', 'dest-tax-changes', 'Output VAT in riel', ['Tax invoices INV-2610-01 to 09']],
+    ['Input & WHT', 'Test Input VAT and Withholding', 'Every bill needs a supplier VAT TIN. Withholding is recomputed on rent and services.', 'research-rulebook', 'research-verified', 'Input VAT and WHT', ['Supplier bills', 'Withholding entries']],
+    ['Return', 'Tie the Return to the Books', 'Line by line against the return booked in QuickBooks. Differences go to the tax manager.', 'reconciliation', 'dest-review-package', 'GDT monthly return', ['TAXSET-2610 return entry', 'Payroll entry PAY-2610']]]}
+};
 })();
