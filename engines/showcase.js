@@ -37,10 +37,10 @@ function reveal(parts) {
 }
 
 // ---- the player ----
-// On a phone the player sits below the page copy: bring it on screen before the intro and the run start.
+// On a phone the player sits below the page copy: bring it on screen before the run starts.
 function startRun(go) {
   if (innerWidth <= 700) { const fx = document.querySelector('.fx'); if (fx) scrollTo({top: fx.getBoundingClientRect().top + scrollY - 8, behavior: 'instant'}); }
-  (window.F1_INTRO ? window.F1_INTRO() : Promise.resolve()).then(() => setTimeout(go, 250));
+  setTimeout(go, 250);
 }
 const ICO = (() => { const sv = d => '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
   return {pause: sv('<rect x="6" y="4.5" width="4" height="15" rx="1.3"/><rect x="14" y="4.5" width="4" height="15" rx="1.3"/>'),
