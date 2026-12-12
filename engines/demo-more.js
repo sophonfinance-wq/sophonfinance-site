@@ -4,7 +4,7 @@
 (function () {
 'use strict';
 const M = window.F1_MORE = {};
-const pctf = (p, d) => (p * 100).toFixed(d == null ? 1 : d) + '%';
+const pctf = (p, d) => Number.isFinite(p) ? (p * 100).toFixed(d == null ? 1 : d) + '%' : '—';
 const sd = (usd, d) => (d > 0 ? '+' : d < 0 ? '−' : '') + usd(Math.abs(d));
 const near = (a, b) => Math.abs(a - b) <= 2 ? b : a; // cent rounding
 
@@ -218,19 +218,19 @@ M.stockcomp = {
     const G = [['RSU-101', 'A. Novak', 40000, 1850, '2024-03', null], ['RSU-114', 'B. Haddad', 24000, 2240, '2025-01', null], ['RSU-122', 'C. Park', 3000, 2600, '2025-12', '2026-10'],
       ['RSU-130', 'D. Moreno', 30000, 2975, '2026-02', null], ['RSU-138', 'E. Singh', 16000, 3120, '2026-07', null]];
     const el = ym => { const [y, m] = ym.split('-').map(Number); return (py - y) * 12 + pm - m + 1; };
-    const R = G.filter(g => el(g[4]) > 0).map(g => { const val = g[2] * g[3], mo = Math.max(0, Math.min(n, el(g[4]))), left = !!(g[5] && g[5] <= v.period), cum = Math.round(val * mo / n), prev = Math.round(val * Math.max(0, mo - 1) / n);
-      return {id: g[0], who: g[1], sh: g[2], fv: g[3], val, mo, left, cum: left ? 0 : cum, month: left ? -prev : cum - prev, rev: left ? prev : 0}; });
+    const R = G.filter(g => el(g[4]) > 0).map(g => { const val = g[2] * g[3], mo = Math.max(0, Math.min(n, el(g[4]))), left = !!(g[5] && g[5] <= v.period), cum = Math.round(val * mo / n), prev = Math.round(val * Math.max(0, Math.min(n, el(g[4]) - 1)) / n), forfeited = left && g[5] === v.period;
+      return {id: g[0], who: g[1], sh: g[2], fv: g[3], val, mo, left, leftDate: g[5], cum: left ? 0 : cum, month: left ? (forfeited ? -prev : 0) : cum - prev, rev: forfeited ? prev : 0}; });
     const exp = sum(R.map(x => x.month)), gross = sum(R.filter(x => !x.left).map(x => x.month)), rev = sum(R.map(x => x.rev)), unrec = sum(R.filter(x => !x.left).map(x => x.val - x.cum));
     const rows = R.map(x => [x.id, x.who, x.sh.toLocaleString('en-US'), usd(x.fv), usd(x.val), x.left ? 'Left before the cliff' : x.mo + ' of ' + n, usd(x.cum), sd(usd, x.month)]);
     const lv = R.filter(x => x.left);
     const checks = [check('Month expense = gross expense less forfeitures', exp, gross - rev), check('No grant expensed above its value', R.filter(x => x.cum > x.val).length, 0, '', 'grants'),
-      check('Forfeiture confirmed by HR', lv.length, 0, lv.length ? 'Reversal of ' + usd(rev) + ' waits for HR’s termination record' : '', 'grants')];
+      check('Forfeiture confirmed by HR', lv.length, 0, lv.length ? (rev ? 'Reversal of ' + usd(rev) + ' waits for HR’s termination record' : 'Termination record still waits for HR confirmation') : '', 'grants')];
     const r = pack(['Net expense this month', 'Forfeiture reversal', 'Unrecognized compensation'], [usd(exp), usd(rev), usd(unrec)], ['Grant', 'Employee', 'Units', 'Grant-date fair value', 'Total value', 'Months of service', 'Cumulative expense', 'This month'], rows, checks,
       'Month ' + v.period + '. Straight-line over ' + n + ' months with a one-year cliff; forfeitures are accounted for as they occur. Entry: Dr stock compensation expense, Cr additional paid-in capital. Proposed for approval.');
     r.x = {steps: [
       R.map(x => [x.id + ' · ' + x.who, x.sh.toLocaleString('en-US') + ' units × ' + usd(x.fv)]),
       R.filter(x => !x.left).map(x => [x.id + ' · ' + x.mo + ' of ' + n + ' months', usd(x.cum)]),
-      lv.map(x => [x.id + ' · ' + x.who + ' left before the cliff', 'Reverse ' + usd(x.rev), 'warn']).concat([['Other grants', 'Active', 'ok']]),
+      lv.map(x => [x.id + ' · ' + x.who + ' left before the cliff', x.rev ? 'Reverse ' + usd(x.rev) : 'Reversed in ' + x.leftDate, 'warn']).concat([['Other grants', 'Active', 'ok']]),
       [['Gross expense', usd(gross)], ['Forfeiture reversal', '−' + usd(rev)], ['Dr expense / Cr paid-in capital', usd(exp), 'ok'], ['Unrecognized', usd(unrec)]]]};
     return r;
   },
