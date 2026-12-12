@@ -133,6 +133,38 @@ footer .fine{color:var(--mut);font-size:16px;max-width:720px}
 .phone-only{display:none}
 @media(max-width:760px){.desk-only{display:none}.phone-only{display:block}.contact-under{margin-top:18px}}
 .kiosk-film{aspect-ratio:9/16;max-height:640px;margin:0 auto;overflow:hidden;border-radius:28px}.kiosk-film video{width:100%;height:100%;object-fit:cover;display:block}
+.hero{padding-bottom:8px !important}#kiosk.tight{padding-top:16px !important;padding-bottom:28px !important}#how{padding-top:28px !important}
+.plan-h{margin:6px 0 26px}
+.roadmap{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative;counter-reset:none}
+.roadmap::before{content:"";position:absolute;left:12%;right:12%;top:38px;height:4px;border-radius:4px;background:linear-gradient(90deg,#C8102E,#FFC20E);opacity:.85}
+.roadmap li{position:relative;background:#fff;border-radius:24px;padding:20px 18px 22px;text-align:center;box-shadow:0 6px 24px rgba(58,58,61,.08)}
+.rm-ic{width:76px;height:76px;margin:-48px auto 12px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 16px rgba(58,58,61,.12)}
+.rm-ic svg{width:42px;height:42px}
+.roadmap b{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#C8102E}
+.roadmap span{display:block;font-size:22px;font-weight:600;color:#3a3a3d;margin-top:4px}
+.rm-n{display:inline-block;margin-top:10px;font-style:normal;font-size:14px;color:#6b6b72;background:#f1f1f4;border-radius:999px;padding:6px 12px}
+.roadmap{margin-top:56px}
+@media(max-width:760px){.roadmap{grid-template-columns:minmax(0,1fr);gap:46px}.roadmap::before{left:50%;right:auto;top:30px;bottom:30px;width:4px;height:auto;transform:translateX(-50%);background:linear-gradient(180deg,#C8102E,#FFC20E)}}
+.res-h{margin:6px 0 26px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.res-card{background:#fff;border-radius:24px;padding:26px 20px;text-align:center;box-shadow:0 6px 24px rgba(58,58,61,.08);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring{position:relative;width:150px;height:150px}
+.ring svg{width:100%;height:100%}
+.ring-v{stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1)}
+.ring.in .ring-v,.no-js .ring-v{stroke-dashoffset:20.4}
+.ring-t{position:absolute;inset:0;display:grid;place-content:center;line-height:1}
+.ring-t b{font-size:40px;color:#3a3a3d}.ring-t span{font-size:15px;color:#6b6b72;margin-top:6px}
+.watch svg{width:96px;height:96px}
+.hand{transform-origin:32px 36px;animation:tick 4s steps(8) infinite}
+@keyframes tick{to{transform:rotate(360deg)}}
+.people{display:grid;grid-template-columns:repeat(4,30px);gap:8px 10px;justify-content:center;min-height:96px;align-content:center}
+.people svg{width:30px;height:30px}
+.res-big{font-size:44px;font-weight:600;color:#3a3a3d;margin:10px 0 0;line-height:1}
+.res-l{font-size:16px;color:#6b6b72;margin:8px 0 0}
+.res-note{font-size:14px;color:#8a8a92;margin-top:16px}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.ring-v{transition:none;stroke-dashoffset:20.4}.hand{animation:none}}
+.ig{display:block;width:100%;max-width:520px;height:auto;margin:8px auto 0;border-radius:28px;box-shadow:0 8px 30px rgba(58,58,61,.10)}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -172,61 +204,7 @@ footer .fine{color:var(--mut);font-size:16px;max-width:720px}
   </div>
 </section>
 
-<section id="how"><div class="wrap">
-  <p class="eyebrow">How it works</p>
-  <h2>From walk-in to first day.</h2>
-  <div class="clips">
-    <div class="clip"><video data-src="m/clip-K.mp4" poster="m/clip-K.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span>Walk in</span></div>
-    <div class="clip"><video data-src="m/clip-B.mp4" poster="m/clip-B.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span>Scan to unlock</span></div>
-    <div class="clip"><video data-src="m/clip-C.mp4" poster="m/clip-C.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span><i class="live" aria-hidden="true"></i>Live recruiter</span></div>
-    <div class="clip"><video data-src="m/clip-V.mp4" poster="m/clip-V.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span>Pro CV</span></div>
-    <div class="clip"><video data-src="m/clip-D.mp4" poster="m/clip-D.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span>Same-day calls</span></div>
-    <div class="clip"><video data-src="m/clip-E.mp4" poster="m/clip-E.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span>Your first day</span></div>
-  </div>
-</div></section>
-
-<section style="background:var(--panel)"><div class="wrap">
-  <p class="eyebrow">Results</p>
-  <div class="stats">
-    <div class="stat"><b>324</b><span>sent</span></div>
-    <div class="stat"><b>303</b><span>delivered</span></div>
-    <div class="stat"><b>8 min</b><span>to the first reply</span></div>
-    <div class="stat"><b>8</b><span>replies on day one</span></div>
-  </div>
-  <div class="track" id="track" role="img" aria-label="303 of 324 applications delivered"><i></i></div>
-  <div class="track-l"><span>303 of 324 delivered</span><span>One real job seeker, name kept private</span></div>
-</div></section>
-
-<section id="films"><div class="wrap">
-  <p class="eyebrow">Films</p>
-  <h2>See a visit.</h2>
-  <div class="films">
-    <div>
-      <button type="button" class="player phone" aria-label="Play main film, 20 seconds, with sound">
-        <video data-src="m/film-20s-cinematic.mp4" poster="m/film-20s.jpg" playsinline preload="none"></video>
-        <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span>
-      </button>
-      <p class="flabel">Main film · 20s</p>
-    </div>
-    <div>
-      <button type="button" class="player phone" aria-label="Play Khmer film, 15 seconds, with sound">
-        <video data-src="m/film-15s-khmer.mp4" poster="m/film-15s-khmer.jpg" playsinline preload="none"></video>
-        <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span>
-      </button>
-      <p class="flabel">Khmer · 15s</p>
-    </div>
-    <div>
-      <button type="button" class="player phone" aria-label="Play English film, 15 seconds, with sound">
-        <video data-src="m/film-15s-english.mp4" poster="m/film-15s-english.jpg" playsinline preload="none"></video>
-        <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span>
-      </button>
-      <p class="flabel">English · 15s</p>
-    </div>
-  </div>
-  <p class="note">Concept films. Kiosks are coming soon.</p>
-</div></section>
-
-<section id="kiosk" style="background:var(--panel)"><div class="wrap">
+<section id="kiosk" class="tight"><div class="wrap">
   <div class="kiosk">
     <div class="stage">
       <model-viewer id="mv" src="kiosk.glb" alt="Interactive 3D model of the Find Jobs Fast kiosk concept" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="16deg" shadow-intensity="0.8" exposure="1.05" camera-orbit="25deg 78deg 7.5m" camera-target="0m 1.5m 0m" min-camera-orbit="auto auto 0.4m" max-camera-orbit="auto 95deg 14m" field-of-view="38deg" interaction-prompt="none" loading="lazy"></model-viewer>
@@ -251,9 +229,30 @@ footer .fine{color:var(--mut);font-size:16px;max-width:720px}
   </div>
 </div></section>
 
+<section id="how"><div class="wrap">
+  <p class="eyebrow">How it works</p>
+  <h2>From walk-in to first day.</h2>
+  <div class="clips">
+    <div class="clip"><video data-src="m/clip-K.mp4" poster="m/clip-K.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span>Walk in</span></div>
+    <div class="clip"><video data-src="m/clip-B.mp4" poster="m/clip-B.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span>Scan to unlock</span></div>
+    <div class="clip"><video data-src="m/clip-C.mp4" poster="m/clip-C.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span><i class="live" aria-hidden="true"></i>Live recruiter</span></div>
+    <div class="clip"><video data-src="m/clip-V.mp4" poster="m/clip-V.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span>Pro CV</span></div>
+    <div class="clip"><video data-src="m/clip-D.mp4" poster="m/clip-D.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span>Same-day calls</span></div>
+    <div class="clip"><video data-src="m/clip-E.mp4" poster="m/clip-E.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span>Your first day</span></div>
+  </div>
+</div></section>
+
+<section style="background:var(--panel)"><div class="wrap">
+  <p class="eyebrow">Results</p>
+  <img class="ig" src="m/ig-results.jpg" width="896" height="1120" loading="lazy" alt="One job seeker, one afternoon: 303 of 324 applications delivered, 8 minutes to the first employer reply, 8 personal replies on day one. One real job seeker, name kept private.">
+  <span id="track" hidden></span>
+</div></section>
+
+
+
 <section id="employers"><div class="wrap">
   <div class="emp">
-    <img src="m/employer-office.jpg" loading="lazy" width="1168" height="880" alt="Two hiring managers reviewing candidates in a city office">
+    <video src="m/employer-office.mp4" poster="m/employer-office.jpg" muted autoplay loop playsinline preload="metadata" width="1168" height="880" aria-label="Two hiring managers reviewing candidates in a city office" style="width:100%;height:auto;display:block;object-fit:cover"></video>
     <div>
       <p class="eyebrow">For employers</p>
       <p class="big">Need quality staff fast? We send you checked candidates.</p>
@@ -264,8 +263,7 @@ footer .fine{color:var(--mut);font-size:16px;max-width:720px}
 
 <section style="padding-top:0"><div class="wrap">
   <p class="eyebrow">The plan</p>
-  <div class="road"><span>Phnom Penh pilot</span><span class="arr" aria-hidden="true">→</span><span>Provincial capitals</span><span class="arr" aria-hidden="true">→</span><span>Every district</span></div>
-  <p class="road-sub">Coming to every district of Phnom Penh and cities across Cambodia.</p>
+  <img class="ig" src="m/ig-plan.jpg" width="896" height="1120" loading="lazy" alt="One kiosk today, every district tomorrow: 01 Pilot in Phnom Penh, 02 Grow to provincial capitals, 03 Everywhere in every district. Coming soon.">
 </div></section>
 </main>
 
