@@ -111,8 +111,8 @@ function player(mount, o) {
     lines.appendChild(li); while (lines.children.length > (big ? 6 : 5)) lines.firstElementChild.remove();
     countUp(li.querySelector('b'), 0);
   }
-  async function wait(msOf, i, my, at) { let done = 0, over = 0, t = 0; const bar = q('.fx-prog i'); next = false;
-    while (true) { if (my !== token || skip || next) return; await sleep(100); if (!paused && !docHeld) { done += 100 / ((reduce ? 200 : msOf()) * speed); t += 100 / speed; } if (at && !paused) at(t); bar.style.width = ((i + Math.min(done, 1)) / n * 100) + '%'; syncTicks();
+  async function wait(msOf, i, my, at) { let done = 0, over = 0, t = 0; const bars = el.querySelectorAll('.fx-prog i'); next = false;
+    while (true) { if (my !== token || skip || next) return; await sleep(100); if (!paused && !docHeld) { done += 100 / ((reduce ? 200 : msOf()) * speed); t += 100 / speed; } if (at && !paused) at(t); bars.forEach(b => b.style.width = ((i + Math.min(done, 1)) / n * 100) + '%'); syncTicks();
       if (done >= 1) { if (!(soundOn && speaking)) return; if (!paused) over += 100; if (over > 8000) return; } } }
   function showDoc(title, sub, rows) { const d = q('.fx-doc'); if (!title) return;
     docHeld = false; docGo = false;
@@ -123,7 +123,7 @@ function player(mount, o) {
   const docHold = on => { const d = q('.fx-doc'), b = d.querySelector('.fx-doc-btn'); docHeld = on; d.classList.toggle('held', on); if (b) b.textContent = on ? 'Continue ▶' : '❚❚ Pause to inspect'; };
   q('.fx-doc').addEventListener('click', e => { if (!e.target.closest('.fx-doc-btn')) return; if (docHeld) { docHold(false); docGo = true; } else docHold(true); });
   ['wheel', 'touchmove'].forEach(ev => q('.fx-doc').addEventListener(ev, () => { if (!docHeld && !q('.fx-doc').classList.contains('out')) docHold(true); }, {passive: true}));
-  const docOut = () => { const d = q('.fx-doc'); docHold(false); if (d.classList.contains('show')) d.classList.add('out'); };
+  const docOut = () => { const d = q('.fx-doc'); docHold(false); docGo = false; if (d.classList.contains('show')) d.classList.add('out'); };
   async function play(lineFn, finish) {
     const my = ++token; hush(); caption(''); paused = false; skip = preSkip; preSkip = false; touched = false;
     el.classList.remove('fin'); el.classList.add('go'); ['pause', 'next', 'slow', 'skip'].forEach(a => btn(a).hidden = false); btn('replay').hidden = true; setPause(false);
@@ -147,7 +147,7 @@ function player(mount, o) {
     if (my !== token) return; cur = -1;
     const res = await finish();
     if (my !== token) return;
-    tabs.forEach(t => t.className = 'fx-tab ok'); q('.fx-count').textContent = 'Complete'; q('.fx-prog i').style.width = '100%'; setTimeout(syncTicks, 0);
+    tabs.forEach(t => t.className = 'fx-tab ok'); q('.fx-count').textContent = 'Complete'; el.querySelectorAll('.fx-prog i').forEach(b => b.style.width = '100%'); setTimeout(syncTicks, 0);
     el.classList.remove('go'); el.classList.add('fin'); svg.pauseAnimations && svg.pauseAnimations();
     scene({from: o.deliverable || 'report-trial-balance', to: 'approval-stamp', cap: res.cap}, 'Complete', res.title, res.text);
     const st = q('.fx-stamp'); st.textContent = res.stamp; st.className = 'fx-stamp' + (res.warn ? ' warn' : '');

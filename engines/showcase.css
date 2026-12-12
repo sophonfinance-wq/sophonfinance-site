@@ -245,3 +245,5 @@ body.f1s-on .callout{font-size:16px}
 .fx-sb .fx-prog{background:rgba(12,59,67,.22)}
 .fx-sb .fx-chip{background:rgba(12,59,67,.88)!important;box-shadow:0 6px 16px -8px rgba(10,50,57,.7)!important}
 .fx-sb .fx-end{box-shadow:0 0 0 1.5px rgba(12,59,67,.25),0 6px 16px -8px rgba(10,50,57,.7)!important}
+/* phone: the caption rides just above the floating controls, so the bar never covers it (Dec 12) */
+@media (max-width:640px){.fx-cc{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:5}}

@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const source=readFileSync(new URL('../engines/demo.js',import.meta.url),'utf8');
-function calc(slug,values){const ctx={document:{body:{dataset:{demo:slug}}},Intl};vm.createContext(ctx);vm.runInContext(source.slice(0,source.indexOf("$('eyebrow').textContent"))+'globalThis.calculate=calculate;})();',ctx);return ctx.calculate(values);}
+function calc(slug,values){const ctx={document:{body:{dataset:{demo:slug}}},Intl,window:{}};vm.createContext(ctx);vm.runInContext(source.slice(0,source.indexOf("$('eyebrow').textContent"))+'globalThis.calculate=calculate;})();',ctx);return ctx.calculate(values);}
 export function run(){let pass=0;const test=(fn)=>{fn();pass++;};
 for(const slug of ['workpaper','investor','close','triangulate','expense','rollforward'])for(const period of ['2026-09-30','2026-12-31'])test(()=>{const d=calc(slug,{period});assert.equal(d.checks[0].label,'Source availability');assert.equal(d.checks[0].pass,false);assert.match(d.rows[0][1],/No fictional source data/);assert(!d.rows.flat().some(x=>String(x).includes('$')));});
 for(const period of ['2026-10-01','2026-10-30','2026-10-31'])test(()=>{const d=calc('workpaper',{period,materiality:5000});assert.equal(d.stats[0],'$290,000.00');assert.equal(d.stats[1],'-$18,250.00');assert.equal(d.checks.at(-1).left,2);assert.equal(d.checks.at(-1).pass,false);});

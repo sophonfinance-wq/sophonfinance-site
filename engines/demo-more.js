@@ -60,9 +60,9 @@ M.lease = {
     inputs: [['period', 'Reporting month', 'month', '2026-10'], ['rate', 'Incremental borrowing rate (%)', 'number', '6'], ['pay', 'Monthly payment (USD)', 'number', '12000'], ['term', 'Lease term (months)', 'number', '36']],
     steps: ['Read the lease agreement', 'Classify the lease', 'Measure the liability and ROU asset', 'Build the schedule to period end']},
   calc(v, h) {
-    const {usd, sum, cents, check, pack} = h, r = Number(v.rate) / 1200, pay = cents(v.pay), n = Math.max(1, Math.round(Number(v.term)));
+    const {usd, sum, cents, check, pack} = h, r = Number(v.rate) / 1200, pay = cents(v.pay), n = Math.max(1, Math.min(1200, Math.round(Number(v.term))));
     const start = [2026, 1], [py, pm] = v.period.split('-').map(Number), k = Math.max(0, Math.min(n, (py - start[0]) * 12 + pm - start[1] + 1));
-    const pv = Math.round(r ? pay * (1 - Math.pow(1 + r, -n)) / r : pay * n), fv = 40000000, life = 120;
+    const pv = Math.round(r ? pay * (1 - Math.pow(1 + r, -n)) / r : pay * n), fv = 400000000, life = 120;
     const sched = []; let bal = pv, rou = pv;
     for (let i = 1; i <= n; i++) { const int = i === n ? pay - bal : Math.round(bal * r), prin = pay - int; bal -= prin; const amort = pay - int; rou -= amort; sched.push({i, int, prin, bal, amort, rou}); }
     const ym = i => { const t = start[1] - 1 + i - 1; return (start[0] + Math.floor(t / 12)) + '-' + String(t % 12 + 1).padStart(2, '0'); };
@@ -104,20 +104,20 @@ M.provision = {
     const temp = [['Depreciation · tax over book', -42000000], ['Warranty reserve increase', 12400000], ['Stock compensation', 18000000], ['Deferred revenue', 9000000]];
     const P = sum(perm.map(x => x[1])), T = sum(temp.map(x => x[1])), taxable = pre + P + T;
     const curFed = Math.round(taxable * fed), curSt = Math.round(taxable * st), curFedNet = Math.round(taxable * st * fed), current = curFed + curSt - curFedNet;
-    const deferred = -Math.round(T * bl), total = current + deferred, etr = total / pre, paid = 100000000;
+    const deferred = -Math.round(T * bl), total = current + deferred, etr = pre ? total / pre : 0, paid = 100000000, rp = x => pre ? pctf(x / pre, 2) : '—';
     const rec = [['Federal statutory rate 21%', Math.round(pre * fed)], ['State tax, net of federal benefit', Math.round(pre * st * (1 - fed))], ...perm.map(x => [x[0], Math.round(x[1] * bl)])];
     const recTot = sum(rec.map(x => x[1])), roundAdj = total - recTot;
-    const rows = [...rec.map(x => [x[0], usd(x[1]), pctf(x[1] / pre, 2)]), ...(roundAdj ? [['Rounding', usd(roundAdj), pctf(roundAdj / pre, 2)]] : []), ['Total provision', usd(total), pctf(etr, 2)],
+    const rows = [...rec.map(x => [x[0], usd(x[1]), rp(x[1])]), ...(roundAdj ? [['Rounding', usd(roundAdj), rp(roundAdj)]] : []), ['Total provision', usd(total), rp(total)],
       ['Current tax', usd(current), ''], ['Deferred tax (benefit)', usd(deferred), ''], ...temp.map(x => ['Deferred · ' + x[0], usd(-Math.round(x[1] * bl)), ''])];
     const checks = [check('Rate reconciliation = total provision', recTot + roundAdj, total), check('Current + deferred = (pretax + permanent items) × blended rate', near(total, Math.round((pre + P) * bl)), Math.round((pre + P) * bl)),
       check('Estimated payments cover the current tax', Math.max(0, current - paid), 0, current > paid ? 'Balance due of ' + usd(current - paid) + ' for the tax manager' : '', 'USD')];
-    const r = pack(['Total provision', 'Effective tax rate', 'Current tax still due'], [usd(total), pctf(etr, 2), usd(Math.max(0, current - paid))], ['Rate reconciliation item', 'Amount', 'Rate'], rows, checks,
+    const r = pack(['Total provision', 'Effective tax rate', 'Current tax still due'], [usd(total), rp(total), usd(Math.max(0, current - paid))], ['Rate reconciliation item', 'Amount', 'Rate'], rows, checks,
       'Year ending ' + v.period + '. Federal 21% and a blended state rate of ' + v.state + '%, state deductible for federal. Estimated payments of ' + usd(paid) + ' were made. The provision is prepared for review by the tax manager.');
     r.x = {steps: [
       [['Pretax book income', usd(pre)], ['Permanent differences', usd(P)], ['Temporary differences', usd(T)], ['Taxable income', usd(taxable), 'ok']],
       [['Federal 21%', usd(curFed)], ['State ' + v.state + '%', usd(curSt)], ['Federal benefit of state', '−' + usd(curFedNet)], ['Current tax', usd(current), 'ok']],
       [...temp.map(x => [x[0], usd(-Math.round(x[1] * bl))]), ['Deferred tax', usd(deferred), 'ok']],
-      [['Statutory rate', '21.00%'], ['Effective rate', pctf(etr, 2), 'ok'], ['Rate reconciliation ties', usd(total), 'ok'], ['Balance due', usd(Math.max(0, current - paid)), current > paid ? 'warn' : 'ok']]]};
+      [['Statutory rate', '21.00%'], ['Effective rate', rp(total), 'ok'], ['Rate reconciliation ties', usd(total), 'ok'], ['Balance due', usd(Math.max(0, current - paid)), current > paid ? 'warn' : 'ok']]]};
     return r;
   },
   eng: {machine: 'Tax Machine', company: 'Demo hardware company · tax year 2026', deliverable: 'dest-tax-changes', steps: [
@@ -292,7 +292,7 @@ M.inventory = {
     const I = [['FG-208', 'Drone frame · finished', 1200, 41500, 68000, 0, 0], ['FG-310', 'Controller · finished', 850, 22000, 19500, 0, 0], ['RM-041', 'Carbon tube · raw', 9400, 1250, 1600, 6000, 1340],
       ['RM-077', 'Brushless motor · raw', 5200, 3800, 4400, 2400, 3710], ['RM-090', 'Battery cell · raw', 18000, 640, 700, 12000, 655]];
     const R = I.map(i => { const ext = i[2] * i[3], nrv = i[2] * i[4]; return {sku: i[0], n: i[1], q: i[2], std: i[3], ext, nrv, wd: Math.max(0, ext - nrv), ppv: i[5] * (i[6] - i[3]), rec: i[5]}; });
-    const total = sum(R.map(x => x.ext)), wd = sum(R.map(x => x.wd)), ppv = sum(R.map(x => x.ppv)), big = R.filter(x => Math.abs(x.ppv) >= thr), wds = R.filter(x => x.wd);
+    const total = sum(R.map(x => x.ext)), wd = sum(R.map(x => x.wd)), ppv = sum(R.map(x => x.ppv)), big = R.filter(x => x.rec && Math.abs(x.ppv) >= thr), wds = R.filter(x => x.wd);
     const rows = R.map(x => [x.sku, x.n, x.q.toLocaleString('en-US'), usd(x.std), usd(x.ext), usd(x.nrv), x.wd ? usd(x.wd) : '—', x.rec ? sd(usd, x.ppv) : '—']);
     rows.push(['Total', '', '', '', usd(total), '', usd(wd), sd(usd, ppv)]);
     const checks = [check('Perpetual at standard = GL inventory', total, 111530000), check('PPV booked = receipts × (invoice − standard)', ppv, 504000),
