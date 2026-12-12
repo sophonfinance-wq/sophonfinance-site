@@ -51,8 +51,10 @@ a{ color:inherit; text-decoration:none; }
 .engine-cards h2{margin:0 0 5px;color:var(--ink);font:500 24px/1.2 var(--head)}
 .engine-cards>p{margin:0 0 14px;color:var(--text-2);font-size:14px}
 .engine-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.engine-card{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 4px 15px #193e4308;transition:transform .15s,border-color .15s}
+.engine-card{display:flex;flex-direction:column;overflow:hidden;padding:0 16px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 4px 15px #193e4308;transition:transform .15s,border-color .15s}
 .engine-card:hover{transform:translateY(-2px);border-color:#78cfc4}
+.ec-img{display:block;width:calc(100% + 32px);max-width:none;height:auto;aspect-ratio:16/10;object-fit:cover;margin:0 -16px 12px;background:#eaf7f5;border-bottom:1px solid var(--line)}
+@media (min-width:1000px){.engine-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .engine-card b{display:block;color:var(--ink);font:600 15px var(--head)}.engine-card span{display:block;margin-top:4px;color:var(--text-2);font-size:13px}
 
 
@@ -67,7 +69,7 @@ a{ color:inherit; text-decoration:none; }
   .subj{ display:flex; flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; gap:6px; padding:7px 12px; scrollbar-width:none; -webkit-overflow-scrolling:touch; } .subj::-webkit-scrollbar{ display:none; } .subj button{ flex:none; padding:9px 13px; font-size:13px; white-space:nowrap; } .subj button small{ display:none; }
   .note{ display:none; }
   .stage{ height:calc(100svh - var(--hubTop, 110px)); min-height:520px; }
-  .engine-cards{padding:20px 12px 26px}.engine-grid{grid-template-columns:1fr 1fr;gap:7px}.engine-card{padding:11px}.engine-card b{font-size:14px}.engine-card span{font-size:12px}
+  .engine-cards{padding:20px 12px 26px}.engine-grid{grid-template-columns:1fr 1fr;gap:7px}.engine-card{padding:0 11px 11px}.ec-img{width:calc(100% + 22px);margin:0 -11px 9px}.engine-card b{font-size:14px}.engine-card span{font-size:12px}
 }
 </style>
 <link rel="stylesheet" href="/engines/contact-footer.css?v=20261211-retest2"></head>
@@ -94,26 +96,26 @@ a{ color:inherit; text-decoration:none; }
   <h2 id="accounting-demos-title">Accounting, tax and audit workflow demos</h2>
   <p>Browser-based examples on fictional company records. Each one plays itself.</p>
   <div class="engine-grid">
-    <a class="engine-card" href="../engines/workpaper.html"><b>Workpaper Build &amp; Carry-Down</b><span>Audit prep · tickmarks · lead schedule</span></a>
-    <a class="engine-card" href="../engines/investor.html"><b>JV Investor Reporting</b><span>GAAP statements · ownership roll-forward</span></a>
-    <a class="engine-card" href="../engines/close.html"><b>Month-End Close</b><span>Accruals · reconciliations · checklist</span></a>
-    <a class="engine-card" href="../engines/triangulate.html"><b>Triangulate</b><span>Independent checks · exception routing</span></a>
-    <a class="engine-card" href="../engines/expense.html"><b>Expense &amp; P-Card</b><span>GL coding · policy flags · approvals</span></a>
-    <a class="engine-card" href="../engines/rollforward.html"><b>Trial-Balance Roll-Forward</b><span>Account mapping · ERP-ready tie-out</span></a>
-    <a class="engine-card" href="../demo/asc606-hardware/"><b>Revenue Recognition · ASC 606</b><span>Contract allocation · deferred revenue</span></a>
-    <a class="engine-card" href="../engines/budget.html"><b>Budget vs Actual</b><span>FP&amp;A variance analysis · owner commentary</span></a>
-    <a class="engine-card" href="../engines/consol.html"><b>Multi-Entity Consolidation</b><span>FX translation · intercompany eliminations</span></a>
-    <a class="engine-card" href="../engines/lease.html"><b>Lease Accounting · ASC 842</b><span>Classification · ROU asset and liability</span></a>
-    <a class="engine-card" href="../engines/provision.html"><b>Income Tax Provision · ASC 740</b><span>Current and deferred · rate reconciliation</span></a>
-    <a class="engine-card" href="../engines/salestax.html"><b>Multi-State Sales Tax</b><span>Economic nexus · returns · collections</span></a>
-    <a class="engine-card" href="../engines/commissions.html"><b>Sales Commissions · ASC 340-40</b><span>Capitalize · amortize · roll-forward</span></a>
-    <a class="engine-card" href="../engines/stockcomp.html"><b>Stock Compensation · ASC 718</b><span>RSU expense · forfeitures</span></a>
-    <a class="engine-card" href="../engines/grants.html"><b>Grant &amp; Fund Accounting</b><span>Restricted funds · allowability</span></a>
-    <a class="engine-card" href="../engines/inventory.html"><b>Inventory &amp; Standard Costing</b><span>PPV · lower of cost and NRV</span></a>
-    <a class="engine-card" href="../engines/payroll941.html"><b>Form 941 · Payroll Tax</b><span>Wage base · liability · deposits</span></a>
-    <a class="engine-card" href="../engines/nssf.html"><b>Cambodia Payroll · ToS &amp; NSSF</b><span>Tax on Salary · NSSF contributions</span></a>
-    <a class="engine-card" href="../engines/qbotax.html"><b>Cambodia Tax Review · Live QuickBooks Online</b><span>Real QuickBooks file · VAT, WHT, ToS, prepayment</span></a>
-    <a class="engine-card" href="../demo/cambodia-tax-review/"><b>Cambodia Monthly Tax Review</b><span>VAT · withholding · GDT return pack</span></a>
+    <a class="engine-card" href="../engines/workpaper.html"><img class="ec-img" src="assets/cards/workpaper.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Workpaper Build &amp; Carry-Down</b><span>Audit prep · tickmarks · lead schedule</span></a>
+    <a class="engine-card" href="../engines/investor.html"><img class="ec-img" src="assets/cards/investor.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>JV Investor Reporting</b><span>GAAP statements · ownership roll-forward</span></a>
+    <a class="engine-card" href="../engines/close.html"><img class="ec-img" src="assets/cards/close.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Month-End Close</b><span>Accruals · reconciliations · checklist</span></a>
+    <a class="engine-card" href="../engines/triangulate.html"><img class="ec-img" src="assets/cards/triangulate.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Triangulate</b><span>Independent checks · exception routing</span></a>
+    <a class="engine-card" href="../engines/expense.html"><img class="ec-img" src="assets/cards/expense.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Expense &amp; P-Card</b><span>GL coding · policy flags · approvals</span></a>
+    <a class="engine-card" href="../engines/rollforward.html"><img class="ec-img" src="assets/cards/rollforward.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Trial-Balance Roll-Forward</b><span>Account mapping · ERP-ready tie-out</span></a>
+    <a class="engine-card" href="../demo/asc606-hardware/"><img class="ec-img" src="assets/cards/asc606.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Revenue Recognition · ASC 606</b><span>Contract allocation · deferred revenue</span></a>
+    <a class="engine-card" href="../engines/budget.html"><img class="ec-img" src="assets/cards/budget.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Budget vs Actual</b><span>FP&amp;A variance analysis · owner commentary</span></a>
+    <a class="engine-card" href="../engines/consol.html"><img class="ec-img" src="assets/cards/consol.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Multi-Entity Consolidation</b><span>FX translation · intercompany eliminations</span></a>
+    <a class="engine-card" href="../engines/lease.html"><img class="ec-img" src="assets/cards/lease.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Lease Accounting · ASC 842</b><span>Classification · ROU asset and liability</span></a>
+    <a class="engine-card" href="../engines/provision.html"><img class="ec-img" src="assets/cards/provision.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Income Tax Provision · ASC 740</b><span>Current and deferred · rate reconciliation</span></a>
+    <a class="engine-card" href="../engines/salestax.html"><img class="ec-img" src="assets/cards/salestax.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Multi-State Sales Tax</b><span>Economic nexus · returns · collections</span></a>
+    <a class="engine-card" href="../engines/commissions.html"><img class="ec-img" src="assets/cards/commissions.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Sales Commissions · ASC 340-40</b><span>Capitalize · amortize · roll-forward</span></a>
+    <a class="engine-card" href="../engines/stockcomp.html"><img class="ec-img" src="assets/cards/stockcomp.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Stock Compensation · ASC 718</b><span>RSU expense · forfeitures</span></a>
+    <a class="engine-card" href="../engines/grants.html"><img class="ec-img" src="assets/cards/grants.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Grant &amp; Fund Accounting</b><span>Restricted funds · allowability</span></a>
+    <a class="engine-card" href="../engines/inventory.html"><img class="ec-img" src="assets/cards/inventory.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Inventory &amp; Standard Costing</b><span>PPV · lower of cost and NRV</span></a>
+    <a class="engine-card" href="../engines/payroll941.html"><img class="ec-img" src="assets/cards/payroll941.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Form 941 · Payroll Tax</b><span>Wage base · liability · deposits</span></a>
+    <a class="engine-card" href="../engines/nssf.html"><img class="ec-img" src="assets/cards/nssf.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Cambodia Payroll · ToS &amp; NSSF</b><span>Tax on Salary · NSSF contributions</span></a>
+    <a class="engine-card" href="../engines/qbotax.html"><img class="ec-img" src="assets/cards/qbotax.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Cambodia Tax Review · Live QuickBooks Online</b><span>Real QuickBooks file · VAT, WHT, ToS, prepayment</span></a>
+    <a class="engine-card" href="../demo/cambodia-tax-review/"><img class="ec-img" src="assets/cards/cambodiatax.jpg" width="480" height="360" loading="lazy" decoding="async" alt=""><b>Cambodia Monthly Tax Review</b><span>VAT · withholding · GDT return pack</span></a>
   </div>
 </section>
 <script>

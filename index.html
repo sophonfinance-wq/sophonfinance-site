@@ -1017,6 +1017,14 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
 @media (max-width:640px){ .cg-head{ gap:10px; } .cg-head small{ font-size:10.5px; letter-spacing:.04em; text-wrap:balance; } .cg-go{ width:26px; height:26px; } } /* the role under each name stays on one line on iPhones */
 @media (max-width:374px){ .case-tag::before{ display:none; } }
 @media (min-width:1100px){ .creds .bt{ text-wrap:balance; } }
+/* Credentials: Higgsfield panel artwork behind the real logos and text (art carries no text or logos) */
+.team{ background:#f3faf8 center/cover no-repeat; }
+.team.bg-on{ background-image:url("assets/cred-bg-wide.jpg"); }
+.team::before{ display:none; }
+.team .cg{ background:rgba(255,255,255,.80); -webkit-backdrop-filter:blur(14px) saturate(1.15); backdrop-filter:blur(14px) saturate(1.15); border-color:rgba(255,255,255,.9); box-shadow:0 1px 0 #fff inset, 0 30px 60px -34px rgba(12,59,67,.55); }
+.team .creds li:not(.cg-link){ background:rgba(255,255,255,.72); }
+.team .cg-partners{ background:rgba(255,255,255,.85); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
+@media (max-width:820px){ .team.bg-on{ background-image:url("assets/cred-bg-tall.jpg"); background-position:center top; } }
 @media (min-width:1181px) and (max-width:1330px){ /* the three service tabs stay the same width on 1280-wide laptops */
   .tabs{ grid-template-columns:repeat(3,minmax(0,1fr)); }
   .tab{ gap:12px; padding-left:16px; padding-right:16px; }
@@ -1096,6 +1104,12 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
 .fjf-facts li::before{ content:""; position:absolute; left:0; top:.45em; width:12px; height:12px; border-radius:50%; background:#FFC20E; box-shadow:inset 0 0 0 3px #C8102E; }
 .fjf-note{ font-size:13px; color:var(--text-2); margin-top:10px; }
 .fjf-ig{ margin:0 0 18px; }
+.fjf-kiosk{ margin:4px auto 22px; width:min(360px,100%); }
+.fjf-kiosk-v{ position:relative; aspect-ratio:9/16; border-radius:28px; overflow:hidden; background:#111; box-shadow:0 24px 50px -28px rgba(12,59,67,.55), 0 0 0 1px rgba(15,39,48,.08); }
+.fjf-kiosk-v video{ display:block; width:100%; height:100%; object-fit:cover; }
+.fjf-snd{ position:absolute; left:50%; bottom:16px; transform:translateX(-50%); appearance:none; border:0; cursor:pointer; min-height:44px; padding:0 20px; border-radius:999px; background:rgba(255,255,255,.92); color:#0f2730; font:600 14px/1 var(--body); box-shadow:0 8px 20px -10px rgba(0,0,0,.5); white-space:nowrap; }
+.fjf-snd:focus-visible{ outline:3px solid #C8102E; outline-offset:3px; }
+.fjf-kiosk figcaption{ margin-top:8px; text-align:center; font-size:13px; color:var(--text-2); }
 .fjf-ig img, .fjf-ig-app, .fjf-ig-facts{ display:block; width:100%; height:auto; border-radius:22px; box-shadow:0 8px 30px rgba(15,39,48,.10); }
 .fjf-ig img{ max-width:820px; margin:0 auto; }
 .fjf-ig-app{ margin:6px 0 4px; }
@@ -1315,6 +1329,13 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
         <p class="mmx-lead">Our new HR &amp; career center in Phnom Penh, run by the F1 Finance team. Job seekers register free, with no fees upfront. We build their CV for free, help them practise for interviews, and connect them with established companies in Cambodia. Everything works in Khmer and English, on the phone or at our door. Opening soon: our Kandal branch, across the street from Techo International Airport, then our Phnom Penh office.</p>
         <div class="apps-cta"><a class="btn" href="/jobs/">Find a job · រកការងារ</a><a class="more" href="/jobs/">Hire staff through us</a></div>
       </div>
+      <figure class="fjf-kiosk">
+        <div class="fjf-kiosk-v">
+          <video id="fjfKiosk" muted autoplay loop playsinline webkit-playsinline preload="metadata" poster="jobs/hr-centre/m/film-20s.jpg" aria-label="Concept film: our walk-in job kiosk"><source src="jobs/hr-centre/m/film-20s-hero.mp4" type="video/mp4"></video>
+          <button type="button" class="fjf-snd" id="fjfKioskSnd" aria-pressed="false">Tap for sound</button>
+        </div>
+        <figcaption>Concept film: our walk-in job kiosk. Coming soon.</figcaption>
+      </figure>
       <div class="fjf-ig">
         <picture>
           <source media="(min-width:821px)" srcset="assets/fjf/ig-who-wide.jpg" width="1344" height="752">
@@ -1962,6 +1983,22 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
       if (!el.muted) all.forEach(function(o){ if (o !== el && !o.muted) { o.muted = true; } });
     });
   });
+
+  // Find Jobs Fast kiosk film: plays muted; the pill turns the sound on from the start
+  var kv = document.getElementById('fjfKiosk'), ks = document.getElementById('fjfKioskSnd');
+  if (kv && ks) {
+    all.push(kv);
+    if (reduced) { kv.removeAttribute('autoplay'); kv.pause(); }
+    ks.addEventListener('click', function(){
+      if (kv.muted) { all.forEach(function(o){ if (o !== kv) o.muted = true; }); kv.muted = false; kv.currentTime = 0; play(kv); ks.textContent = 'Mute'; ks.setAttribute('aria-pressed','true'); }
+      else { kv.muted = true; ks.textContent = 'Tap for sound'; ks.setAttribute('aria-pressed','false'); }
+    });
+    kv.addEventListener('volumechange', function(){ if (kv.muted) { ks.textContent = 'Tap for sound'; ks.setAttribute('aria-pressed','false'); } });
+  }
+
+  // Credentials artwork loads when the section comes near the screen
+  var teamS = document.getElementById('team');
+  if (teamS) { if ('IntersectionObserver' in window) { var tio = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { teamS.classList.add('bg-on'); tio.disconnect(); } }, { rootMargin:'600px 0px' }); tio.observe(teamS); } else teamS.classList.add('bg-on'); }
 
   // Mobile menu
   var burger = document.getElementById('burger'), nav = document.getElementById('nav');
