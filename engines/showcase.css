@@ -164,7 +164,7 @@ body.f1s-on .callout{font-size:16px}
 .fx-doc-btn{flex:none;font:600 15px/1 Jost,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid #cfd4ee;background:#fff;color:var(--ink);cursor:pointer}
 .fx-doc-btn:hover{background:#f1f3fd}
 .fx-doc.held .fx-doc-btn{background:linear-gradient(90deg,#0e9384,#0b8fb0);color:#fff;border:0}
-.fx-doc-body{max-height:min(52vh,420px);overflow-y:auto;overscroll-behavior:contain}
+.fx-doc-body{max-height:min(52vh,420px);overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y}
 .fx-doc-bar{height:4px;border-radius:2px;background:#eef0fb;margin-top:12px;overflow:hidden}
 .fx-doc-bar i{display:block;height:100%;background:#5fd0c3;transform-origin:0 50%}
 .fx-doc.held .fx-doc-bar i{background:#c9cde6}

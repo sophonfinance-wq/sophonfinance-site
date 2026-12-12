@@ -572,7 +572,10 @@
       '.ff-zoom-veil{position:fixed;inset:0;z-index:2147483000;background:rgba(14,22,34,.38);opacity:0;transition:opacity .35s;pointer-events:none}' +
       '.ff-zoom-veil.on{opacity:1}' +
       '.ff-zoom{position:fixed;z-index:2147483001;margin:0;transform-origin:0 0;transition:transform .55s cubic-bezier(.2,.9,.25,1),opacity .45s;background:#fff;box-shadow:0 40px 90px -30px rgba(10,20,40,.55);overflow:hidden}' +
-      '.ff-zoom .flight-sheet{overflow-y:auto!important;overscroll-behavior:contain;pointer-events:auto!important}' +
+      '.ff-zoom .flight-sheet{overflow:auto!important;overscroll-behavior:contain;pointer-events:auto!important;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}' +
+      '.ff-zoom .flight-page{right:auto!important;min-width:100%;width:max-content}' +
+      '.ff-zoom .flight-excel table{width:max-content!important;min-width:100%}' +
+      '.ff-zoom .flight-excel th,.ff-zoom .flight-excel td{max-width:none!important;text-overflow:clip!important}' +
       '.ff-zoom-ctl{position:fixed;z-index:2147483002;display:flex;align-items:center;gap:12px;opacity:0;transition:opacity .3s .3s}' +
       '.ff-zoom-ctl.on{opacity:1}' +
       '.ff-zoom-ctl button{font:600 15px/1 system-ui,"Segoe UI",sans-serif;padding:11px 18px;border-radius:999px;border:0;cursor:pointer;background:#fff;color:#0c3b43;box-shadow:0 6px 18px -8px rgba(0,0,0,.45)}' +
