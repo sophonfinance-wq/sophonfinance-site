@@ -104,20 +104,20 @@ M.provision = {
     const temp = [['Depreciation · tax over book', -42000000], ['Warranty reserve increase', 12400000], ['Stock compensation', 18000000], ['Deferred revenue', 9000000]];
     const P = sum(perm.map(x => x[1])), T = sum(temp.map(x => x[1])), taxable = pre + P + T;
     const curFed = Math.round(taxable * fed), curSt = Math.round(taxable * st), curFedNet = Math.round(taxable * st * fed), current = curFed + curSt - curFedNet;
-    const deferred = -Math.round(T * bl), total = current + deferred, etr = total / pre, paid = 100000000;
+    const deferred = -Math.round(T * bl), total = current + deferred, rateOf = amount => pre === 0 ? 'N/A' : pctf(amount / pre, 2), etr = rateOf(total), paid = 100000000;
     const rec = [['Federal statutory rate 21%', Math.round(pre * fed)], ['State tax, net of federal benefit', Math.round(pre * st * (1 - fed))], ...perm.map(x => [x[0], Math.round(x[1] * bl)])];
     const recTot = sum(rec.map(x => x[1])), roundAdj = total - recTot;
-    const rows = [...rec.map(x => [x[0], usd(x[1]), pctf(x[1] / pre, 2)]), ...(roundAdj ? [['Rounding', usd(roundAdj), pctf(roundAdj / pre, 2)]] : []), ['Total provision', usd(total), pctf(etr, 2)],
+    const rows = [...rec.map(x => [x[0], usd(x[1]), rateOf(x[1])]), ...(roundAdj ? [['Rounding', usd(roundAdj), rateOf(roundAdj)]] : []), ['Total provision', usd(total), etr],
       ['Current tax', usd(current), ''], ['Deferred tax (benefit)', usd(deferred), ''], ...temp.map(x => ['Deferred · ' + x[0], usd(-Math.round(x[1] * bl)), ''])];
     const checks = [check('Rate reconciliation = total provision', recTot + roundAdj, total), check('Current + deferred = (pretax + permanent items) × blended rate', near(total, Math.round((pre + P) * bl)), Math.round((pre + P) * bl)),
       check('Estimated payments cover the current tax', Math.max(0, current - paid), 0, current > paid ? 'Balance due of ' + usd(current - paid) + ' for the tax manager' : '', 'USD')];
-    const r = pack(['Total provision', 'Effective tax rate', 'Current tax still due'], [usd(total), pctf(etr, 2), usd(Math.max(0, current - paid))], ['Rate reconciliation item', 'Amount', 'Rate'], rows, checks,
+    const r = pack(['Total provision', 'Effective tax rate', 'Current tax still due'], [usd(total), etr, usd(Math.max(0, current - paid))], ['Rate reconciliation item', 'Amount', 'Rate'], rows, checks,
       'Year ending ' + v.period + '. Federal 21% and a blended state rate of ' + v.state + '%, state deductible for federal. Estimated payments of ' + usd(paid) + ' were made. The provision is prepared for review by the tax manager.');
     r.x = {steps: [
       [['Pretax book income', usd(pre)], ['Permanent differences', usd(P)], ['Temporary differences', usd(T)], ['Taxable income', usd(taxable), 'ok']],
       [['Federal 21%', usd(curFed)], ['State ' + v.state + '%', usd(curSt)], ['Federal benefit of state', '−' + usd(curFedNet)], ['Current tax', usd(current), 'ok']],
       [...temp.map(x => [x[0], usd(-Math.round(x[1] * bl))]), ['Deferred tax', usd(deferred), 'ok']],
-      [['Statutory rate', '21.00%'], ['Effective rate', pctf(etr, 2), 'ok'], ['Rate reconciliation ties', usd(total), 'ok'], ['Balance due', usd(Math.max(0, current - paid)), current > paid ? 'warn' : 'ok']]]};
+      [['Statutory rate', '21.00%'], ['Effective rate', etr, 'ok'], ['Rate reconciliation ties', usd(total), 'ok'], ['Balance due', usd(Math.max(0, current - paid)), current > paid ? 'warn' : 'ok']]]};
     return r;
   },
   eng: {machine: 'Tax Machine', company: 'Demo hardware company · tax year 2026', deliverable: 'dest-tax-changes', steps: [
@@ -218,11 +218,12 @@ M.stockcomp = {
     const G = [['RSU-101', 'A. Novak', 40000, 1850, '2024-03', null], ['RSU-114', 'B. Haddad', 24000, 2240, '2025-01', null], ['RSU-122', 'C. Park', 3000, 2600, '2025-12', '2026-10'],
       ['RSU-130', 'D. Moreno', 30000, 2975, '2026-02', null], ['RSU-138', 'E. Singh', 16000, 3120, '2026-07', null]];
     const el = ym => { const [y, m] = ym.split('-').map(Number); return (py - y) * 12 + pm - m + 1; };
-    const R = G.filter(g => el(g[4]) > 0).map(g => { const val = g[2] * g[3], mo = Math.max(0, Math.min(n, el(g[4]))), left = !!(g[5] && g[5] <= v.period), cum = Math.round(val * mo / n), prev = Math.round(val * Math.max(0, mo - 1) / n);
-      return {id: g[0], who: g[1], sh: g[2], fv: g[3], val, mo, left, cum: left ? 0 : cum, month: left ? -prev : cum - prev, rev: left ? prev : 0}; });
+    const R = G.filter(g => el(g[4]) > 0).map(g => { const val = g[2] * g[3], elapsed = el(g[4]), mo = Math.min(n, elapsed), left = !!(g[5] && g[5] <= v.period), forfeitedThisMonth = g[5] === v.period;
+      const cum = Math.round(val * mo / n), prev = Math.round(val * Math.min(n, elapsed - 1) / n), rev = forfeitedThisMonth ? prev : 0;
+      return {id: g[0], who: g[1], sh: g[2], fv: g[3], val, mo, left, forfeitedThisMonth, cum: left ? 0 : cum, month: left ? -rev : cum - prev, rev}; });
     const exp = sum(R.map(x => x.month)), gross = sum(R.filter(x => !x.left).map(x => x.month)), rev = sum(R.map(x => x.rev)), unrec = sum(R.filter(x => !x.left).map(x => x.val - x.cum));
     const rows = R.map(x => [x.id, x.who, x.sh.toLocaleString('en-US'), usd(x.fv), usd(x.val), x.left ? 'Left before the cliff' : x.mo + ' of ' + n, usd(x.cum), sd(usd, x.month)]);
-    const lv = R.filter(x => x.left);
+    const lv = R.filter(x => x.forfeitedThisMonth);
     const checks = [check('Month expense = gross expense less forfeitures', exp, gross - rev), check('No grant expensed above its value', R.filter(x => x.cum > x.val).length, 0, '', 'grants'),
       check('Forfeiture confirmed by HR', lv.length, 0, lv.length ? 'Reversal of ' + usd(rev) + ' waits for HR’s termination record' : '', 'grants')];
     const r = pack(['Net expense this month', 'Forfeiture reversal', 'Unrecognized compensation'], [usd(exp), usd(rev), usd(unrec)], ['Grant', 'Employee', 'Units', 'Grant-date fair value', 'Total value', 'Months of service', 'Cumulative expense', 'This month'], rows, checks,

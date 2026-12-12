@@ -550,8 +550,16 @@
 (function () {
   try {
     if (!/\/demo\/[^/]+\/(index\.html)?$/.test(location.pathname)) return;
-    fetch('data/manifest.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (m) {
-      Object.keys(m).forEach(function (k) { var v = m[k]; if (v && typeof v.f === 'string' && v.f.indexOf('img/') === 0) { var i = new Image(); i.decoding = 'async'; i.src = 'data/' + v.f; } });
+    var demo = /\/demo\/(tax-[^/]+|accounting(?:-[^/]+)?|audit(?:-[^/]+)?)\//.exec(location.pathname);
+    if (!demo) return;
+    var index = /^accounting/.test(demo[1]) ? 'routes.json' : 'manifest.json';
+    fetch('data/' + index).then(function (r) { return r.ok ? r.json() : {}; }).then(function (m) {
+      var docs = m.files || m;
+      Object.keys(docs).forEach(function (k) {
+        var v = docs[k], path = Array.isArray(v) ? v[0] : v && (v.f || v.file);
+        if (typeof path !== 'string' || !/^(?:img|i)\//.test(path)) return;
+        var i = new Image(); i.decoding = 'async'; i.src = 'data/' + path;
+      });
     }).catch(function () {});
   } catch (e) { /* never block the demo */ }
 })();
@@ -680,7 +688,7 @@
       '.ffsb .n{flex:none;color:#0c3b43;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}' +
       '.ffsb .c{height:30px;min-width:40px;padding:0 9px;border-radius:999px;background:rgba(12,59,67,.88);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);font:700 12px/1 system-ui,sans-serif}.ffsb .c.on{color:#5fd0c3;box-shadow:inset 0 0 0 1.5px #5fd0c3}' +
       '.ffsb .e{width:34px;height:34px;border-radius:50%;background:#fff;color:#0c3b43;box-shadow:0 0 0 1.5px rgba(12,59,67,.25),0 6px 16px -8px rgba(10,50,57,.7)}.ffsb .e svg{width:16px;height:16px}' +
-      '@media (max-width:420px){.ffsb{gap:6px;padding:7px 10px}.ffsb .n{display:none}.ffsb .t{margin:0 6px}}' +
+      '@media (max-width:420px){.ffsb{gap:6px;padding:7px 10px}.ffsb .n{font-size:11px}.ffsb .t{min-width:24px;margin:0 4px}}' +
       'html.ffsb-on .property-play-controls [data-action="playback-pause"],html.ffsb-on .property-play-controls [data-action="playback-play"],html.ffsb-on .property-play-controls [data-action="playback-next"],html.ffsb-on .property-play-controls [data-action="playback-skip"],html.ffsb-on .property-play-controls [data-action="playback-pace"]{display:none!important}' +
       'html.ffsb-on .dialog-backdrop{bottom:calc(var(--ffn-res,0px) + var(--ffsb-h,0px))!important}';
     document.head.appendChild(css);

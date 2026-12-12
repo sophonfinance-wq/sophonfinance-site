@@ -39,7 +39,7 @@ function reveal(parts) {
 // ---- the player ----
 // On a phone the player sits below the page copy: bring it on screen before the run starts.
 function startRun(go) {
-  if (innerWidth <= 700) { const fx = document.querySelector('.fx'); if (fx) scrollTo({top: fx.getBoundingClientRect().top + scrollY - 8, behavior: 'instant'}); }
+  if (!touched && innerWidth <= 700) { const fx = document.querySelector('.fx'); if (fx) scrollTo({top: fx.getBoundingClientRect().top + scrollY - 8, behavior: 'instant'}); }
   setTimeout(go, 250);
 }
 const ICO = (() => { const sv = d => '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
@@ -61,13 +61,13 @@ function player(mount, o) {
     '<div class="fx-body"><div class="fx-copy"><div class="fx-step"></div><h3 class="fx-h"></h3><p class="fx-p"></p><div class="fx-src"><small>Where this came from</small><ul></ul></div></div>' +
     '<div class="fx-scene"><svg viewBox="0 0 600 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="fx-route" d="' + route + '"/>' + pk(0) + pk(.7) + pk(1.4) + '</svg>' +
     '<img class="fx-a fx-from" alt=""><figure class="fx-dest"><img class="fx-a fx-to" alt=""><figcaption></figcaption></figure><div class="fx-stamp"></div></div>' +
-    '<aside class="fx-calc"><small>Recorded calculations</small><ul class="fx-lines"><li class="fx-empty">The figures appear here as they are worked out.</li></ul><div class="fx-foot">Fixed calculations on the demo files, exact to the cent. A person reviews.</div></aside><div class="fx-doc" aria-hidden="true"></div></div>' +
-    '<div class="fx-cc" aria-live="polite"><span></span></div>' +
+    '<aside class="fx-calc"><small>Recorded calculations</small><ul class="fx-lines"><li class="fx-empty">The figures appear here as they are worked out.</li></ul><div class="fx-foot">Fixed calculations on the demo files, exact to the cent. A person reviews.</div></aside><div class="fx-doc" aria-hidden="true" inert></div></div>' +
     '<div class="fx-sb" role="group" aria-label="Playback controls"><div class="fx-sb-track"><div class="fx-prog"><i></i></div>' + o.steps.map((_, i) => '<span class="fx-tick" style="left:' + (i / n0 * 100) + '%"></span>').join('') + '<span class="fx-tick fx-tick-end" style="left:100%"></span></div>' +
     '<nav class="fx-tabs" aria-label="Steps">' + o.steps.map((s, i) => '<span class="fx-tab"><i>' + (i + 1) + '</i><span>' + esc(s.tab) + '</span></span>').join('') + '</nav>' +
     '<div class="fx-ctl"><button type="button" data-a="pause" class="fx-ic fx-play" aria-label="Pause">' + ICO.pause + '</button><button type="button" data-a="replay" class="fx-ic fx-play" aria-label="Watch again" hidden>' + ICO.replay + '</button>' +
     '<button type="button" data-a="next" class="fx-ic" aria-label="Next step">' + ICO.next + '</button><button type="button" data-a="sound" class="fx-ic fx-snd" aria-label="Sound">' + ICO.vol + '<span>Tap for sound</span></button>' +
-    '<span class="fx-sp"></span><button type="button" data-a="slow" class="fx-chip" aria-label="Playback speed">1\u00D7</button><button type="button" data-a="skip" class="fx-end">' + ICO.skip + '<span>Skip to end</span></button></div></div>' +
+    '<span class="fx-sp"></span><button type="button" data-a="slow" class="fx-chip" aria-label="Playback speed">1\u00D7</button><button type="button" data-a="skip" class="fx-end" aria-label="Skip to end">' + ICO.skip + '<span>Skip to end</span></button></div></div>' +
+    '<div class="fx-cc" aria-live="polite"><span></span></div>' +
     '<footer class="fx-status"><span>Draft for review</span><span>Open items stay open</span><span>A person approves</span><span>Nothing is posted</span></footer>';
   mount.parentNode.insertBefore(el, mount);
   const q = s => el.querySelector(s), tabs = el.querySelectorAll('.fx-tab'), n = o.steps.length, lines = q('.fx-lines'), src = q('.fx-src ul'), svg = q('svg');
@@ -116,18 +116,18 @@ function player(mount, o) {
       if (done >= 1) { if (!(soundOn && speaking)) return; if (!paused) over += 100; if (over > 8000) return; } } }
   function showDoc(title, sub, rows) { const d = q('.fx-doc'); if (!title) return;
     docHeld = false; docGo = false;
-    d.innerHTML = '<header><i></i><div><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></div><button type="button" class="fx-doc-btn">❚❚ Pause to inspect</button></header><div class="fx-doc-body">' + rows.map(r => '<div class="r"><span>' + esc(r[0]) + '</span><em>' + esc(r[1]) + '</em></div>').join('') + '</div><div class="fx-doc-bar"><i></i></div>';
-    d.classList.remove('show', 'out', 'held'); void d.offsetWidth; d.classList.add('show'); }
+    d.innerHTML = '<header><i></i><div><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></div><button type="button" class="fx-doc-btn">❚❚ Pause to inspect</button></header><div class="fx-doc-body" tabindex="0">' + rows.map(r => '<div class="r"><span>' + esc(r[0]) + '</span><em>' + esc(r[1]) + '</em></div>').join('') + '</div><div class="fx-doc-bar"><i></i></div>';
+    d.classList.remove('show', 'out', 'held'); void d.offsetWidth; d.classList.add('show'); d.inert = false; d.setAttribute('aria-hidden', 'false'); }
   // the close-up can be paused (Pause, or by scrolling it) and sent on with Play when the viewer is ready
   let docHeld = false, docGo = false;
   const docHold = on => { const d = q('.fx-doc'), b = d.querySelector('.fx-doc-btn'); docHeld = on; d.classList.toggle('held', on); if (b) b.textContent = on ? 'Continue ▶' : '❚❚ Pause to inspect'; };
   q('.fx-doc').addEventListener('click', e => { if (!e.target.closest('.fx-doc-btn')) return; if (docHeld) { docHold(false); docGo = true; } else docHold(true); });
   ['wheel', 'touchmove'].forEach(ev => q('.fx-doc').addEventListener(ev, () => { if (!docHeld && !q('.fx-doc').classList.contains('out')) docHold(true); }, {passive: true}));
-  const docOut = () => { const d = q('.fx-doc'); docHold(false); if (d.classList.contains('show')) d.classList.add('out'); };
+  const docOut = () => { const d = q('.fx-doc'); docHold(false); if (d.classList.contains('show')) d.classList.add('out'); d.inert = true; d.setAttribute('aria-hidden', 'true'); };
   async function play(lineFn, finish) {
-    const my = ++token; hush(); caption(''); paused = false; skip = preSkip; preSkip = false; touched = false;
-    el.classList.remove('fin'); el.classList.add('go'); ['pause', 'next', 'slow', 'skip'].forEach(a => btn(a).hidden = false); btn('replay').hidden = true; setPause(false);
-    svg.unpauseAnimations && svg.unpauseAnimations();
+    const my = ++token; hush(); caption(''); paused = false; skip = preSkip; preSkip = false;
+    el.classList.remove('fin', 'fx-paused'); el.classList.add('go'); ['pause', 'next', 'slow', 'skip'].forEach(a => btn(a).hidden = false); btn('replay').hidden = true; setPause(false);
+    svg.unpauseAnimations && svg.unpauseAnimations(); docOut();
     lines.innerHTML = '<li class="fx-empty">The figures appear here as they are worked out.</li>'; src.innerHTML = '';
     follow(el, true);
     for (let i = 0; i < n; i++) {
@@ -147,13 +147,30 @@ function player(mount, o) {
     if (my !== token) return; cur = -1;
     const res = await finish();
     if (my !== token) return;
+    if (res) present(res, true); else idle();
+  }
+  function present(res, announce) {
     tabs.forEach(t => t.className = 'fx-tab ok'); q('.fx-count').textContent = 'Complete'; q('.fx-prog i').style.width = '100%'; setTimeout(syncTicks, 0);
     el.classList.remove('go'); el.classList.add('fin'); svg.pauseAnimations && svg.pauseAnimations();
     scene({from: o.deliverable || 'report-trial-balance', to: 'approval-stamp', cap: res.cap}, 'Complete', res.title, res.text);
     const st = q('.fx-stamp'); st.textContent = res.stamp; st.className = 'fx-stamp' + (res.warn ? ' warn' : '');
-    if (nr) { caption(nr.doneText); say(nr.done); }
-    lines.innerHTML = ''; res.lines.forEach((l, k) => setTimeout(() => addLine(l, true), k * 160));
+    if (nr && announce) { caption(nr.doneText); say(nr.done); }
+    lines.innerHTML = ''; res.lines.forEach(l => addLine(l, true));
     ['pause', 'next', 'slow', 'skip'].forEach(a => btn(a).hidden = true); q('.fx-doc').classList.remove('show'); btn('replay').hidden = false;
+  }
+  function idle() {
+    token++; cur = -1; hush(); caption(''); docOut();
+    svg.pauseAnimations && svg.pauseAnimations();
+    el.classList.remove('go', 'fin', 'fx-paused');
+    tabs.forEach((t, i) => t.className = 'fx-tab' + (i === 0 ? ' on' : ''));
+    q('.fx-count').textContent = 'Step 1 of ' + n;
+    q('.fx-prog i').style.width = '0%';
+    const s = o.steps[0]; scene(s, 'Step 1 · ' + s.tab, s.t, s.s);
+    q('.fx-doc').classList.remove('show');
+    lines.innerHTML = '<li class="fx-empty">The figures appear here as they are worked out.</li>';
+    src.innerHTML = '';
+    ['pause', 'next', 'slow', 'skip'].forEach(a => btn(a).hidden = true);
+    btn('replay').hidden = false; syncTicks();
   }
   btn('pause').addEventListener('click', () => { paused = !paused; setPause(paused); el.classList.toggle('fx-paused', paused); if (paused) au.pause(); else if (soundOn && cur >= 0 && au.src) { const p = au.play(); if (p && p.catch) p.catch(() => {}); } svg[paused ? 'pauseAnimations' : 'unpauseAnimations'] && svg[paused ? 'pauseAnimations' : 'unpauseAnimations'](); });
   btn('next').addEventListener('click', () => { hush(); next = true; paused = false; el.classList.remove('fx-paused'); setPause(false); });
@@ -163,7 +180,7 @@ function player(mount, o) {
   btn('sound').addEventListener('click', () => { if (blocked) { blocked = false; soundOn = true; } else soundOn = !soundOn; try { localStorage.setItem('f1Sound', soundOn ? 'on' : 'off'); } catch (e) {} paintSnd();
     if (!soundOn) { hush(); return; } preload(); const f = lastFile(); if (f) say(f); });
   paintSnd(); if (soundOn && nr) preload();
-  return {el, play, onReplay: f => btn('replay').addEventListener('click', f), stop: () => { token++; hush(); }};
+  return {el, play, idle, refresh: res => res ? present(res, false) : idle(), onReplay: f => btn('replay').addEventListener('click', f)};
 }
 
 /* ---------- engines/*.html ---------- */
@@ -264,18 +281,30 @@ if (slug && ENG[slug] && document.getElementById('run') && typeof window.F1_CALC
     if (c.unit === 'mismatches') return short(c.label) + ': sources disagree';
     if (/^Mapping review/.test(c.label)) return c.left + ' account' + (c.left === 1 ? ' needs' : 's need') + ' mapping approval';
     return first && first.length <= 60 ? first : short(c.label) + ': ' + c.left + ' ' + c.unit; };
-  async function finish() {
-    window.F1_STEP_MS = 0; internal = true;
-    const done = new Promise(r => document.addEventListener('f1:done', r, {once: true}));
-    run.click(); internal = false; await done; window.F1_STEP_MS = 350;
+  function summary(data) {
+    if (!data) return null;
     const failed = data.checks.filter(c => !c.pass);
-    reveal({stats: [...document.querySelectorAll('#stats strong')], blocks: [document.querySelector('#result .table-wrap')], rows: [...document.querySelectorAll('#rows tr')], ties: [...document.querySelectorAll('#ties .tie')]});
     return {title: failed.length ? 'Ready for a Person to Review' : 'Every Check Ties Out',
       text: failed.length ? 'Routed to the reviewer: ' + failed.map(why).join('; ') + '. Nothing is approved or posted.' : 'All tie-out checks passed. The package is ready for review.',
       cap: failed.length ? 'Awaiting approval' : 'Ready for review', stamp: failed.length ? 'Needs reviewer approval' : 'Ready for review', warn: !!failed.length,
       lines: data.labels.map((l, k) => [l, data.stats[k]])};
   }
-  const go = () => { data = window.F1_CALC(); if (!data) { internal = true; run.click(); internal = false; return; }
+  function finish() {
+    const current = window.F1_RENDER();
+    if (current) reveal({stats: [...document.querySelectorAll('#stats strong')], blocks: [document.querySelector('#result .table-wrap')], rows: [...document.querySelectorAll('#rows tr')], ties: [...document.querySelectorAll('#ties .tie')]});
+    return summary(current);
+  }
+  let editedResult = false;
+  function syncResult() {
+    if (!p.el.classList.contains('fin') && !editedResult) return;
+    const current = window.F1_CALC();
+    editedResult = !current;
+    p.refresh(summary(current));
+  }
+  $('inputs').addEventListener('input', syncResult);
+  $('inputs').addEventListener('change', syncResult);
+  $('reset').addEventListener('click', () => { editedResult = false; p.idle(); });
+  const go = () => { editedResult = false; data = window.F1_CALC(); if (!data) { internal = true; run.click(); internal = false; return; }
     $('result').hidden = true; $('download').disabled = true; p.play(lineFn, finish); };
   document.addEventListener('click', e => { if (!internal && e.target.closest && e.target.closest('#run')) { e.preventDefault(); e.stopImmediatePropagation(); go(); } }, true);
   p.onReplay(go);
@@ -307,16 +336,29 @@ if (document.getElementById('allocationRows') && document.getElementById('run'))
       inv.slice(0, 5).map(r => [r[0], r[2]]),
       [['Remaining contract liability', outs[2].textContent], ['Journal entries', 'Proposed · needs approval', 'warn']]];
   }
-  async function finish() {
-    run.click();
+  function summary() {
     const finalLines = [...document.querySelectorAll('.stat')].slice(0, 4).map(s => [s.querySelector('label').textContent.replace('*', ''), s.querySelector('strong').textContent]);
+    return {title: 'Ready for a Person to Review', text: 'The allocation foots to the contract price. Proposed entries wait for the accounting owner to approve.', cap: 'Awaiting approval', stamp: 'Proposed · needs approval', warn: false, lines: finalLines};
+  }
+  function finish() {
+    run.click();
     hideEls().forEach(n => n.classList.remove('f1s-wait'));
     reveal({stats: outs, blocks: [...view.querySelectorAll('.table-wrap')], rows: [...document.querySelectorAll('#allocationRows tr, #inventoryRows tr')]});
-    return {title: 'Ready for a Person to Review', text: 'The allocation foots to the contract price. Proposed entries wait for the accounting owner to approve.', cap: 'Awaiting approval', stamp: 'Proposed · needs approval', warn: false, lines: finalLines};
+    return summary();
   }
   const go = () => { snapshotLines(); hideEls().forEach(n => n.classList.add('f1s-wait')); p.play(i => L[i], finish); };
   p.onReplay(go);
-  document.querySelectorAll('#view-workflow input').forEach(i => i.addEventListener('input', () => { p.stop(); hideEls().forEach(n => n.classList.remove('f1s-wait')); }));
+  function editResult() {
+    if (p.el.classList.contains('go')) p.idle();
+    run.click();
+    hideEls().forEach(n => n.classList.remove('f1s-wait'));
+    p.refresh(summary());
+  }
+  view.addEventListener('input', editResult);
+  $('reset').addEventListener('click', editResult);
+  run.addEventListener('click', () => {
+    if (p.el.classList.contains('fin')) p.refresh(summary());
+  });
   startRun(go);
 }
 })();
