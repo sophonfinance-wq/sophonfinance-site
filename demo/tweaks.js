@@ -550,6 +550,8 @@
 (function () {
   try {
     if (!/\/demo\/[^/]+\/(index\.html)?$/.test(location.pathname)) return;
+    // only the tax and audit recordings ship data/manifest.json (accounting uses routes.json; systems has none)
+    if (/\/demo\/(systems|accounting[^/]*)\//.test(location.pathname)) return;
     fetch('data/manifest.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (m) {
       Object.keys(m).forEach(function (k) { var v = m[k]; if (v && typeof v.f === 'string' && v.f.indexOf('img/') === 0) { var i = new Image(); i.decoding = 'async'; i.src = 'data/' + v.f; } });
     }).catch(function () {});
@@ -711,7 +713,7 @@
       document.documentElement.style.setProperty('--ffsb-h', (bar.offsetHeight + 16) + 'px');
       var pb = act('playback-pause') || act('playback-play'); var paused = /^(Resume|Play|Continue)/i.test((pb.textContent || '').trim());
       var p = bar.querySelector('.p'); if (p.getAttribute('data-s') !== String(paused)) { p.setAttribute('data-s', String(paused)); p.innerHTML = paused ? I.play : I.pause; p.setAttribute('aria-label', paused ? 'Resume' : 'Pause'); }
-      var pace = act('playback-pace'), slow = pace && /normal|faster/i.test(pace.textContent || ''); var c = bar.querySelector('.c'); c.textContent = slow ? '0.6\u00D7' : '1\u00D7'; c.classList.toggle('on', !!slow);
+      var pace = act('playback-pace'), slow = pace && /normal|faster|quicker/i.test(pace.textContent || ''); var c = bar.querySelector('.c'); c.textContent = slow ? '0.6\u00D7' : '1\u00D7'; c.classList.toggle('on', !!slow);
       var st = q('.property-status'), m = st && /Step (\d+) of (\d+)/.exec(st.textContent || '');
       var pct = m ? Math.min(100, (+m[1] / +m[2]) * 100) : (/complete|done|ready/i.test(st ? st.textContent : '') ? 100 : 0);
       bar.querySelector('.t i').style.width = pct + '%'; bar.querySelector('.t b').style.left = pct + '%';
