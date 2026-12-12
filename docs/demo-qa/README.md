@@ -23,10 +23,9 @@ Amounts below are USD unless marked KHR. Calculations use the source records in 
 ## Remaining limitations
 
 - Expense has no `engines/narration/expense/1-4.mp3` and no narration configuration. Its sound button is hidden. Matching voice assets were unavailable; no substitute voice was introduced.
-- The lease's finance classification, operating narration and requested ROU figure conflict as explained above. A clarification was requested; the supplied expected default figures remain unchanged.
-- Cambodia Monthly Tax Review is a separate manual walkthrough with CSV source downloads and an HTML reviewer report. It has no shared autoplay player, narration, zoom player or XLSX report. It also explicitly mentions QuickBooks in its explanatory text. Existing wording was preserved under the instruction not to change wording/branding.
-- `engines/intercompany.html` is a legacy redirect to a GitHub code repository, not an interactive engine. It is not linked from a hub engine card; `consol.html` is the working consolidation demo.
-- Hub workbook fixture validation is distinct from clicking every native download link. The existing apps have different native export formats and labels; a universal “Download Excel report” button was not added to compiled apps. Source/report workbook ZIPs were validated where supplied. This criterion is not fully verified for every hub subject.
+- The lease's [finance classification](../../engines/demo-more.js#L70) and [narration](../../engines/demo-more.js#L90), operating narration and requested ROU figure conflict as explained above. A clarification was requested; the supplied expected default figures remain unchanged.
+- [Cambodia Monthly Tax Review](../../demo/cambodia-tax-review/index.html#L3) is a separate manual walkthrough with CSV source downloads and an HTML reviewer report. It has no shared autoplay player, narration, zoom player or XLSX report. It also explicitly mentions QuickBooks in its explanatory text. Existing wording was preserved under the instruction not to change wording/branding.
+- [engines/intercompany.html:2](../../engines/intercompany.html#L2) is a legacy redirect to a GitHub code repository, not an interactive engine. It is not linked from a hub engine card; `consol.html` is the working consolidation demo.
 - Content/fixture checks found no prohibited brands in the compiled hub apps. No real likeness was identified in inspected player art. Physical Safari and audible speaker quality were not tested.
 
 ## Phone screenshots
@@ -60,7 +59,7 @@ Every HTML consumer of changed shared JS/CSS uses `?v=20261212-qa2`; the dynamic
 
 ## Per-demo matrix
 
-Desktop = 1280×800; phone = 390×844. “UI ✓” means load/autoplay, progress, navigation, completion and viewport checks passed across the initial run plus targeted retests. Sound and export coverage are separate columns. “Fixture ✓” means a native supplied XLSX opens as a valid workbook; it does **not** certify every download button. Scroll means both axes are enabled and move when the document exceeds the container; a fitting PDF needs no scrollbar. “Suite” refers to repository reconciliation/consistency coverage, not an independent hand audit of every hub figure.
+Desktop = 1280×800; phone = 390×844. “UI ✓” means load/autoplay, progress, navigation, completion and viewport checks passed across the initial run plus targeted retests. Sound and export coverage are separate columns. “Download/open ✓” means the report was downloaded in both requested viewports and opened with an XLSX reader. Hub reports are under “Review Figures & Evidence” → “Download Excel Workpapers”; some views also offer “Open Calculation Worksheet”. Scroll means both axes are enabled and move when the document exceeds the container; a fitting PDF needs no scrollbar. “Suite” refers to repository reconciliation/consistency coverage, not an independent hand audit of every hub figure.
 
 | demo | desktop | phone | sound | close-up scroll | Excel | numbers verified | issues found |
 |---|---|---|---|---|---|---|---|
@@ -82,45 +81,45 @@ Desktop = 1280×800; phone = 390×844. “UI ✓” means load/autoplay, progres
 | inventory | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Hand + regression ✓ | Progress, captions, close-up width fixed |
 | nssf | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Hand + regression ✓ | Progress, captions, close-up width fixed |
 | asc606-hardware | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Hand ✓ | Progress, captions, close-up width fixed; Excel added |
-| hub/tax-941 | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/tax-excise | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/tax-ui | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/tax-seattle | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/tax-pfml | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/tax-lni | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/tax-940 | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/tax-w2 | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/tax-1099 | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/tax-1120 | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/tax-1040 | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/tax-notice | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/tax-estimates | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/accounting | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
-| hub/accounting-bankrec | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
-| hub/accounting-close | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
-| hub/accounting-payrun | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
-| hub/accounting-reporting | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
-| hub/accounting-ar | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
-| hub/accounting-payroll | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
-| hub/accounting-fixedassets | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
-| hub/accounting-wip | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
-| hub/accounting-cards | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
-| hub/accounting-cashflow | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed; loaded-suite timeout passed isolated retest |
-| hub/accounting-budget | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
-| hub/accounting-billing | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
-| hub/audit | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/audit-cash | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/audit-review | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/audit-covenant | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/audit-assets | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/audit-wip | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/audit-ar | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/audit-liabilities | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/audit-payroll | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/audit-controls | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/audit-journals | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/audit-subsequent | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
-| hub/audit-access | UI ✓ | UI ✓ | Playback ✓ | ✓ | Fixture ✓; link coverage partial | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/tax-941 | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/tax-excise | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/tax-ui | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/tax-seattle | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/tax-pfml | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/tax-lni | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/tax-940 | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/tax-w2 | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/tax-1099 | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/tax-1120 | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/tax-1040 | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/tax-notice | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/tax-estimates | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/accounting | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
+| hub/accounting-bankrec | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
+| hub/accounting-close | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
+| hub/accounting-payrun | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
+| hub/accounting-reporting | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
+| hub/accounting-ar | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
+| hub/accounting-payroll | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
+| hub/accounting-fixedassets | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
+| hub/accounting-wip | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
+| hub/accounting-cards | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
+| hub/accounting-cashflow | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed; loaded-suite timeout passed isolated retest |
+| hub/accounting-budget | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
+| hub/accounting-billing | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed; player adapter/manifest fixed |
+| hub/audit | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/audit-cash | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/audit-review | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/audit-covenant | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/audit-assets | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/audit-wip | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/audit-ar | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/audit-liabilities | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/audit-payroll | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/audit-controls | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/audit-journals | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/audit-subsequent | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
+| hub/audit-access | UI ✓ | UI ✓ | Playback ✓ | ✓ | Download/open ✓ | Suite | Viewport, sound unlock, ticks, notice fixed |
 | cambodia-tax-review | Loads; manual | Loads; manual | Absent | No player close-up | CSV/HTML only | Separate fixture checks not recomputed | Shared-player/export criteria unmet; QuickBooks references retained |
 | engines/intercompany | GitHub redirect | GitHub redirect | N/A | N/A | N/A | N/A | Legacy redirect, not a playable engine |
 
@@ -133,7 +132,7 @@ Desktop = 1280×800; phone = 390×844. “UI ✓” means load/autoplay, progres
 - Hub: **78** viewport runs, with targeted retests for the desktop fit change, yielded zero page errors, zero HTTP failures, and no horizontal page overflow. Both scroll axes moved on oversized sheets.
 - Existing full playback suite: all **78** cases executed. Six initial desktop cases had pre-fix manifest errors; all six passed retest. Cashflow phone hit a loaded-run completion timeout and passed its isolated retest. These were not reported as a clean initial suite.
 - Autoplay-block simulation for Tax 941 and bank reconciliation in both sizes: first speaker tap preserved narration on, cleared blocked state, and advanced the voice. Native and alternate player speed labels switched to 0.6×; the alternate player's clock advanced about 0.6 seconds per real second.
-- **235** XLSX source/report fixtures across all **39** hub subjects passed ZIP/workbook validation. Native link-by-link download coverage remains incomplete as noted above.
+- **235** XLSX source/report fixtures across all **39** hub subjects passed ZIP/workbook validation. All **78 native hub report downloads** (39 subjects × two sizes) succeeded through the evidence/worksheet views, including targeted timing retests. The 36 engine and 39 distinct native hub workbooks (**75 distinct files**, 114 download events) all opened with independent `openpyxl` 3.1.5; engine reports also opened with ExcelJS.
 - Home intro: the isolated phone run observed approximately **3.13 seconds** from visible to hidden; same-session reload hides it (`display:none`). Physical-device timing is not asserted.
 
 The raw run logs and downloaded workbooks are retained in `/workspace/artifacts` in the task environment.
