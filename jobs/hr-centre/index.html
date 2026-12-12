@@ -234,7 +234,6 @@ footer .fine{color:var(--mut);font-size:16px;max-width:720px}
       <div class="views" role="group" aria-label="Camera views">
         <button type="button" id="v-out" aria-pressed="true">Outside</button>
         <button type="button" id="v-front" aria-pressed="false">Front</button>
-        <button type="button" id="v-in" aria-pressed="false">Inside</button>
       </div>
     </div>
     <div>
@@ -328,8 +327,7 @@ footer .fine{color:var(--mut);font-size:16px;max-width:720px}
   const narrow = mv.parentElement.clientWidth < 600;
   const views = {
     "v-out": [narrow ? "25deg 78deg 11m" : "25deg 78deg 7.5m", "0m 1.5m 0m"],
-    "v-front": [narrow ? "0deg 85deg 10m" : "0deg 85deg 6.5m", "0m 1.6m 0m"],
-    "v-in": ["0deg 88deg 0.9m", "0m 1.45m 0.2m"]
+    "v-front": [narrow ? "0deg 85deg 10m" : "0deg 85deg 6.5m", "0m 1.6m 0m"]
   };
   mv.cameraOrbit = views["v-out"][0];
   for (const id in views) {
