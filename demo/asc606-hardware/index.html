@@ -20,7 +20,7 @@
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.fields,.two,.controls,.stat-grid{grid-template-columns:minmax(0,1fr)}.card-head,.section-title{flex-wrap:wrap}.table-wrap{overflow:visible}table{white-space:normal;table-layout:fixed;font-size:12px}td,th{overflow-wrap:anywhere;padding:8px 4px}.brand{font-size:12px}.top-in{gap:12px}.ledger{white-space:pre-wrap;overflow-wrap:anywhere}.bar button{white-space:normal}}
 @media(max-width:560px){table,tbody,tr,td{display:block;width:100%}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tr{border:1px solid #dce9e7;border-radius:10px;margin-bottom:9px;padding:7px}td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;text-align:left!important;font-size:13px;padding:8px}td:before{font-weight:700;color:#62777b;font-size:12px}#allocationRows td:nth-child(1):before{content:"Performance obligation"}#allocationRows td:nth-child(2):before{content:"Pattern"}#allocationRows td:nth-child(3):before{content:"Allocated"}#allocationRows td:nth-child(4):before{content:"Recognized"}#allocationRows td:nth-child(5):before{content:"Remaining"}#inventoryRows td:nth-child(1):before{content:"Movement"}#inventoryRows td:nth-child(2):before{content:"Units"}#inventoryRows td:nth-child(3):before{content:"Value"}.table-wrap{border:0}}
-</style><link rel="stylesheet" href="/engines/showcase.css?v=20261212-sb4">
+</style><link rel="stylesheet" href="/engines/showcase.css?v=20261212-qa1">
 </head>
 <body>
 <header class="top"><div class="top-in"><div class="brand"><span class="mark">F1</span><span>F1 Finance · Accounting Machine</span></div><a href="../../index.html#services">← Back to F1 Finance</a></div></header>
@@ -54,7 +54,7 @@
           <div class="stat"><label>Remaining contract liability*</label><strong id="outLiability">—</strong></div>
           <div class="stat"><label>Ending finished goods</label><strong id="outEnding">—</strong></div>
         </div>
-        <div class="section-title"><h3>Relative SSP allocation &amp; recognition</h3><span class="pill">ASC 606 five-step illustration</span></div>
+        <div class="section-title"><h3>Relative SSP allocation &amp; recognition</h3><button class="secondary" id="download-report" type="button">Download Excel report</button><span class="pill">ASC 606 five-step illustration</span></div>
         <div class="table-wrap"><table><thead><tr><th>Performance obligation</th><th>Pattern</th><th class="num">Allocated</th><th class="num">Recognized</th><th class="num">Remaining</th></tr></thead><tbody id="allocationRows"></tbody></table></div>
         <div class="section-title"><h3>Hardware cost roll-forward</h3><span class="pill">Finished goods only</span></div>
         <div class="table-wrap"><table><thead><tr><th>Movement</th><th class="num">Units</th><th class="num">Value</th></tr></thead><tbody id="inventoryRows"></tbody></table></div>
@@ -134,10 +134,26 @@
   document.getElementById('reset').addEventListener('click',function(){fields.forEach(function(id){document.getElementById(id).value=defaults[id];});document.getElementById('acceptance').checked=true;calculate();});
   document.getElementById('acceptance').addEventListener('change',calculate);
   fields.forEach(function(id){document.getElementById(id).addEventListener('change',calculate);});
+  var download=document.getElementById('download-report');
+  download.addEventListener('click',async function(){
+    download.disabled=true;
+    try{
+      calculate();
+      var cells=function(id){return Array.from(document.querySelectorAll('#'+id+' tr')).map(function(row){return Array.from(row.cells).map(function(cell){return cell.textContent.trim();});});};
+      var cards=Array.from(document.querySelectorAll('#view-workflow .stat')).map(function(card){return [card.querySelector('label').textContent,'','',card.querySelector('strong').textContent,'',''];});
+      var allocations=cells('allocationRows').map(function(row){return row.concat('');});
+      var inventory=cells('inventoryRows').map(function(row){return [row[0],'Finished goods','','',row[2],row[1]];});
+      var inputs=fields.map(function(id){return [document.querySelector('label[for="'+id+'"]').textContent,document.getElementById(id).value];});
+      inputs.push(['Customer acceptance',document.getElementById('acceptance').checked?'Yes':'No']);
+      await window.F1_XLSX({title:'ASC 606 + Hardware Cost Machine',eyebrow:'Contract revenue and finished goods',period:'C-1042',inputs:inputs,data:{labels:cards.slice(0,3).map(function(row){return row[0];}),stats:cards.slice(0,3).map(function(row){return row[3];}),cols:['Schedule or line','Pattern','Allocated','Recognized or summary','Remaining or inventory value','Units'],rows:cards.concat(allocations,inventory),checks:[],note:document.getElementById('runStatus').textContent+'\n\n'+document.getElementById('journal').textContent}});
+    }catch(err){download.textContent='Retry Excel report';}
+    finally{download.disabled=false;}
+  });
   calculate();
 })();
 </script>
 <footer class="sophon-contact-footer"><div class="footer-in"><div class="contact"><strong>Sophonnarith Hang</strong><p>Founder, F1 Finance · AI Engineer</p><p><a href="mailto:contact@sophonfinance.com">contact@sophonfinance.com</a></p><p>Rainier Square, 4th &amp; Union · Seattle, Washington</p></div><a class="qr" href="https://sophonfinance.com/demo/" aria-label="Open Sophon Finance demo hub"><img src="/assets/demo_hub_qr.png" alt="QR code linking to the Sophon Finance demo hub"><span>Scan for the<br>demo hub</span></a></div><div class="copyright">Sophon Finance Systems LLC © 2026 — All Rights Reserved</div></footer>
-<script src="/engines/showcase.js?v=20261212-m1"></script>
+<script src="/engines/report.js?v=20261211-fx16"></script>
+<script src="/engines/showcase.js?v=20261212-qa1"></script>
 </body>
 </html>
