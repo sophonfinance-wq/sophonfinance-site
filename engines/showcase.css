@@ -236,3 +236,6 @@ body.f1s-on .callout{font-size:16px}
 .fx-sb .fx-snd.blk{height:34px;padding:0 12px 0 9px;font-size:12.5px!important}
 @media (max-width:640px){.fx-sb{padding:7px 10px;padding-bottom:calc(7px + env(safe-area-inset-bottom));gap:6px}.fx-sb .fx-ic{width:34px;height:34px}.fx-sb .fx-play{width:40px;height:40px}.fx-sb-track{margin:0 6px}}
 .fx-sb{margin:0 10px 10px;border-radius:18px;bottom:10px;box-shadow:0 14px 30px -14px rgba(10,50,57,.55)}
+
+/* semi-transparent player (Dec 12) */
+.fx-sb{background:linear-gradient(180deg,rgba(15,70,80,.62),rgba(10,50,57,.62));-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.14)}
