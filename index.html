@@ -1095,6 +1095,15 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
 .fjf-facts li{ padding-left:22px; position:relative; }
 .fjf-facts li::before{ content:""; position:absolute; left:0; top:.45em; width:12px; height:12px; border-radius:50%; background:#FFC20E; box-shadow:inset 0 0 0 3px #C8102E; }
 .fjf-note{ font-size:13px; color:var(--text-2); margin-top:10px; }
+.fjf-ig{ margin:0 0 18px; }
+.fjf-ig img, .fjf-ig-app, .fjf-ig-facts{ display:block; width:100%; height:auto; border-radius:22px; box-shadow:0 8px 30px rgba(15,39,48,.10); }
+.fjf-ig img{ max-width:820px; margin:0 auto; }
+.fjf-ig-app{ margin:6px 0 4px; }
+.fjf-ig-facts{ margin:12px 0 0; }
+.fjf-vid{ display:block; width:100%; height:auto; object-fit:cover; background:#e9eeee; }
+.fjf-front.fjf-vid{ aspect-ratio:900/1612; }
+.fjf-shots video.fjf-vid{ aspect-ratio:3/2; border-radius:12px; border:1px solid var(--line); }
+@media (max-width:820px){ .fjf-ig img{ max-width:520px; } }
 .fjf-who{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0 0 18px; }
 .fjf-who-c{ background:#fff; border:1px solid var(--line); border-left:6px solid #C8102E; border-radius:14px; padding:16px 18px; }
 .fjf-who-c h3{ margin:4px 0 6px; } .fjf-who-c p{ margin:0; color:var(--text-2); }
@@ -1306,23 +1315,30 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
         <p class="mmx-lead">Our new HR &amp; career center in Phnom Penh, run by the F1 Finance team. Job seekers register free, with no fees upfront. We build their CV for free, help them practise for interviews, and connect them with established companies in Cambodia. Everything works in Khmer and English, on the phone or at our door. Opening soon: our Kandal branch, across the street from Techo International Airport, then our Phnom Penh office.</p>
         <div class="apps-cta"><a class="btn" href="/jobs/">Find a job · រកការងារ</a><a class="more" href="/jobs/">Hire staff through us</a></div>
       </div>
-      <div class="fjf-who">
+      <div class="fjf-ig">
+        <picture>
+          <source media="(min-width:821px)" srcset="assets/fjf/ig-who-wide.jpg" width="1344" height="752">
+          <img src="assets/fjf/ig-who.jpg" width="896" height="1120" loading="lazy" alt="Who we help. Job seekers: Free to register. No fees upfront. Sign up in 2 minutes on the phone, no CV needed. New graduates: A free CV for everyone. A professional CV, plus help practising for your interview. Professionals: Your next career move. Confidential help moving up to a better role. Campaign coming soon.">
+        </picture>
+        <div class="sr">
         <div class="fjf-who-c"><p class="mmx-n">Job seekers</p><h3>Free to register.</h3><p>No fees upfront. Sign up in 2 minutes on the phone, no CV needed.</p></div>
         <div class="fjf-who-c"><p class="mmx-n">New graduates</p><h3>A free CV for everyone.</h3><p>A professional CV, plus help practising for your interview.</p></div>
         <div class="fjf-who-c"><p class="mmx-n">Professionals</p><h3>Your next career move.</h3><p>Confidential help moving up to a better role. Campaign coming soon.</p></div>
       </div>
+      </div>
       <div class="fjf-ads">
         <figure><video controls playsinline preload="none" poster="videos/fjf/fjf-ad-jobseekers.jpg" src="videos/fjf/fjf-ad-jobseekers.mp4"></video><figcaption>Campaign: job seekers (15 s)</figcaption></figure>
         <figure><video controls playsinline preload="none" poster="videos/fjf/fjf-ad-graduates.jpg" src="videos/fjf/fjf-ad-graduates.mp4"></video><figcaption>Campaign: new graduates (16 s)</figcaption></figure>
-        <div class="fjf-app"><p class="mmx-n">Live now</p><h3>The Find Jobs Fast app.</h3><p>Khmer-first and built for cheap phones: tap your job type, get a CV card made for you, then apply in one tap. Employers post jobs, and we screen candidates.</p><a class="btn" href="/jobs/">Open the app</a><p class="fjf-note">Ads are dramatizations. No job or timing is guaranteed.</p></div>
+        <div class="fjf-app"><p class="mmx-n">Live now</p><h3>The Find Jobs Fast app.</h3><img class="fjf-ig-app" src="assets/fjf/ig-app.jpg" width="896" height="1120" loading="lazy" alt=""><p class="sr">Khmer-first and built for cheap phones: tap your job type, get a CV card made for you, then apply in one tap. Employers post jobs, and we screen candidates.</p><a class="btn" href="/jobs/">Open the app</a><p class="fjf-note">Ads are dramatizations. No job or timing is guaranteed.</p></div>
       </div>
       <img class="fjf-hero" src="assets/fjf/fjf-street.jpg" alt="Design render of the Find Jobs Fast shophouse on a Phnom Penh street, between the F1 Finance and F1 Finance Tax Machine offices" width="1600" height="678" loading="lazy">
       <div class="fjf-grid">
         <article class="mmx-card">
           <p class="mmx-n">01 &middot; The shophouse</p>
           <h3>A front door job seekers can find.</h3>
-          <img class="fjf-front" src="assets/fjf/fjf-front.jpg" alt="Design render of the Find Jobs Fast shophouse front with the new sign, coffee corner and walk-in entrance" width="900" height="1612" loading="lazy">
-          <ul class="fjf-facts">
+          <video class="fjf-front fjf-vid auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/fjf/fjf-front.jpg" width="900" height="1612" aria-label="Design render of the Find Jobs Fast shophouse front with the new sign, coffee corner and walk-in entrance"><source src="videos/fjf/fjf-front-loop.mp4" type="video/mp4"></video>
+          <img class="fjf-ig-facts" src="assets/fjf/ig-facts.jpg" width="800" height="800" loading="lazy" alt="">
+          <ul class="sr">
             <li>Free CV, applications and interview practice</li>
             <li>Employers get screened candidates fast</li>
             <li>Khmer and English, walk-ins welcome</li>
@@ -1332,7 +1348,7 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
           <p class="mmx-n">02 &middot; Inside</p>
           <h3>Built for real interviews.</h3>
           <div class="fjf-shots">
-            <figure class="fjf-wide"><img loading="lazy" src="assets/fjf/fjf-ground.jpg" alt="Ground floor: coffee counter, CV help desks and the logo wall" width="1000" height="670"><figcaption>Ground floor: coffee corner and CV help</figcaption></figure>
+            <figure class="fjf-wide"><video class="fjf-vid auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/fjf/fjf-ground.jpg" width="1000" height="670" aria-label="Ground floor: coffee counter, CV help desks and the logo wall"><source src="videos/fjf/fjf-ground-loop.mp4" type="video/mp4"></video><figcaption>Ground floor: coffee corner and CV help</figcaption></figure>
             <figure><img loading="lazy" src="assets/fjf/fjf-office.jpg" alt="Upstairs recruitment office" width="1000" height="670"><figcaption>Upstairs office</figcaption></figure>
             <figure><img loading="lazy" src="assets/fjf/fjf-interview.jpg" alt="Interview room" width="1000" height="670"><figcaption>Interview room</figcaption></figure>
           </div>
