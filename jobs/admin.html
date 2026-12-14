@@ -28,7 +28,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
 .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.tag{background:#fff0ef;color:var(--red);border-radius:10px;padding:1px 8px;font-size:13px}
 .act{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .act a{text-decoration:none;border-radius:8px;padding:6px 10px;color:#fff;font-weight:600;font-size:13px}
-.tg{background:#229ED9}.call{background:var(--ink)}
+.tg{background:#1FA855}.call{background:var(--ink)}
 select.st{padding:6px;border-radius:8px;border:1px solid var(--line)}
 .login{max-width:380px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
 .login input{width:100%;padding:11px;margin-top:6px;border:1px solid var(--line);border-radius:8px}
@@ -53,7 +53,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=s=>document.querySelector(s),app=$('#app');
 let tab='candidates',data={candidates:[],employer_requests:[],applications:[],jobs:[]},q='',fc='',fp='',fs='';
 const tel=p=>'tel:'+String(p||'').replace(/[^\d+]/g,'');
-const tgLink=c=>c.telegram?'https://t.me/'+c.telegram.replace(/^@/,''):'https://t.me/+855'+String(c.phone||'').replace(/\D/g,'').replace(/^855/,'').replace(/^0/,'');
+const waLink=c=>'https://wa.me/855'+String(c.phone||'').replace(/\D/g,'').replace(/^855/,'').replace(/^0/,'');
 const when=d=>new Date(d).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 function loginView(msg=''){$('#out').style.display='none';app.innerHTML=`<div class="login"><h2>Admin sign in</h2><p class="mut">Only for findjobs.kh@icloud.com</p>
 <label>Email<input id="em" type="email" value="findjobs.kh@icloud.com"></label><label>Password<input id="pw" type="password" autocomplete="current-password"></label>
@@ -74,10 +74,10 @@ if(tab==='candidates'){const provs=[...new Set(data.candidates.map(c=>c.province
 h+=`<div class="bar"><input id="q" placeholder="Search name or phone" value="${esc(q)}"><select id="fc"><option value="">All job types</option>${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${fc===k?'selected':''}>${v}</option>`).join('')}</select><select id="fp"><option value="">All provinces</option>${provs.map(p=>`<option ${fp===p?'selected':''}>${esc(p)}</option>`).join('')}</select><select id="fs"><option value="">All status</option>${STATUS.map(s=>`<option ${fs===s?'selected':''}>${s}</option>`).join('')}</select><button class="btn g" onclick="csv('candidates')">⬇ Download CSV</button></div>`;
 const L=data.candidates.filter(c=>(!q||(c.full_name+c.phone).toLowerCase().includes(q.toLowerCase()))&&(!fc||(c.job_types||[]).includes(fc))&&(!fp||c.province===fp)&&(!fs||c.status===fs));
 h+=L.length?L.map(c=>`<div class="card"><div class="row"><div><h3>${esc(c.full_name)} <span class="mut">${c.age?esc(c.age)+' yrs':''} ${c.gender==='f'?'· F':c.gender==='m'?'· M':''}</span></h3>
-<div class="mut">📞 ${esc(c.phone)}${c.telegram?' · '+esc(c.telegram):''} · 📍 ${esc(c.province||'')}${c.district?', '+esc(c.district):''} · ${when(c.created_at)}</div>
+<div class="mut">📞 ${esc(c.phone)} · 📍 ${esc(c.province||'')}${c.district?', '+esc(c.district):''} · ${when(c.created_at)}</div>
 <div class="tags">${(c.job_types||[]).map(j=>`<span class="tag">${CATS[j]||esc(j)}</span>`).join('')}</div>
 <div class="mut" style="margin-top:4px">${[EXP[c.experience],EDU[c.education],c.can_start?'Start: '+START[c.can_start]:''].filter(Boolean).join(' · ')}</div>${c.note?`<div style="margin-top:4px">📝 ${esc(c.note)}</div>`:''}</div>
-<div class="act"><a class="call" href="${tel(c.phone)}">Call</a><a class="tg" href="${tgLink(c)}" target="_blank" rel="noopener">Telegram</a>${stSel('candidates',c.id,c.status)}</div></div></div>`).join(''):'<div class="empty">No job seekers yet.</div>'}
+<div class="act"><a class="call" href="${tel(c.phone)}">Call</a><a class="tg" href="${waLink(c)}" target="_blank" rel="noopener">WhatsApp</a>${stSel('candidates',c.id,c.status)}</div></div></div>`).join(''):'<div class="empty">No job seekers yet.</div>'}
 if(tab==='employer_requests'){h+=`<div class="bar"><button class="btn g" onclick="csv('employer_requests')">⬇ Download CSV</button></div>`;
 h+=data.employer_requests.length?data.employer_requests.map(e=>`<div class="card"><div class="row"><div><h3>${esc(e.company)} — ${esc(e.job_title)}</h3><div class="mut">${CATS[e.category]||''} · needs ${esc(e.positions||1)} · ${esc(e.salary||'salary not given')} · 📍 ${esc(e.location||'')} · ${when(e.created_at)}</div>
 <div class="mut">👤 ${esc(e.contact_name||'')} · 📞 ${esc(e.phone)}</div>${e.note?`<div style="margin-top:4px">📝 ${esc(e.note)}</div>`:''}</div>

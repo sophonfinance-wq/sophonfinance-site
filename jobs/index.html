@@ -90,7 +90,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;margin-top:28px}
 
 <script>
 const SB='https://gqjbsqkjhgwzgoouqsux.supabase.co', KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdxamJzcWtqaGd3emdvb3Vxc3V4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MjI1ODcsImV4cCI6MjExMjM5ODU4N30.2argGV5peQUwdPIzdqxIgkCWvDIVI-6ipnHMtzYQX54';
-const PHONE='+855 15 216 917', TG='https://t.me/+85515216917', WA='https://wa.me/85515216917', TEL='tel:+85515216917';
+const PHONE='+855 15 216 917', WA='https://wa.me/85515216917', TEL='tel:+85515216917';
 const CATS=[['factory','🏭','រោងចក្រ','Factory'],['security','🛡️','សន្តិសុខ','Security'],['driver','🚚','អ្នកបើកបរ','Driver'],['cleaner','🧹','អ្នកសម្អាត','Cleaner'],['sales','🛍️','អ្នកលក់','Sales / Shop'],['restaurant','🍜','ភោជនីយដ្ឋាន','Restaurant'],['construction','🏗️','សំណង់','Construction'],['office','💼','ការិយាល័យ','Office'],['airport','✈️','អាកាសយានដ្ឋាន','Airport'],['hotel','🏨','សណ្ឋាគារ','Hotel'],['warehouse','📦','ឃ្លាំង / ដឹកជញ្ជូន','Warehouse / Delivery'],['other','➕','ផ្សេងៗ','Other']];
 const PROV=[['Phnom Penh','ភ្នំពេញ'],['Kandal','កណ្ដាល'],['Kampong Speu','កំពង់ស្ពឺ'],['Takeo','តាកែវ'],['Prey Veng','ព្រៃវែង'],['Svay Rieng','ស្វាយរៀង'],['Kampong Cham','កំពង់ចាម'],['Tbong Khmum','ត្បូងឃ្មុំ'],['Kampong Chhnang','កំពង់ឆ្នាំង'],['Kampong Thom','កំពង់ធំ'],['Siem Reap','សៀមរាប'],['Battambang','បាត់ដំបង'],['Banteay Meanchey','បន្ទាយមានជ័យ'],['Pursat','ពោធិ៍សាត់'],['Kampot','កំពត'],['Kep','កែប'],['Preah Sihanouk','ព្រះសីហនុ'],['Koh Kong','កោះកុង'],['Kratie','ក្រចេះ'],['Stung Treng','ស្ទឹងត្រែង'],['Ratanakiri','រតនគិរី'],['Mondulkiri','មណ្ឌលគិរី'],['Preah Vihear','ព្រះវិហារ'],['Oddar Meanchey','ឧត្តរមានជ័យ'],['Pailin','ប៉ៃលិន']];
 const OPT={exp:[['none','គ្មាន','None'],['lt1','តិចជាង ១ ឆ្នាំ','Under 1 year'],['1-3','១ ដល់ ៣ ឆ្នាំ','1–3 years'],['3+','លើស ៣ ឆ្នាំ','Over 3 years']],
@@ -104,13 +104,13 @@ hire:['ខ្ញុំចង់ជួលបុគ្គលិក','I want to hir
 askUs:['សួរយើងផ្ទាល់','Ask us directly'],call:['ហៅទូរស័ព្ទ','Call'],
 tipsT:['គន្លឹះសម្ភាសន៍','Interview tips'],tips:[['ពាក់សម្លៀកបំពាក់ស្អាត និងសមរម្យ','Wear clean, neat clothes'],['មកដល់មុនម៉ោង ១០ នាទី','Arrive 10 minutes early'],['យកអត្តសញ្ញាណប័ណ្ណ និង CV មកជាមួយ','Bring your ID card and CV'],['និយាយឲ្យច្បាស់ ហើយញញឹម','Speak clearly and smile']],
 s1:['តើអ្នកចង់ធ្វើការអ្វី?','What work do you want?'],s1h:['ជ្រើសរើសបានច្រើន','You can choose more than one'],
-s2:['ព័ត៌មានរបស់អ្នក','About you'],name:['ឈ្មោះពេញ','Full name'],phone:['លេខទូរស័ព្ទ','Phone number'],tgL:['Telegram','Telegram'],optional:['(មិនចាំបាច់)','(optional)'],
+s2:['ព័ត៌មានរបស់អ្នក','About you'],name:['ឈ្មោះពេញ','Full name'],phone:['លេខទូរស័ព្ទ','Phone number'],optional:['(មិនចាំបាច់)','(optional)'],
 age:['អាយុ','Age'],gender:['ភេទ','Gender'],prov:['រស់នៅខេត្ត/ក្រុង','Province you live in'],dist:['ស្រុក/ខណ្ឌ','District'],
 s3:['បទពិសោធន៍ និង ការសិក្សា','Experience & school'],exp:['បទពិសោធន៍ការងារ','Work experience'],edu:['ការសិក្សា','School level'],start:['អាចចាប់ផ្ដើមធ្វើការ','Can start work'],
 note:['ចង់ប្រាប់អ្វីបន្ថែម','Anything else to tell us'],
 consent:['ខ្ញុំយល់ព្រមឲ្យ រកការងារលឿន ទាក់ទងខ្ញុំ និងចែករំលែកព័ត៌មានខ្ញុំជាមួយក្រុមហ៊ុនដែលកំពុងជ្រើសរើសបុគ្គលិក។','I agree that Find Jobs Fast can contact me and share my details with companies that are hiring.'],
 next:['បន្ទាប់','Next'],back:['ថយក្រោយ','Back'],send:['ផ្ញើ','Send'],home:['ទំព័រដើម','Home'],sending:['កំពុងផ្ញើ...','Sending...'],
-errCat:['សូមជ្រើសរើសការងារយ៉ាងហោចណាស់ ១','Please pick at least 1 type of work'],errName:['សូមសរសេរឈ្មោះ','Please write your name'],errPhone:['លេខទូរស័ព្ទមិនត្រឹមត្រូវ','Phone number looks wrong'],errProv:['សូមជ្រើសរើសខេត្ត','Please choose a province'],errConsent:['សូមធីកយល់ព្រម','Please tick to agree'],errNet:['មិនអាចផ្ញើបាន។ សូមពិនិត្យអ៊ីនធឺណិត ហើយសាកម្ដងទៀត ឬ ផ្ញើតាម Telegram។','Could not send. Check your internet and try again, or message us on Telegram.'],
+errCat:['សូមជ្រើសរើសការងារយ៉ាងហោចណាស់ ១','Please pick at least 1 type of work'],errName:['សូមសរសេរឈ្មោះ','Please write your name'],errPhone:['លេខទូរស័ព្ទមិនត្រឹមត្រូវ','Phone number looks wrong'],errProv:['សូមជ្រើសរើសខេត្ត','Please choose a province'],errConsent:['សូមធីកយល់ព្រម','Please tick to agree'],errNet:['មិនអាចផ្ញើបាន។ សូមពិនិត្យអ៊ីនធឺណិត ហើយសាកម្ដងទៀត ឬ ផ្ញើតាម WhatsApp។','Could not send. Check your internet and try again, or message us on WhatsApp.'],
 thanks:['អរគុណ!','Thank you!'],thanksS:['យើងបានទទួលព័ត៌មានរបស់អ្នកហើយ។ ក្រុមការងាររបស់យើងនឹងទាក់ទងអ្នកឆាប់ៗ។','We got your details. Our team will contact you soon.'],
 yourCv:['CV របស់អ្នក','Your CV'],wants:['ចង់ធ្វើការ','Wants to work as'],lives:['រស់នៅ','Lives in'],
 jobsT:['ការងារថ្មីៗ','New jobs'],all:['ទាំងអស់','All'],people:['ត្រូវការ','Needs'],ppl:['នាក់','people'],
@@ -128,7 +128,7 @@ let P=JSON.parse(localStorage.getItem('fjf_profile')||'null'), D={job_types:[],.
 const applied=new Set(JSON.parse(localStorage.getItem('fjf_applied')||'[]'));
 const $=s=>document.querySelector(s), app=$('#app'), bar=$('#bar');
 async function api(path,opt={}){const r=await fetch(SB+'/rest/v1/'+path,{...opt,headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal',...(opt.headers||{})}});if(!r.ok)throw new Error(await r.text());const tx=await r.text();return tx?JSON.parse(tx):null}
-function contactBox(){return `<div class="card"><b>${t('askUs')}</b><div class="mut">${PHONE}</div><div class="contact"><a class="tg" href="${TG}">Telegram</a><a class="wa" href="${WA}">WhatsApp</a><a class="call" href="${TEL}">${t('call')}</a></div></div>`}
+function contactBox(){return `<div class="card"><b>${t('askUs')}</b><div class="mut">${PHONE}</div><div class="contact"><a class="wa" href="${WA}">WhatsApp</a><a class="call" href="${TEL}">${t('call')}</a></div></div>`}
 function cvCard(p){return `<div class="cv"><h3>📄 ${t('yourCv')}</h3><dl><dt>${t('name')}</dt><dd><b>${esc(p.full_name)}</b></dd><dt>${t('phone')}</dt><dd>${esc(p.phone)}</dd>${p.age?`<dt>${t('age')}</dt><dd>${esc(p.age)}</dd>`:''}<dt>${t('lives')}</dt><dd>${esc(prov(p.province))}${p.district?', '+esc(p.district):''}</dd><dt>${t('wants')}</dt><dd>${(p.job_types||[]).map(id=>cat(id)[1]+' '+catName(cat(id))).join(', ')}</dd>${p.experience?`<dt>${t('exp')}</dt><dd>${o(OPT.exp.find(x=>x[0]===p.experience))}</dd>`:''}${p.education?`<dt>${t('edu')}</dt><dd>${o(OPT.edu.find(x=>x[0]===p.education))}</dd>`:''}</dl></div>`}
 function setBar(back,next,nextLabel){if(!next){bar.classList.add('hide');return}bar.classList.remove('hide');$('#backBtn').textContent=t('back');$('#backBtn').onclick=back;$('#nextBtn').textContent=nextLabel||t('next');$('#nextBtn').disabled=false;$('#nextBtn').onclick=next}
 function go(v){view=v;window.scrollTo(0,0);render();history.pushState({v},'')}
@@ -149,7 +149,7 @@ setBar(()=>go('home'),()=>{if(!D.job_types.length){$('#e').style.display='block'
 if(step===2){app.innerHTML=st+`<h2>${t('s2')}</h2>
 <label>${t('name')}<input id="f_name" autocomplete="name" value="${esc(D.full_name||'')}"></label>
 <label>${t('phone')}<input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="012 345 678" value="${esc(D.phone||'')}"></label>
-<label>${t('tgL')} <span class="opt">${t('optional')}</span><input id="f_tg" placeholder="@username" value="${esc(D.telegram||'')}"></label>
+
 <label>${t('age')} <span class="opt">${t('optional')}</span><input id="f_age" type="number" inputmode="numeric" min="15" max="80" value="${esc(D.age||'')}"></label>
 <label>${t('gender')} <span class="opt">${t('optional')}</span></label>${chips('gender',OPT.gender)}
 <label>${t('prov')}<select id="f_prov"><option value="">—</option>${PROV.map(p=>`<option value="${p[0]}" ${D.province===p[0]?'selected':''}>${L==='km'?p[1]:p[0]}</option>`).join('')}</select></label>
@@ -164,7 +164,7 @@ if(step===3){app.innerHTML=st+`<h2>${t('s3')}</h2><label>${t('exp')}</label>${ch
 <label class="chk"><input type="checkbox" id="f_ok" ${D.consent?'checked':''}><span>${t('consent')}</span></label><div class="err" id="e"></div>`;
 $('#f_note').addEventListener('input',()=>D.note=$('#f_note').value);$('#f_ok').addEventListener('change',()=>D.consent=$('#f_ok').checked);
 setBar(()=>{step=2;render()},submitReg,t('send'))}}
-function save2(){if(!$('#f_name'))return;D.full_name=$('#f_name').value.trim();D.phone=$('#f_phone').value.trim();D.telegram=$('#f_tg').value.trim();D.age=$('#f_age').value?parseInt($('#f_age').value):null;D.province=$('#f_prov').value;D.district=$('#f_dist').value.trim()}
+function save2(){if(!$('#f_name'))return;D.full_name=$('#f_name').value.trim();D.phone=$('#f_phone').value.trim();D.telegram=$('#f_tg')?$('#f_tg').value.trim():(D.telegram||'');D.age=$('#f_age').value?parseInt($('#f_age').value):null;D.province=$('#f_prov').value;D.district=$('#f_dist').value.trim()}
 function togCat(id){const a=D.job_types;const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);render()}
 async function submitReg(){D.note=($('#f_note').value||'').trim();D.consent=$('#f_ok').checked;const e=$('#e');if(!D.consent){e.textContent=t('errConsent');e.style.display='block';return}
 const b=$('#nextBtn');b.disabled=true;b.textContent=t('sending');
