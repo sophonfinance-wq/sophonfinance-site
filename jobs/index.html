@@ -154,7 +154,7 @@ if(step===2){app.innerHTML=st+`<h2>${t('s2')}</h2>
 <label>${t('gender')} <span class="opt">${t('optional')}</span></label>${chips('gender',OPT.gender)}
 <label>${t('prov')}<select id="f_prov"><option value="">—</option>${PROV.map(p=>`<option value="${p[0]}" ${D.province===p[0]?'selected':''}>${L==='km'?p[1]:p[0]}</option>`).join('')}</select></label>
 <label>${t('dist')} <span class="opt">${t('optional')}</span><input id="f_dist" value="${esc(D.district||'')}"></label><div class="err" id="e"></div>`;
-['#f_name','#f_phone','#f_tg','#f_age','#f_prov','#f_dist'].forEach(s=>$(s).addEventListener('change',save2));
+['#f_name','#f_phone','#f_age','#f_prov','#f_dist'].forEach(s=>{const el=$(s);if(el)el.addEventListener('change',save2)});
 setBar(()=>{save2();step=1;render()},()=>{save2();const e=$('#e');const ph=(D.phone||'').replace(/[^\d+]/g,'');
 if((D.full_name||'').trim().length<2){e.textContent=t('errName');e.style.display='block';return}
 if(!/^(\+?855|0)?\d{8,9}$/.test(ph)){e.textContent=t('errPhone');e.style.display='block';return}
