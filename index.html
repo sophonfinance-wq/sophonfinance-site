@@ -1260,6 +1260,29 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
       .qbf-note{ color:var(--text-2); font-size:13.5px; margin:0; }
       @media (max-width:900px){ .qbf-grid{ grid-template-columns:1fr; } }
       @media (max-width:600px){ .qbf{ padding:40px 0 36px; } .qbf-head p.lead{ font-size:15.5px; } .qbf-list button{ font-size:13.5px; } }
+      /* Animated ended-state overlay — fades in when a film finishes so it never sits dead on the end card */
+      .qbf-player .qbf-end{ position:absolute; inset:0; z-index:3; display:flex; align-items:center; justify-content:center; text-align:center;
+        background:radial-gradient(120% 120% at 50% 34%, rgba(16,70,78,.68), rgba(10,59,67,.93) 74%);
+        -webkit-backdrop-filter:blur(3px) saturate(1.1); backdrop-filter:blur(3px) saturate(1.1);
+        opacity:0; animation:qbfEndIn .5s cubic-bezier(.2,.7,.2,1) forwards; }
+      .qbf-end[hidden]{ display:none; }
+      .qbf-end-inner{ display:flex; flex-direction:column; align-items:center; gap:14px; padding:20px; transform:translateY(9px) scale(.975); animation:qbfEndRise .56s cubic-bezier(.2,.7,.2,1) .05s forwards; }
+      .qbf-end-eyebrow{ margin:0; font:600 11px/1 var(--body); letter-spacing:.28em; text-transform:uppercase; color:var(--blue-l); }
+      .qbf-end-replay{ position:relative; appearance:none; border:0; cursor:pointer; display:inline-flex; align-items:center; gap:9px; min-height:46px; padding:12px 24px; border-radius:999px; font:600 14px/1 var(--body); letter-spacing:.08em; text-transform:uppercase; color:#fff; background:linear-gradient(95deg,#0b7d71,#0e9384 55%,#0aa5c8); box-shadow:0 12px 30px -12px rgba(14,147,132,.8), inset 0 0 0 1px rgba(95,208,195,.35); transition:transform .2s, box-shadow .2s; }
+      .qbf-end-replay::before{ content:""; position:absolute; inset:-5px; border-radius:999px; border:1px solid rgba(95,208,195,.55); animation:qbfPulse 2.6s ease-out infinite; }
+      .qbf-end-replay:hover{ transform:translateY(-1px); box-shadow:0 16px 34px -12px rgba(14,147,132,.9), inset 0 0 0 1px rgba(95,208,195,.55); }
+      .qbf-end-replay:focus-visible{ outline:2px solid var(--blue-l); outline-offset:3px; }
+      .qbf-end-replay svg{ width:17px; height:17px; }
+      .qbf-end-nudge{ margin:0; font:500 13.5px/1.4 var(--body); color:rgba(255,255,255,.82); }
+      @keyframes qbfEndIn{ to{ opacity:1; } }
+      @keyframes qbfEndRise{ to{ transform:translateY(0) scale(1); } }
+      @keyframes qbfPulse{ 0%{ transform:scale(1); opacity:.6; } 70%{ transform:scale(1.2); opacity:0; } 100%{ transform:scale(1.2); opacity:0; } }
+      @media (prefers-reduced-motion:reduce){
+        .qbf-end{ animation:none; opacity:1; }
+        .qbf-end-inner{ animation:none; transform:none; }
+        .qbf-end-replay::before{ animation:none; opacity:.45; }
+      }
+      @media (max-width:600px){ .qbf-end-replay{ min-height:40px; padding:10px 18px; font-size:12.5px; } .qbf-end-nudge{ font-size:12px; } .qbf-end-eyebrow{ font-size:10px; letter-spacing:.22em; } }
     </style>
     <div class="wrap">
       <div class="qbf-head">
@@ -1271,6 +1294,16 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
         <div>
           <div class="qbf-player">
             <video id="qbfV" controls playsinline webkit-playsinline preload="metadata" poster="videos/quickbooks/poster/T1.jpg"><source id="qbfSrc" src="videos/quickbooks/km/T1.mp4" type="video/mp4"></video>
+            <div class="qbf-end" id="qbfEnd" role="group" aria-label="Film ended" hidden aria-hidden="true">
+              <div class="qbf-end-inner">
+                <p class="qbf-end-eyebrow">F1 Finance</p>
+                <button type="button" class="qbf-end-replay" id="qbfReplay">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+                  Replay
+                </button>
+                <p class="qbf-end-nudge">or choose another task from the list</p>
+              </div>
+            </div>
           </div>
           <p class="qbf-now" aria-live="polite"><b id="qbfT">Monthly tax return</b><span id="qbfS">Check the tax return before you file.</span></p>
         </div>
@@ -1296,6 +1329,13 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
       function load(play){ v.pause(); v.poster='videos/quickbooks/poster/'+cur+'.jpg'; document.getElementById('qbfSrc').src='videos/quickbooks/'+lang+'/'+cur+'.mp4'; v.load(); if(play){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } }
       // One film at a time: starting a QuickBooks film pauses the top demo video (phones load and play one video at a time)
       v.addEventListener('play',function(){ var top=document.getElementById('v'); if(top&&!top.paused) top.pause(); });
+      // Animated ended-state overlay: fade in when a film ends so it never sits dead on the baked-in end card
+      var qend=document.getElementById('qbfEnd'), qreplay=document.getElementById('qbfReplay');
+      function showEnd(on){ if(!qend || qend.hidden===!on) return; qend.hidden=!on; qend.setAttribute('aria-hidden', on?'false':'true'); v.controls=!on; }
+      v.addEventListener('ended', function(){ showEnd(true); });
+      v.addEventListener('play', function(){ showEnd(false); });
+      v.addEventListener('loadstart', function(){ showEnd(false); });
+      if(qreplay) qreplay.addEventListener('click', function(){ showEnd(false); try{ v.currentTime=0; }catch(e){} var p=v.play(); if(p&&p.catch) p.catch(function(){}); });
       F.forEach(function(f){
         var b=document.createElement('button'); b.type='button'; b.textContent=f[1]; b.dataset.id=f[0]; b.setAttribute('aria-pressed', f[0]===cur?'true':'false');
         b.addEventListener('click',function(){ cur=f[0]; T.textContent=f[1]; S.textContent=f[2];
