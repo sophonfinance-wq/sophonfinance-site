@@ -279,13 +279,9 @@ html[data-demos="on"] .tab-tech, html[data-demos="on"] .tab-ai, html[data-demos=
 .sd-tap{ display:flex; align-items:center; justify-content:center; gap:6px; margin:14px 0 2px; font:600 12px/1 var(--body); letter-spacing:.12em; text-transform:uppercase; color:#0a7469; }
 .sd-tap svg{ width:18px; height:18px; animation:sdTap 1.4s ease-in-out infinite; transform-origin:50% 80%; }
 .svc-demos .demo-subj{ justify-content:center; margin-top:12px; }
-.svc-demos .demo-subj button{ position:relative; overflow:hidden; padding-right:34px; }
-.svc-demos .demo-subj button::after{ content:""; position:absolute; top:50%; right:9px; width:18px; height:18px; margin-top:-9px; border-radius:50%; background:#0e9384 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7v10l8-5z' fill='white'/%3E%3C/svg%3E") center/12px no-repeat; box-shadow:0 3px 8px -3px rgba(14,147,132,.8); transition:transform .2s; }
-.svc-demos .demo-subj button:hover::after{ transform:scale(1.15); }
-.svc-demos .demo-subj button::before{ content:""; position:absolute; top:0; bottom:0; left:-70%; width:45%; background:linear-gradient(100deg,transparent,rgba(95,208,195,.32),transparent); transform:skewX(-20deg); pointer-events:none; }
-.svc-demos.open .demo-subj button::before{ animation:sdSheen 6s ease-in-out infinite; animation-delay:calc(.9s + var(--i,0) * 110ms); }
-.svc-demos .demo-subj button[aria-pressed="true"]{ border-color:var(--line); box-shadow:none; color:var(--ink); }
-.svc-demos .demo-subj button[aria-pressed="true"] small{ color:var(--text-2); }
+/* clean F1-style chips: rounded rectangles, left-aligned, no play-circle or sheen.
+   The classy motion (staggered fade-in + hover lift + teal active state) comes from the base .demo-subj rules. */
+.svc-demos .demo-subj button{ position:relative; border-radius:12px; text-align:left; justify-content:flex-start; }
 .svc-demos .demo-subj button:focus-visible{ outline:2px solid #0e9384; outline-offset:2px; }
 .svc-demos .f1a{ margin-top:16px; }
 @keyframes sdPing{ 0%{ box-shadow:0 0 0 0 rgba(14,147,132,.5); } 100%{ box-shadow:0 0 0 10px rgba(14,147,132,0); } }
@@ -300,8 +296,7 @@ html[data-demos="on"] .tab-tech, html[data-demos="on"] .tab-ai, html[data-demos=
   .sd-sub{ font-size:13.5px; }
   .sd-hint{ font-size:12.5px; margin-top:10px; padding:0 8px; }
   .svc-demos .demo-subj{ margin-top:10px; }
-  .svc-demos .demo-subj button{ padding:10px 26px 9px 10px; }
-  .svc-demos .demo-subj button::after{ top:8px; right:7px; margin-top:0; width:15px; height:15px; background-size:10px; }
+  .svc-demos .demo-subj button{ padding:10px 12px; }
 }
 @media (prefers-reduced-motion:reduce){ .svc-demos, .sd-card, .sd-notch{ transition:none; } .sd-hint i, .sd-live i::after, .sd-tap svg, .sd-card::before, .sd-title span{ animation:none; } .svc-demos.open .demo-subj button::before{ animation:none; } }
 /* the demo stage only appears as the full-screen player; the start card section is gone */
