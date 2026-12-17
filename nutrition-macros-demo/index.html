@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try the Nutrition Macros interactive sample app by F1 Finance.">
+  <title>Nutrition Macros · Interactive demo</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <a href="/#nutrition-macros" class="back">← F1 Finance portfolio</a>
+      <p class="eyebrow">Interactive demo</p>
+      <h1>Nutrition Macros</h1>
+      <p>Try a meal log, adjust portions, track sample steps or take a quick nutrition quiz.</p>
+    </header>
+    <nav aria-label="App screens">
+      <button type="button" data-view="log" aria-current="page">Food log</button>
+      <button type="button" data-view="steps">Steps</button>
+      <button type="button" data-view="learn">Learn</button>
+    </nav>
+    <section id="log" aria-labelledby="log-title">
+      <div class="card overview">
+        <p class="eyebrow">Today’s totals</p>
+        <h2 id="log-title"><span id="calories">0</span> <small>kcal logged</small></h2>
+        <dl class="macros" aria-live="polite">
+          <div><dt>Protein</dt><dd id="protein">0 g</dd></div>
+          <div><dt>Carbs</dt><dd id="carbs">0 g</dd></div>
+          <div><dt>Fat</dt><dd id="fat">0 g</dd></div>
+        </dl>
+      </div>
+      <div class="card">
+        <h2>Build your meal</h2>
+        <p>Use the arrows to change portions. Totals update as you go.</p>
+        <ul id="foods" class="foods"></ul>
+      </div>
+    </section>
+    <section id="steps" aria-labelledby="steps-title" hidden>
+      <div class="card">
+        <p class="eyebrow">Activity</p>
+        <h2 id="steps-title">Today’s steps</h2>
+        <p class="step-total"><strong id="step-count" aria-live="polite">0</strong> / 8,000</p>
+        <progress id="step-progress" value="0" max="8000" aria-label="Progress toward sample step goal"></progress>
+        <p>Try adding a walk to the sample day.</p>
+        <button class="primary" type="button" id="walk">Add a 500-step walk</button>
+      </div>
+    </section>
+    <section id="learn" aria-labelledby="learn-title" hidden>
+      <div class="card">
+        <p class="eyebrow">Macro match</p>
+        <h2 id="learn-title">Which food has the most protein per 100 g?</h2>
+        <div class="answers">
+          <button type="button" data-answer="rice">Cooked rice</button>
+          <button type="button" data-answer="chicken">Grilled chicken</button>
+          <button type="button" data-answer="broccoli">Broccoli</button>
+        </div>
+        <p id="answer" class="answer" role="status"></p>
+      </div>
+    </section>
+    <footer><small>Sample data</small><button type="button" id="reset">Reset demo</button></footer>
+  </main>
+</body>
+</html>

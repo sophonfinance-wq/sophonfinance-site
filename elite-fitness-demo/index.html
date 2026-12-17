@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Try the Elite Fitness QR check-in and membership management demo by F1 Finance.">
   <title>Elite Fitness · Interactive app demo</title>
+  <script>if (new URLSearchParams(location.search).get("embed") === "1") document.documentElement.classList.add("embedded");</script>
   <link rel="stylesheet" href="demo.css">
   <script src="demo.js" defer></script>
 </head>
 <body>
   <header class="top wrap">
     <a href="/#elite-fitness" class="back">← Back to F1 Finance</a>
+    <p class="embed-note">Sample accounts and simulated payments</p>
     <button type="button" class="quiet" id="reset">Reset demo</button>
   </header>
   <main class="wrap">

@@ -56,3 +56,16 @@ input,select { width:100%; min-height:44px; padding:9px 12px; border-radius:10px
   .board { grid-template-columns:1fr; }
   .card { padding:16px; }
 }
+
+.embed-note { display:none; }
+.embedded body { display:flow-root; }
+.embedded .wrap { width:calc(100% - 24px); }
+.embedded .back,.embedded .intro { display:none; }
+.embedded .embed-note { display:block; font-size:.82rem; }
+.embedded .top { padding:8px 0; }
+.embedded .quiet { padding-inline:8px; flex:none; }
+.embedded .board { margin-bottom:12px; }
+.embedded .entry-code { width:min(208px,100%); }
+@media (min-width:620px) {
+  .embedded .board { grid-template-columns:1fr 1fr; }
+}
