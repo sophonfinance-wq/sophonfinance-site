@@ -1117,29 +1117,20 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
 .fjf-facts li{ padding-left:22px; position:relative; }
 .fjf-facts li::before{ content:""; position:absolute; left:0; top:.45em; width:12px; height:12px; border-radius:50%; background:#FFC20E; box-shadow:inset 0 0 0 3px #C8102E; }
 .fjf-note{ font-size:13px; color:var(--text-2); margin-top:10px; }
-.fjf-ig{ margin:0 0 18px; }
 .fjf-kiosk{ margin:4px auto 22px; width:min(360px,100%); }
 .fjf-kiosk-v{ position:relative; aspect-ratio:9/16; border-radius:28px; overflow:hidden; background:#111; box-shadow:0 24px 50px -28px rgba(12,59,67,.55), 0 0 0 1px rgba(15,39,48,.08); }
 .fjf-kiosk-v video{ display:block; width:100%; height:100%; object-fit:cover; }
 .fjf-snd{ position:absolute; left:50%; bottom:16px; transform:translateX(-50%); appearance:none; border:0; cursor:pointer; min-height:44px; padding:0 20px; border-radius:999px; background:rgba(255,255,255,.92); color:#0f2730; font:600 14px/1 var(--body); box-shadow:0 8px 20px -10px rgba(0,0,0,.5); white-space:nowrap; }
 .fjf-snd:focus-visible{ outline:3px solid #C8102E; outline-offset:3px; }
 .fjf-kiosk figcaption{ margin-top:8px; text-align:center; font-size:13px; color:var(--text-2); }
-.fjf-ig img, .fjf-ig-app, .fjf-ig-facts{ display:block; width:100%; height:auto; border-radius:22px; box-shadow:0 8px 30px rgba(15,39,48,.10); }
-.fjf-ig img{ max-width:820px; margin:0 auto; }
-.fjf-ig-app{ margin:6px 0 4px; }
-.fjf-ig-facts{ margin:12px 0 0; }
 .fjf-vid{ display:block; width:100%; height:auto; object-fit:cover; background:#e9eeee; }
 .fjf-front.fjf-vid{ aspect-ratio:900/1612; }
 .fjf-shots video.fjf-vid{ aspect-ratio:3/2; border-radius:12px; border:1px solid var(--line); }
-@media (max-width:820px){ .fjf-ig img{ max-width:520px; } }
-.fjf-who{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0 0 18px; }
-.fjf-who-c{ background:#fff; border:1px solid var(--line); border-left:6px solid #C8102E; border-radius:14px; padding:16px 18px; }
-.fjf-who-c h3{ margin:4px 0 6px; } .fjf-who-c p{ margin:0; color:var(--text-2); }
 .fjf-ads{ display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:16px; align-items:start; margin:0 0 18px; }
 .fjf-ads figure{ margin:0; } .fjf-ads video{ display:block; width:100%; aspect-ratio:9/16; border-radius:16px; background:#111; border:1px solid var(--line); }
 .fjf-ads figcaption{ font-size:13px; color:var(--text-2); margin-top:6px; }
 .fjf-app{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; } .fjf-app h3{ margin:4px 0 8px; } .fjf-app .btn{ margin-top:12px; display:inline-block; }
-@media (max-width:820px){ .fjf-grid, .fjf-who{ grid-template-columns:1fr; } .fjf-ads{ grid-template-columns:1fr 1fr; } .fjf-app{ grid-column:1 / -1; } }
+@media (max-width:820px){ .fjf-grid{ grid-template-columns:1fr; } .fjf-ads{ grid-template-columns:1fr 1fr; } .fjf-app{ grid-column:1 / -1; } }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"F1 Finance","alternateName":"SophonFinance.com","url":"https://sophonfinance.com/","logo":"https://sophonfinance.com/assets/apple-touch-icon.png","image":"https://sophonfinance.com/assets/og.jpg","email":"contact@sophonfinance.com","description":"Digital AI accounting firm and AI engineering firm. AI machines for tax, accounting and audit; marketing division.","address":[{"@type":"PostalAddress","streetAddress":"Rainier Square, 4th Ave & Union St","addressLocality":"Seattle","addressRegion":"WA","addressCountry":"US"}],"areaServed":"US","founder":{"@type":"Person","name":"Sophonnarith Hang"},"knowsAbout":["Tax preparation","Accounting","Audit","AI engineering","Local AI architecture","Mobile apps","Marketing"]}
@@ -1391,13 +1382,6 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
         </div>
         <figcaption>Concept film: our walk-in job kiosk. Coming soon.</figcaption>
       </figure>
-      <div class="fjf-ig">
-        <div class="fjf-who">
-        <div class="fjf-who-c"><p class="mmx-n">Job seekers</p><h3>Free to register.</h3><p>No fees upfront. Sign up in 2 minutes on the phone, no CV needed.</p></div>
-        <div class="fjf-who-c"><p class="mmx-n">New graduates</p><h3>A free CV for everyone.</h3><p>A professional CV, plus help practising for your interview.</p></div>
-        <div class="fjf-who-c"><p class="mmx-n">Professionals</p><h3>Your next career move.</h3><p>Confidential help moving up to a better role. Campaign coming soon.</p></div>
-      </div>
-      </div>
       <div class="fjf-ads">
         <figure><video controls playsinline preload="none" poster="videos/fjf/fjf-ad-jobseekers.jpg" src="videos/fjf/fjf-ad-jobseekers.mp4"></video><figcaption>Campaign: job seekers (15 s)</figcaption></figure>
         <figure><video controls playsinline preload="none" poster="videos/fjf/fjf-ad-graduates.jpg" src="videos/fjf/fjf-ad-graduates.mp4"></video><figcaption>Campaign: new graduates (16 s)</figcaption></figure>
