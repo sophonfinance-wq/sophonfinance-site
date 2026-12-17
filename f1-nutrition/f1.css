@@ -1,0 +1,33 @@
+:root {
+  --f1-ink:#0f2730;
+  --f1-dark:#0c3b43;
+  --f1-teal:#0e9384;
+  --f1-strong:#0a7469;
+  --f1-light:#5fd0c3;
+  --f1-pale:#eaf7f5;
+  --f1-border:#dbe9e7;
+  --gold-start:173 83% 32%;
+  --gold-mid:174 84% 25%;
+  --demo-badge-bg:172 45% 91%;
+  --demo-badge-text:175 84% 22%;
+}
+body {
+  margin:0;
+  min-width:0;
+  background:radial-gradient(ellipse at 50% 0, var(--f1-pale), #fff 70%);
+  color:var(--f1-ink);
+  font-family:system-ui,sans-serif;
+}
+.nutrition-shell { margin:0 auto; width:min(100%,680px); padding:18px 12px; }
+.nutrition-heading { display:flex; align-items:center; justify-content:center; gap:9px; margin:0 0 14px; }
+.nutrition-heading h1 { margin:0; color:var(--f1-dark); font-size:29px; font-weight:800; letter-spacing:-.045em; }
+.nutrition-back { display:block; margin:12px auto 0; width:fit-content; color:var(--f1-strong); font-size:13px; }
+.nutrition-phone-brand { display:flex; align-items:center; gap:5px; }
+.nutrition-phone-brand img { display:block; width:19px; height:19px; }
+#app .bg-black { background:var(--f1-dark); }
+#app .bg-amber-50, #app .bg-amber-100 { background:var(--f1-pale); }
+#app .bg-amber-400, #app .bg-amber-500 { background:var(--f1-light); }
+#app .border-amber-200 { border-color:var(--f1-border); }
+#app .text-amber-400, #app .text-amber-500, #app .text-amber-600, #app .text-amber-700 { color:var(--f1-strong); }
+#app .bg-black .text-amber-400, #app .bg-black .text-amber-500 { color:var(--f1-light); }
+#app button:focus-visible, .nutrition-back:focus-visible { outline:2px solid var(--f1-strong); outline-offset:2px; }
