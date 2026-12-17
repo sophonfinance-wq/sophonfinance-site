@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try the Elite Fitness QR check-in and membership management demo by F1 Finance.">
+  <title>Elite Fitness · Interactive app demo</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header class="top wrap">
+    <a href="/#elite-fitness" class="back">← Back to F1 Finance</a>
+    <button type="button" class="quiet" id="reset">Reset demo</button>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <img class="logo" src="assets/elite-mark.png" width="78" height="92" alt="Elite Fitness">
+      <div>
+        <p class="eyebrow">Elite Fitness · BTK, Phnom Penh</p>
+        <h1>Membership &amp; QR check-in</h1>
+        <p lang="km">សាកល្បងការចូលហាត់ដោយស្កេន QR និងការគ្រប់គ្រងសមាជិកភាព។</p>
+        <p>Try the member pass, scan at the front desk, and see the same visit on the owner dashboard. This demo uses sample accounts and simulated payments.</p>
+      </div>
+    </section>
+    <nav class="roles" aria-label="Demo roles">
+      <button type="button" data-role="member" aria-current="page">Member</button>
+      <button type="button" data-role="desk">Front desk</button>
+      <button type="button" data-role="owner">Owner</button>
+    </nav>
+    <section id="member" class="board" aria-labelledby="member-heading">
+      <article class="card pass">
+        <p class="eyebrow">Member pass</p>
+        <h2 id="member-heading">Your entry pass</h2>
+        <label for="demo-member">Sample member</label>
+        <select id="demo-member">
+          <option value="active">Dara Sok · #11871</option>
+          <option value="expired">Sophea Chan · #11872</option>
+        </select>
+        <img id="member-qr" class="entry-code" src="assets/qr-active.png" width="264" height="264" alt="Demo QR entry pass for Dara Sok">
+        <p id="member-status" class="state"></p>
+        <button type="button" id="try-pass" class="primary">Try this pass at the front desk</button>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Membership &amp; club orders</p>
+        <h2>Manage your visit</h2>
+        <p>Renew the sample membership and scan the same pass again to see the updated result.</p>
+        <button type="button" id="renew" class="primary">Simulate ABA Pay renewal</button>
+        <h3>Club shop</h3>
+        <p>Protein shake · $3.00</p>
+        <button type="button" id="order">Place sample order</button>
+        <p id="member-feedback" class="feedback" role="status"></p>
+      </article>
+    </section>
+    <section id="desk" class="board" aria-labelledby="desk-heading" hidden>
+      <article class="card">
+        <p class="eyebrow">Front desk</p>
+        <h2 id="desk-heading">Check in a member</h2>
+        <p>Use a sample pass, enter a member number, or scan the demo QR from another screen.</p>
+        <div class="actions">
+          <button type="button" data-scan="active">Dara’s QR</button>
+          <button type="button" data-scan="expired">Sophea’s QR</button>
+          <button type="button" data-scan="unknown">Unknown QR</button>
+        </div>
+        <form id="number-form">
+          <label for="member-number">Member number</label>
+          <div class="actions number-row">
+            <input id="member-number" inputmode="numeric" pattern="[0-9]+" maxlength="12" placeholder="11871" required>
+            <button class="primary" type="submit">Check in</button>
+          </div>
+        </form>
+        <div class="actions">
+          <button type="button" id="camera">Scan with camera</button>
+          <label class="button file-picker" for="qr-file">Scan a QR image<input type="file" id="qr-file" accept="image/*"></label>
+        </div>
+        <video hidden id="scanner-video" playsinline muted aria-label="QR scanner camera preview"></video>
+        <p id="scan-help" class="feedback" role="status"></p>
+      </article>
+      <article class="card">
+        <h2>Check-in result</h2>
+        <p id="scan-result" class="state result" role="status">Ready to scan</p>
+        <h3>Recent check-ins</h3>
+        <ol id="desk-log" class="records"></ol>
+        <h3>Club orders</h3>
+        <ul id="desk-orders" class="records"></ul>
+      </article>
+    </section>
+    <section id="owner" class="board" aria-labelledby="owner-heading" hidden>
+      <article class="card">
+        <p class="eyebrow">Owner dashboard</p>
+        <h2 id="owner-heading">Club activity</h2>
+        <div class="metrics">
+          <div><span id="visits">0</span>Successful visits</div>
+          <div><span id="active-count">0</span>Active members</div>
+          <div><span id="pending-count">0</span>Open orders</div>
+        </div>
+        <p class="feedback" id="peak"></p>
+        <h3>Check-in history</h3>
+        <ol id="owner-log" class="records"></ol>
+      </article>
+      <article class="card">
+        <h2>Manage members</h2>
+        <label for="member-search">Search by name or member number</label>
+        <input id="member-search" type="search" placeholder="Dara or 11871">
+        <ul id="owner-members" class="records"></ul>
+        <p id="owner-feedback" class="feedback" role="status"></p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

@@ -1067,6 +1067,18 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
 .mmx-proj h3{ font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif; font-weight:400; font-size:38px; line-height:1; letter-spacing:.01em; color:var(--ink); margin:0; }
 .mmx-proj .case-tag{ margin:0; }
 .mmx-stage + .mmx-proj{ margin-top:56px; padding-top:40px; border-top:1px solid var(--line); }
+.mmx-elite{ margin-top:56px; padding-top:40px; border-top:1px solid var(--line); scroll-margin-top:88px; }
+.mmx-elite-layout{ display:grid; grid-template-columns:minmax(0, 1.45fr) minmax(0, 1fr); align-items:start; gap:24px; }
+.mmx-elite-film{ margin:0; min-width:0; }
+.mmx-elite-film video{ display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:16px; background:#0d0d0d; }
+.mmx-elite-film figcaption{ margin-top:8px; }
+.mmx-elite-details{ margin:0; }
+.mmx-elite-details dt{ margin:14px 0 3px; color:var(--ink); font-weight:700; }
+.mmx-elite-details dt:first-child{ margin-top:0; }
+.mmx-elite-details dd{ margin:0; color:var(--text-2); font-size:15.5px; }
+.mmx-elite .apps-cta{ margin-top:22px; }
+@media (max-width:860px){ .mmx-elite-layout{ grid-template-columns:1fr; gap:16px; } }
+@media (max-width:600px){ .mmx-elite{ margin-top:36px; padding-top:28px; } }
 .mmx-reels{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 12px; }
 .mmx-reels video{ display:block; width:100%; height:auto; aspect-ratio:9/16; object-fit:cover; border-radius:12px; border:1px solid var(--line); background:#fff; }
 @media (max-width:1180px){ .mmx-stage{ grid-template-columns:1fr; } .mmx-demo{ position:static; } }
@@ -1410,7 +1422,7 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
       <div class="mmx-head">
         <p class="case-tag">App building &middot; Custom made</p>
         <h2 id="mmxH">Custom mobile <span class="acc">apps.</span></h2>
-        <p class="mmx-lead">We design and build your own app for iPhone, Android and the web, made to order around your business and your brand. Our latest are Laser White Smile and Model Macros: the app, the website and the launch.</p>
+        <p class="mmx-lead">We design and build your own app for iPhone, Android and the web, made to order around your business and your brand. Recent work includes Laser White Smile, Model Macros and the Elite Fitness membership app in development.</p>
         <div class="apps-cta"><a class="btn" href="#contact" data-service="App services">Start your app</a><a class="more" href="https://getlaserwhite.com" target="_blank" rel="noopener">Visit getlaserwhite.com</a></div>
       </div>
       <div class="mmx-proj">
@@ -1497,6 +1509,36 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
           </div>
         </div>
       </div>
+      <section class="mmx-elite" id="elite-fitness" aria-labelledby="eliteFitnessH">
+        <div class="mmx-proj">
+          <h3 id="eliteFitnessH">Elite Fitness</h3>
+          <p class="case-tag">Membership app &middot; Phnom Penh &middot; In development</p>
+        </div>
+        <div class="mmx-elite-layout">
+          <figure class="mmx-elite-film">
+            <video controls playsinline preload="none" width="1280" height="720" poster="videos/elite-fitness/elite-fitness-poster.jpg" aria-label="Elite Fitness product demo, English audio with Khmer captions">
+              <source src="videos/elite-fitness/elite-fitness-demo.mp4" type="video/mp4">
+              <a href="videos/elite-fitness/elite-fitness-demo.mp4">Watch the Elite Fitness product demo</a>
+            </video>
+            <figcaption class="mmx-note">48-second product demo &middot; English audio with Khmer captions</figcaption>
+          </figure>
+          <div class="mmx-card">
+            <p lang="km">សមាជិកបង្ហាញ QR Code ដើម្បីចូលហាត់។ បុគ្គលិកឃើញស្ថានភាពសមាជិកភាពភ្លាមៗ ហើយម្ចាស់ក្លឹបអាចតាមដានការចូលហាត់ក្នុងប្រព័ន្ធតែមួយ។</p>
+            <p>We’re building a check-in and membership system for Elite Fitness that gives members, staff and the owner the same up-to-date record.</p>
+            <dl class="mmx-elite-details">
+              <dt>Members</dt>
+              <dd>Show a personal QR pass and check the membership expiry date on their phone.</dd>
+              <dt>Front desk</dt>
+              <dd>Scan a QR or enter an existing member number. See right away whether the membership is active, and log each check-in automatically.</dd>
+              <dt>Owner</dt>
+              <dd>Search member records, manage expiry dates, review attendance and peak hours, and follow up with members whose plans are due to expire.</dd>
+              <dt>In development</dt>
+              <dd>Plan purchases, renewals and changes, ABA Pay/KHQR payments, club orders and referral rewards. We hope to pilot at Elite Fitness BTK.</dd>
+            </dl>
+            <div class="apps-cta"><a class="btn" href="/elite-fitness-demo/">Try the interactive demo</a><a class="more" href="#contact" data-service="App services">Talk to us about your app</a></div>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
 
