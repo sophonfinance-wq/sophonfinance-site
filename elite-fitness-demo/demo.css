@@ -35,7 +35,7 @@ input,select { width:100%; min-height:44px; padding:9px 12px; border-radius:10px
 .state { padding:10px; border:1px solid currentColor; border-radius:10px; text-align:center; font-weight:700; }
 .state.ok { color:var(--green); }
 .state.stop { color:var(--red); }
-.result { text-align:left; }
+.result { text-align:left; font-size:1.1rem; scroll-margin:96px 0 24px; }
 .actions { display:flex; flex-wrap:wrap; gap:7px; }
 .number-row { flex-wrap:nowrap; margin-top:5px; }
 .number-row button { flex:none; }

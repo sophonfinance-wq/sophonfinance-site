@@ -104,8 +104,14 @@ function renderMetrics() {
     : 'Busiest hour appears after the first successful check-in.';
 }
 
-function setExpiry(member, days) {
-  member.until = dateFromToday(days);
+function addDays(iso, days) {
+  const date = new Date(iso + 'T00:00:00Z');
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+function setExpiry(member, until) {
+  member.until = until;
   renderMember();
   renderOwnerMembers();
   renderMetrics();
@@ -118,7 +124,7 @@ function renderOwnerMembers() {
     const item = entry(`${member.name} · #${member.number} · ${active(member) ? 'Active until' : 'Expired'} ${readableDate(member.until)}`);
     for (const [label, days] of [['Activate for 30 days', 30], ['Expire pass', -1]]) {
       addAction(item, label, () => {
-        setExpiry(member, days);
+        setExpiry(member, dateFromToday(days));
         byId('owner-feedback').textContent = member.name + '’s pass was updated.';
       });
     }
@@ -149,6 +155,7 @@ function checkIn(member) {
   renderResult();
   renderLog();
   renderMetrics();
+  byId('scan-result').scrollIntoView({ block: 'nearest' });
 }
 
 function openRole(role) {
@@ -307,7 +314,9 @@ byId('try-pass').addEventListener('click', () => {
   checkIn(memberSelected());
 });
 byId('renew').addEventListener('click', () => {
-  setExpiry(memberSelected(), 30);
+  const member = memberSelected();
+  // Renewing early adds to the days already paid for.
+  setExpiry(member, addDays(active(member) ? member.until : dateFromToday(0), 30));
   byId('member-feedback').textContent = 'Demo payment confirmed. This pass is now active.';
 });
 byId('order').addEventListener('click', () => {
