@@ -1050,6 +1050,12 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
 .mmx-proj h3{ font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif; font-weight:400; font-size:38px; line-height:1; letter-spacing:.01em; color:var(--ink); margin:0; }
 .mmx-proj .case-tag{ margin:0; }
 .mmx-stage + .mmx-proj{ margin-top:56px; padding-top:40px; border-top:1px solid var(--line); }
+.mmx-fit{ margin-top:56px; padding-top:40px; border-top:1px solid var(--line); scroll-margin-top:88px; }
+.mmx-fit-title{ align-items:center; gap:10px 16px; }
+.mmx-fit-layout{ display:grid; grid-template-columns:minmax(280px,380px) minmax(0,1fr); gap:22px; align-items:start; }
+.mmx-fit-demo{ display:block; width:100%; height:780px; border:1px solid var(--line); border-radius:20px; background:#eaf7f5; }
+.mmx-fit-layout h4{ color:var(--ink); margin:0 0 8px; font-size:21px; }
+@media (max-width:720px){ .mmx-fit-layout{ grid-template-columns:minmax(0,1fr); } .mmx-fit{ margin-top:36px; padding-top:28px; } }
 .mmx-elite{ margin-top:56px; padding-top:40px; border-top:1px solid var(--line); scroll-margin-top:88px; }
 .mmx-elite-layout{ display:grid; grid-template-columns:minmax(0, 1.45fr) minmax(0, 1fr); grid-template-areas:"film overview" "demo overview"; align-items:start; gap:24px; }
 .mmx-elite-film{ grid-area:film; margin:0; min-width:0; }
@@ -1395,7 +1401,7 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
       <div class="mmx-head">
         <p class="case-tag">App building &middot; Custom made</p>
         <h2 id="mmxH">Custom mobile <span class="acc">apps.</span></h2>
-        <p class="mmx-lead">We design and build your own app for iPhone, Android and the web, made to order around your business and your brand. Recent work includes Laser White Smile and the Elite Fitness membership app in development.</p>
+        <p class="mmx-lead">We design and build your own app for iPhone, Android and the web, made to order around your business and your brand. Recent work includes Laser White Smile, F1 Nutrition and the Elite Fitness membership app in development.</p>
         <div class="apps-cta"><a class="btn" href="#contact" data-service="App services">Start your app</a><a class="more" href="https://getlaserwhite.com" target="_blank" rel="noopener">Visit getlaserwhite.com</a></div>
       </div>
       <div class="mmx-proj">
@@ -1441,6 +1447,22 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
           </div>
         </div>
       </div>
+      <section class="mmx-fit" id="f1-nutrition" aria-labelledby="fitNutritionH">
+        <div class="mmx-proj mmx-fit-title">
+          <img src="assets/fast-finance-mark.svg" width="40" height="40" alt="">
+          <h3 id="fitNutritionH">F1 Nutrition</h3>
+          <p class="case-tag">Nutrition &amp; activity app</p>
+        </div>
+        <div class="mmx-fit-layout">
+          <iframe class="mmx-fit-demo" src="/f1-nutrition/" loading="lazy" title="F1 Nutrition interactive demo"></iframe>
+          <article class="mmx-card">
+            <h4>Try the app with a sample day</h4>
+            <p>Log a meal and watch your calories, protein, carbs and fat update. Add water or a sample walk, preview your weight in kilograms, and take a nutrition quiz.</p>
+            <p>Choose <strong>All demos</strong> to explore meals, targets, steps and games.</p>
+            <a class="more" href="/f1-nutrition/">Open the full demo</a>
+          </article>
+        </div>
+      </section>
       <section class="mmx-elite" id="elite-fitness" aria-labelledby="eliteFitnessH">
         <div class="mmx-proj">
           <h3 id="eliteFitnessH">Elite Fitness</h3>
@@ -1992,7 +2014,7 @@ document.querySelectorAll('.mmx-phone').forEach(function(d){ var f=d.querySelect
     f.style.top=inset+'px'; f.style.height=Math.round((d.clientHeight-inset*2)/k)+'px'; f.style.transform='scale('+k+')'; d.style.setProperty('--mmx-inset', inset+'px'); }
   fit(); addEventListener('resize', fit); if('ResizeObserver' in window) new ResizeObserver(fit).observe(d); });
 </script>
-<script src="assets/chat.js?v=portfolio" defer></script>
+<script src="assets/chat.js?v=portfolio-nutrition" defer></script>
 <script src="assets/fx.js?v=2" defer></script>
   <script src="/elite-fitness-demo/embed.js" defer></script>
 </body>
