@@ -18,3 +18,11 @@ if (demoFrame) {
   demoFrame.addEventListener('load', resizeDemo);
   if (demoFrame.contentDocument?.readyState === 'complete') resizeDemo();
 }
+
+// One film at a time: starting one pauses the others.
+const eliteFilms = document.querySelectorAll('.mmx-elite-films video');
+eliteFilms.forEach((film) => {
+  film.addEventListener('play', () => {
+    eliteFilms.forEach((other) => { if (other !== film) other.pause(); });
+  });
+});

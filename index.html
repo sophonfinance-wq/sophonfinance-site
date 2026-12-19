@@ -1065,15 +1065,22 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
 .mmx-elite-play-head h4{ margin:0; color:var(--ink); font-size:20px; line-height:1.2; }
 .mmx-elite-play-head a{ color:var(--blue); font-size:14px; }
 .mmx-elite-frame{ display:block; width:100%; height:940px; border:0; border-radius:16px; background:#0d0d0d; }
-.mmx-elite-film video{ display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:16px; background:#0d0d0d; }
-.mmx-elite-film figcaption{ margin-top:8px; }
+.mmx-elite-films{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; margin:0 0 12px; }
+.mmx-elite-films figure{ margin:0; min-width:0; }
+.mmx-elite-films video{ display:block; width:100%; height:auto; aspect-ratio:9/16; border-radius:16px; background:#0d0d0d; }
+.mmx-elite-films figcaption{ margin-top:8px; color:var(--text-2); font-size:14px; line-height:1.4; }
+.mmx-elite-films strong{ display:block; color:var(--ink); font-size:16px; }
 .mmx-elite-details{ margin:0; }
 .mmx-elite-details dt{ margin:14px 0 3px; color:var(--ink); font-weight:700; }
 .mmx-elite-details dt:first-child{ margin-top:0; }
 .mmx-elite-details dd{ margin:0; color:var(--text-2); font-size:15.5px; }
 .mmx-elite .apps-cta{ margin-top:22px; }
 @media (max-width:860px){ .mmx-elite-layout{ grid-template-columns:1fr; grid-template-areas:"film" "demo" "overview"; gap:16px; } }
-@media (max-width:600px){ .mmx-elite{ margin-top:36px; padding-top:28px; } }
+@media (max-width:600px){
+  .mmx-elite{ margin-top:36px; padding-top:28px; }
+  .mmx-elite-films{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding-bottom:6px; }
+  .mmx-elite-films figure{ flex:0 0 74%; scroll-snap-align:start; }
+}
 .mmx-reels{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 12px; }
 .mmx-reels video{ display:block; width:100%; height:auto; aspect-ratio:9/16; object-fit:cover; border-radius:12px; border:1px solid var(--line); background:#fff; }
 @media (max-width:1180px){ .mmx-stage{ grid-template-columns:1fr; } .mmx-demo{ position:static; } }
@@ -1469,13 +1476,32 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
           <p class="case-tag">Membership app &middot; Phnom Penh &middot; In development</p>
         </div>
         <div class="mmx-elite-layout">
-          <figure class="mmx-elite-film">
-            <video controls playsinline preload="none" width="1920" height="1080" poster="videos/elite-fitness/elite-fitness-one-scan-poster.jpg" aria-label="Elite Fitness product demo, English audio with Khmer captions">
-              <source src="videos/elite-fitness/elite-fitness-one-scan.mp4" type="video/mp4">
-              <a href="videos/elite-fitness/elite-fitness-one-scan.mp4">Watch the Elite Fitness product demo</a>
-            </video>
-            <figcaption class="mmx-note">32-second product demo &middot; English audio with Khmer captions &middot; Sample data</figcaption>
-          </figure>
+          <div class="mmx-elite-film">
+            <div class="mmx-elite-films" role="group" aria-label="Elite Fitness films" tabindex="0">
+              <figure>
+                <video controls playsinline preload="none" width="1080" height="1920" poster="videos/elite-fitness/film-one-scan-poster.jpg" aria-label="One Scan, a 20-second Elite Fitness film, English audio with Khmer captions">
+                  <source src="videos/elite-fitness/film-one-scan.mp4" type="video/mp4">
+                  <a href="videos/elite-fitness/film-one-scan.mp4">Watch One Scan</a>
+                </video>
+                <figcaption><strong>One Scan</strong>A member checks in with one scan.</figcaption>
+              </figure>
+              <figure>
+                <video controls playsinline preload="none" width="1080" height="1920" poster="videos/elite-fitness/film-the-rush-poster.jpg" aria-label="The Rush, a 20-second Elite Fitness film, English audio with Khmer captions">
+                  <source src="videos/elite-fitness/film-the-rush.mp4" type="video/mp4">
+                  <a href="videos/elite-fitness/film-the-rush.mp4">Watch The Rush</a>
+                </video>
+                <figcaption><strong>The Rush</strong>A busy morning at the front desk.</figcaption>
+              </figure>
+              <figure>
+                <video controls playsinline preload="none" width="1080" height="1920" poster="videos/elite-fitness/film-not-at-the-door-poster.jpg" aria-label="Not at the Door, a 20-second Elite Fitness film, English audio with Khmer captions">
+                  <source src="videos/elite-fitness/film-not-at-the-door.mp4" type="video/mp4">
+                  <a href="videos/elite-fitness/film-not-at-the-door.mp4">Watch Not at the Door</a>
+                </video>
+                <figcaption><strong>Not at the Door</strong>The owner sees the day on a phone.</figcaption>
+              </figure>
+            </div>
+            <p class="mmx-note">20-second films made with AI &middot; English audio with Khmer captions &middot; Sample data</p>
+          </div>
           <section class="mmx-elite-play" aria-labelledby="elitePlayH">
             <div class="mmx-elite-play-head">
               <h4 id="elitePlayH">Try the app</h4>
@@ -1485,8 +1511,12 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
               title="Interactive Elite Fitness membership and QR check-in demo" loading="lazy" allow="camera"></iframe>
           </section>
           <div class="mmx-card mmx-elite-overview">
-            <p lang="km">សមាជិកគ្រាន់តែបើក QR លើទូរស័ព្ទ រួចស្កេនចូល។ អេក្រង់បុគ្គលិកឡើងពណ៌បៃតង ឬពណ៌ក្រហមបើសមាជិកភាពផុតកំណត់។ F1 Finance កំពុងបង្កើតកម្មវិធីនេះសម្រាប់ Elite Fitness BTK ហើយយើងសង្ឃឹមថានឹងដាក់ឱ្យប្រើនៅទីនោះឆាប់ៗនេះ។</p>
-            <p>We’re building a check-in and membership app for Elite Fitness BTK, and we hope to launch it there soon. Members scan themselves in, and staff and the owner see the same up-to-date record.</p>
+            <p lang="km"><strong>បញ្ហា៖</strong> នៅក្លឹបហាត់ប្រាណជាច្រើន បុគ្គលិកត្រូវពិនិត្យសមាជិកភាពដោយដៃ ហើយម្ចាស់ពិបាកដឹងថាថ្ងៃនេះមានអ្នកមកហាត់ប៉ុន្មាននាក់។</p>
+            <p lang="km"><strong>ដំណោះស្រាយ៖</strong> សមាជិកបង្ហាញ QR លើទូរស័ព្ទ ហើយស្កេនមួយដងនៅតុទទួលភ្ញៀវ អេក្រង់បុគ្គលិកចេញពណ៌បៃតងបើសមាជិកភាពនៅមានសុពលភាព ពណ៌ក្រហមបើផុតកំណត់។</p>
+            <p><strong>The problem:</strong> At many gyms, staff check memberships by hand, and owners cannot easily see how many people came in today.</p>
+            <p><strong>Our solution:</strong> Members show a QR pass on their phone and scan in once at the front desk. The staff screen turns green if the membership is active, red if expired.</p>
+            <p lang="km">F1 Finance កំពុងបង្កើតកម្មវិធីនេះសម្រាប់ Elite Fitness BTK ហើយយើងសង្ឃឹមថានឹងដាក់ឱ្យប្រើនៅទីនោះឆាប់ៗនេះ។</p>
+            <p>We’re building this app for Elite Fitness BTK, and we hope to launch it there soon.</p>
             <dl class="mmx-elite-details">
               <dt>Members</dt>
               <dd>Open a personal QR pass on their phone, scan in at the front desk, and see their visits and expiry date. No email needed to join.</dd>
