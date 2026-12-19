@@ -1,0 +1,10 @@
+{
+  "name": "Elite Fitness demo",
+  "short_name": "Elite Fitness",
+  "start_url": "/elite-fitness-demo/",
+  "scope": "/elite-fitness-demo/",
+  "display": "standalone",
+  "background_color": "#0D0D0D",
+  "theme_color": "#0D0D0D",
+  "icons": [{ "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }]
+}

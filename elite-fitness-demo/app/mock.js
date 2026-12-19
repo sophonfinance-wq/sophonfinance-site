@@ -1,0 +1,177 @@
+'use strict';
+// Sample data for the public demo. The app runs unchanged; every request it makes is answered here,
+// on this device. Nothing is sent anywhere and no real member data is used.
+(() => {
+  const API = 'https://demo.invalid';
+  const STORE = 'eliteDemoDb';
+  const params = new URLSearchParams(location.search);
+  const DAY = 86400000;
+  const iso = (ms) => new Date(ms).toISOString();
+  const day = (ms = Date.now()) => iso(ms + 7 * 3600000).slice(0, 10); // Phnom Penh is UTC+7 all year
+  const plus = (n) => day(Date.now() + n * DAY);
+  const hex = (n) => n.toString(16).padStart(12, '0');
+  const uid = (n) => `00000000-0000-4000-8000-${hex(n)}`;
+  // The same on every device, so one phone can scan the pass shown on another.
+  const token = (n) => `e117ef17-0000-4000-8000-${hex(n)}b7c0de00-0000-4000-9000-${hex(n * 7919)}`;
+
+  function seed() {
+    const people = [
+      ['Lim Sokha', 28], ['Sok Dara', 44], ['Kim Visal', 3], ['Ly Sovann', 90], ['Meas Bopha', 5], ['Phan Rithy', -4],
+      ['Seng Malis', 61], ['Nou Kunthea', 17], ['Chan Sreyneang', 33], ['Heng Piseth', 120], ['Keo Chanthy', 52], ['Pich Ratana', 75],
+      ['Ros Samnang', 41], ['Sam Sreymom', 24], ['Tep Vuthy', 88], ['Touch Leakena', 19], ['Uk Sopheap', 64], ['Va Monika', 37],
+      ['Yim Kosal', 29], ['Chea Davy', 55], ['Chhim Borey', 101], ['Doung Thida', 46], ['Eang Makara', 13], ['Hor Sreyleak', 71],
+      ['Khun Phalla', 22], ['Long Veasna', 83], ['Mao Sothea', 59], ['Neang Pisey', 31], ['Oum Rachana', 94], ['Prak Sambath', 48],
+      ['San Kimheng', 26], ['Suon Chenda', 67], ['Thach Narong', 39], ['Ung Sreypov', 15], ['Yos Vannak', 110], ['Chhay Molika', 50],
+    ];
+    const members = people.map(([name, d], i) => ({
+      id: uid(100 + i), name, phone: '', member_number: String(20001 + i), role: 'member',
+      active_until: plus(d), qr_token: token(i + 1), has_login: i === 0, created_at: iso(Date.now() - 90 * DAY),
+    }));
+    for (const [id, name, role] of [[uid(1), 'Elite Owner', 'owner'], [uid(2), 'Front Desk', 'staff']]) {
+      members.push({ id, name, phone: '', member_number: null, role, active_until: null, qr_token: token(900 + members.length), has_login: true, created_at: iso(Date.now() - 90 * DAY) });
+    }
+    const checkins = [];
+    const midnight = Date.parse(`${day()}T00:00:00+07:00`);
+    const visit = (m, at) => {
+      if (at < Date.now() - 60000) checkins.push({ id: uid(5000 + checkins.length), member_id: m.id, scanned_at: iso(at), result: 'ok', member_name: m.name, active_until_at_scan: m.active_until, by_user: uid(2) });
+    };
+    const active = members.filter((m) => m.role === 'member' && m.active_until >= day());
+    const minutes = [304, 311, 318, 326, 333, 341, 352, 362, 365, 369, 373, 377, 381, 385, 389, 393, 397, 402, 407, 413, 421, 428, 435, 442, 450, 458, 467, 476, 484, 493, 1020, 1034, 1049, 1063];
+    minutes.forEach((min, i) => visit(active[(i + 1) % (active.length - 2)], midnight + min * 60000));
+    active.slice(0, -2).forEach((m, i) => visit(m, midnight - DAY + minutes[i % minutes.length] * 60000));
+    [3, 5, 6, 8, 10, 12, 13].forEach((d, i) => visit(members[0], midnight - d * DAY + (366 + i * 5) * 60000));
+    return { day: day(), members, checkins };
+  }
+
+  let db;
+  try { db = JSON.parse(sessionStorage.getItem(STORE)); } catch { db = null; }
+  if (!db || db.day !== day()) db = seed();
+  const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify(db)); } catch { /* private mode: keep in memory */ } };
+  save();
+
+  const b64 = (o) => btoa(JSON.stringify(o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const ids = { member: uid(100), staff: uid(2), owner: uid(1) };
+  function session(role) {
+    const id = ids[role];
+    const exp = Math.floor(Date.now() / 1000) + 30 * 86400;
+    return {
+      access_token: `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: id, exp, role: 'authenticated' })}.demo`,
+      token_type: 'bearer', expires_in: 30 * 86400, expires_at: exp, refresh_token: `demo-${role}`,
+      user: { id, aud: 'authenticated', role: 'authenticated', email: `${role}@demo.invalid`, app_metadata: {}, user_metadata: {}, created_at: iso(Date.now()) },
+    };
+  }
+  const as = params.get('as');
+  if (ids[as]) localStorage.setItem('sb-demo-auth-token', JSON.stringify(session(as)));
+  if (params.get('intro') === '0') {
+    // Switching roles skips the launch animation by using the app's own reduced-motion path.
+    const match = window.matchMedia.bind(window);
+    window.matchMedia = (q) => (/prefers-reduced-motion/.test(q)
+      ? { matches: true, media: q, onchange: null, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent: () => true } : match(q));
+  }
+
+  const byName = (a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : a.id < b.id ? -1 : 1);
+  const newest = (a, b) => (a.scanned_at < b.scanned_at ? 1 : a.scanned_at > b.scanned_at ? -1 : a.id < b.id ? 1 : -1);
+  const isOn = (m) => !!m.active_until && m.active_until >= day();
+  const brief = ({ id, name, active_until }) => ({ id, name, active_until });
+
+  const rpc = {
+    record_scan({ p_token, p_scan_id }, who) {
+      const m = db.members.find((x) => x.qr_token === p_token);
+      let row = db.checkins.find((c) => c.id === p_scan_id);
+      if (!row) {
+        row = { id: p_scan_id, member_id: m?.id ?? null, scanned_at: iso(Date.now()), result: !m ? 'unknown' : isOn(m) ? 'ok' : 'expired', member_name: m?.name ?? null, active_until_at_scan: m?.active_until ?? null, by_user: who };
+        db.checkins.push(row);
+      }
+      return [{ result: row.result, name: row.member_name, active_until: row.active_until_at_scan }];
+    },
+    record_member_number({ p_member_number, p_scan_id }, who) {
+      const m = db.members.find((x) => x.member_number && x.member_number === p_member_number.trim());
+      return rpc.record_scan({ p_token: m?.qr_token, p_scan_id }, who);
+    },
+    today_checkins({ p_before, p_before_id }) {
+      return db.checkins.filter((c) => day(Date.parse(c.scanned_at)) === day()
+        && (!p_before || c.scanned_at < p_before || (c.scanned_at === p_before && c.id < p_before_id))).sort(newest).slice(0, 40);
+    },
+    owner_members({ p_query = '', p_after_name, p_after_id }) {
+      const q = p_query.trim().toLowerCase();
+      return db.members.filter((m) => (!q || m.name.toLowerCase().includes(q) || m.phone.includes(q) || (m.member_number ?? '').includes(q.replace(/^#+/, '') || '\n'))
+        && (!p_after_name || m.name > p_after_name || (m.name === p_after_name && m.id > p_after_id))).sort(byName).slice(0, 40);
+    },
+    owner_dashboard({ p_lapse_days, p_expiry_days }) {
+      const active = db.members.filter((m) => m.role === 'member' && isOn(m));
+      const good = db.checkins.filter((c) => c.result === 'ok');
+      const today = good.filter((c) => day(Date.parse(c.scanned_at)) === day());
+      const hours = Array(24).fill(0);
+      today.forEach((c) => { hours[new Date(Date.parse(c.scanned_at) + 7 * 3600000).getUTCHours()] += 1; });
+      const since = iso(Date.now() - p_lapse_days * DAY);
+      const seen = new Set(good.filter((c) => c.scanned_at >= since).map((c) => c.member_id));
+      return {
+        today_count: today.length, active_count: active.length, hours,
+        lapsing: active.filter((m) => !seen.has(m.id)).sort(byName).map(brief),
+        expiring: active.filter((m) => m.active_until <= plus(p_expiry_days)).sort((a, b) => (a.active_until < b.active_until ? -1 : 1)).map(brief),
+      };
+    },
+    add_member({ p_id, p_name, p_member_number, p_phone = '', p_active_until = null }) {
+      if (db.members.some((m) => m.member_number === p_member_number && m.id !== p_id)) return taken;
+      if (!db.members.some((m) => m.id === p_id)) {
+        db.members.push({ id: p_id, name: p_name.trim(), phone: p_phone.trim(), member_number: p_member_number, role: 'member', active_until: p_active_until, qr_token: `${crypto.randomUUID()}${crypto.randomUUID()}`, has_login: false, created_at: iso(Date.now()) });
+      }
+      return p_id;
+    },
+  };
+  const taken = { failed: 409, code: '23505', message: 'That number is already in use.' };
+
+  function answer(url, method, body, headers) {
+    const path = url.pathname;
+    let who = null;
+    try { who = JSON.parse(atob((headers.get('authorization') || '').split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub; } catch { /* signed out */ }
+    if (path === '/auth/v1/token') {
+      const text = `${body.email ?? ''}${body.refresh_token ?? ''}`.toLowerCase();
+      return session(/owner/.test(text) ? 'owner' : /staff|desk/.test(text) ? 'staff' : 'member');
+    }
+    if (path === '/auth/v1/logout') return {};
+    if (path === '/auth/v1/user') return session(Object.keys(ids).find((r) => ids[r] === who) ?? 'member').user;
+    const call = /^\/rest\/v1\/rpc\/(\w+)$/.exec(path);
+    if (call && rpc[call[1]]) return rpc[call[1]](body, who);
+    const eq = (k) => url.searchParams.get(k)?.replace(/^eq\./, '');
+    if (path === '/rest/v1/members') {
+      const m = db.members.find((x) => x.id === eq('id'));
+      if (method === 'PATCH' && m) {
+        if (body.member_number && db.members.some((x) => x !== m && x.member_number === body.member_number)) return taken;
+        Object.assign(m, body);
+      }
+      return m ? [m] : [];
+    }
+    if (path === '/rest/v1/checkins') {
+      const before = /scanned_at\.lt\.([^,]+),.*id\.lt\.([^)]+)\)/.exec(url.searchParams.get('or') ?? '');
+      return db.checkins.filter((c) => c.member_id === eq('member_id') && (!eq('result') || c.result === eq('result'))
+        && (!before || c.scanned_at < before[1] || (c.scanned_at === before[1] && c.id < before[2])))
+        .sort(newest).slice(0, Number(url.searchParams.get('limit') ?? 40));
+    }
+    return { failed: 400, code: 'demo', message: 'Not part of this demo.' };
+  }
+
+  const realFetch = window.fetch.bind(window);
+  window.fetch = async (input, init) => {
+    const href = typeof input === 'string' ? input : input.url ?? String(input);
+    if (!href.startsWith(API)) return realFetch(input, init);
+    const request = new Request(input, init);
+    const text = request.method === 'GET' ? '' : await request.text();
+    await new Promise((r) => setTimeout(r, 120));
+    if (init?.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+    let out = answer(new URL(href), request.method, text ? JSON.parse(text) : {}, request.headers);
+    save();
+    const failed = out?.failed;
+    if (!failed && Array.isArray(out) && /pgrst\.object/.test(request.headers.get('accept') ?? '')) out = out[0] ?? null;
+    return new Response(JSON.stringify(out), { status: failed ?? 200, headers: { 'Content-Type': 'application/json' } });
+  };
+
+  // Lets the demo controls act as the USB scanner on the front desk: it types the code, then Enter.
+  const passes = { active: token(1), expired: token(6), unknown: 'x'.repeat(72) };
+  window.eliteScan = (which) => {
+    const key = (code) => window.dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true, cancelable: true }));
+    for (const c of passes[which]) key(c === '-' ? 'Minus' : /\d/.test(c) ? `Digit${c}` : `Key${c.toUpperCase()}`);
+    key('Enter');
+  };
+  window.eliteReset = () => sessionStorage.removeItem(STORE);
+})();

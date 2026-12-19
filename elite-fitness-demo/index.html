@@ -2,112 +2,42 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Try the Elite Fitness QR check-in and membership management demo by F1 Finance.">
-  <title>Elite Fitness · Interactive app demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Try the Elite Fitness QR check-in and membership app by F1 Finance.">
+  <meta name="theme-color" content="#0D0D0D">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Elite Fitness">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="app.webmanifest">
+  <title>Elite Fitness app demo</title>
   <script>if (new URLSearchParams(location.search).get("embed") === "1") document.documentElement.classList.add("embedded");</script>
-  <link rel="stylesheet" href="demo.css">
-  <script src="demo.js" defer></script>
+  <link rel="stylesheet" href="demo.css?v=2">
+  <script src="demo.js?v=2" defer></script>
 </head>
 <body>
-  <header class="top wrap">
-    <a href="/#elite-fitness" class="back">← Back to F1 Finance</a>
-    <p class="embed-note">Sample accounts and simulated payments</p>
-    <button type="button" class="quiet" id="reset">Reset demo</button>
-  </header>
-  <main class="wrap">
-    <section class="intro">
-      <img class="logo" src="assets/elite-mark.png" width="78" height="92" alt="Elite Fitness">
-      <div>
-        <p class="eyebrow">Elite Fitness · BTK, Phnom Penh</p>
-        <h1>Membership &amp; QR check-in</h1>
-        <p lang="km">សាកល្បងការចូលហាត់ដោយស្កេន QR និងការគ្រប់គ្រងសមាជិកភាព។</p>
-        <p>Try the member pass, scan at the front desk, and see the same visit on the owner dashboard. This demo uses sample accounts and simulated payments.</p>
+  <main>
+    <header class="bar">
+      <div class="roles" role="group" aria-label="View the app as">
+        <button type="button" data-role="member" aria-pressed="true">Member</button>
+        <button type="button" data-role="staff" aria-pressed="false">Front desk</button>
+        <button type="button" data-role="owner" aria-pressed="false">Owner</button>
       </div>
-    </section>
-    <nav class="roles" aria-label="Demo roles">
-      <button type="button" data-role="member" aria-current="page">Member</button>
-      <button type="button" data-role="desk">Front desk</button>
-      <button type="button" data-role="owner">Owner</button>
-    </nav>
-    <section id="member" class="board" aria-labelledby="member-heading">
-      <article class="card pass">
-        <p class="eyebrow">Member pass</p>
-        <h2 id="member-heading">Your entry pass</h2>
-        <label for="demo-member">Sample member</label>
-        <select id="demo-member">
-          <option value="active">Dara Sok · #11871</option>
-          <option value="expired">Sophea Chan · #11872</option>
-        </select>
-        <img id="member-qr" class="entry-code" src="assets/qr-active.png" width="264" height="264" alt="Demo QR entry pass for Dara Sok">
-        <p id="member-status" class="state"></p>
-        <button type="button" id="try-pass" class="primary">Try this pass at the front desk</button>
-      </article>
-      <article class="card">
-        <p class="eyebrow">Membership &amp; club orders</p>
-        <h2>Manage your visit</h2>
-        <p>Renew the sample membership and scan the same pass again to see the updated result.</p>
-        <button type="button" id="renew" class="primary">Simulate ABA Pay renewal</button>
-        <h3>Club shop</h3>
-        <p>Protein shake · $3.00</p>
-        <button type="button" id="order">Place sample order</button>
-        <p id="member-feedback" class="feedback" role="status"></p>
-      </article>
-    </section>
-    <section id="desk" class="board" aria-labelledby="desk-heading" hidden>
-      <article class="card">
-        <p class="eyebrow">Front desk</p>
-        <h2 id="desk-heading">Check in a member</h2>
-        <p id="scan-result" class="state result" role="status">Ready to scan</p>
-        <p>Use a sample pass, enter a member number, or scan the demo QR from another screen.</p>
-        <div class="actions">
-          <button type="button" data-scan="active">Dara’s QR</button>
-          <button type="button" data-scan="expired">Sophea’s QR</button>
-          <button type="button" data-scan="unknown">Unknown QR</button>
-        </div>
-        <form id="number-form">
-          <label for="member-number">Member number</label>
-          <div class="actions number-row">
-            <input id="member-number" inputmode="numeric" pattern="[0-9]+" maxlength="12" placeholder="11871" required>
-            <button class="primary" type="submit">Check in</button>
-          </div>
-        </form>
-        <div class="actions">
-          <button type="button" id="camera">Scan with camera</button>
-          <label class="button file-picker" for="qr-file">Scan a QR image<input type="file" id="qr-file" accept="image/*"></label>
-        </div>
-        <video hidden id="scanner-video" playsinline muted aria-label="QR scanner camera preview"></video>
-        <p id="scan-help" class="feedback" role="status"></p>
-      </article>
-      <article class="card">
-        <h2>Desk activity</h2>
-        <h3>Recent check-ins</h3>
-        <ol id="desk-log" class="records"></ol>
-        <h3>Club orders</h3>
-        <ul id="desk-orders" class="records"></ul>
-      </article>
-    </section>
-    <section id="owner" class="board" aria-labelledby="owner-heading" hidden>
-      <article class="card">
-        <p class="eyebrow">Owner dashboard</p>
-        <h2 id="owner-heading">Club activity</h2>
-        <div class="metrics">
-          <div><span id="visits">0</span>Successful visits</div>
-          <div><span id="active-count">0</span>Active members</div>
-          <div><span id="pending-count">0</span>Open orders</div>
-        </div>
-        <p class="feedback" id="peak"></p>
-        <h3>Check-in history</h3>
-        <ol id="owner-log" class="records"></ol>
-      </article>
-      <article class="card">
-        <h2>Manage members</h2>
-        <label for="member-search">Search by name or member number</label>
-        <input id="member-search" type="search" placeholder="Dara or 11871">
-        <ul id="owner-members" class="records"></ul>
-        <p id="owner-feedback" class="feedback" role="status"></p>
-      </article>
-    </section>
+      <div class="actions">
+        <div data-for="member"><button type="button" data-scan="active">Scan this pass at the desk</button></div>
+        <div data-for="staff" hidden><button type="button" data-scan="active">Active pass</button><button type="button" data-scan="expired">Expired pass</button><button type="button" data-scan="unknown">Unknown</button></div>
+        <div data-for="owner" hidden><span>Sample members only</span><button type="button" id="reset">Reset demo</button></div>
+      </div>
+    </header>
+    <div class="stage">
+      <div class="phone">
+        <div class="status" aria-hidden="true"><span id="clock">9:41</span><i class="island"></i><svg viewBox="0 0 68 14" width="68" height="14" fill="#fff"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M32 2.6c2.6 0 5 1 6.8 2.7l1.2-1.2A11.600 11.600 0 0 0 32 .9a11.600 11.600 0 0 0-8 3.200l1.200 1.200A9.800 9.800 0 0 1 32 2.600zm0 4c1.500 0 2.900.6 4 1.500l1.200-1.200a7.500 7.500 0 0 0-10.400 0L28 8.100c1.100-.9 2.500-1.500 4-1.500zm0 3.800-2.300 1 2.300 2.300 2.300-2.300z"/><rect x="44.500" y="1" width="19" height="11" rx="3.200" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="46" y="2.500" width="16" height="8" rx="2"/><rect x="65" y="4.500" width="1.800" height="4" rx=".9" opacity=".5"/></svg></div>
+        <iframe id="app" title="Elite Fitness app" allow="camera"></iframe>
+        <i class="homebar" aria-hidden="true"></i>
+      </div>
+    </div>
+    <p class="note">The Elite Fitness app by F1 Finance, in development. Sample members only. <a href="/#elite-fitness" target="_top">Back to F1 Finance</a></p>
   </main>
 </body>
 </html>
