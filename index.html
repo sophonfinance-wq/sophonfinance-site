@@ -1147,8 +1147,8 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0f2730" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#services">Services</a>
       <a href="#phnom-penh-3d">3D City</a>
+      <a href="#services">Services</a>
       <a href="#find-jobs-fast">Find Jobs Fast</a>
       <a href="/jobs/hr-centre/">HR Centre</a>
       <a href="/university/">University</a>
@@ -1163,6 +1163,104 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
 
 <main id="main">
 
+  <section class="pp3" id="phnom-penh-3d" aria-labelledby="pp3H">
+    <style>
+      .pp3{ padding:60px 0 56px; background:linear-gradient(180deg,#fff 0%,#eef7f5 100%); border-top:1px solid var(--line); scroll-margin-top:62px; }
+      .pp3-head{ max-width:820px; margin:0 0 24px; }
+      .pp3 h2{ font-size:clamp(32px,4.2vw,56px); line-height:1.06; margin:0 0 14px; }
+      .pp3 h2 .acc{ color:var(--blue); }
+      .pp3-lead{ font-size:19px; color:var(--text-2); margin:0 0 20px; }
+      .pp3-cta{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+      .pp3 figure{ margin:0; }
+      .pp3 video{ display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:18px; background:#dfeae8; }
+      .pp3-main video{ border-radius:22px; box-shadow:0 28px 60px -38px rgba(12,59,67,.55); }
+      .pp3 figcaption{ margin-top:10px; font-size:16px; color:var(--text-2); }
+      .pp3 figcaption b{ display:block; color:var(--text,#0f2730); font-size:18px; }
+      .pp3-films{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 20px; margin:28px 0 30px; }
+      .pp3-points{ list-style:none; padding:0; margin:0 0 22px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+      .pp3-points li{ padding:20px 22px; border:1px solid var(--line); border-radius:18px; background:#fff; font-size:17px; color:var(--text-2); }
+      .pp3-points b{ display:block; margin-bottom:6px; font-size:20px; color:var(--text,#0f2730); }
+      .pp3-plain{ margin:0; font-size:16px; color:var(--text-2); }
+      @media (max-width:820px){
+        .pp3{ padding:38px 0 40px; scroll-margin-top:44px; }
+        .pp3-lead{ font-size:17px; }
+        .pp3-films{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 12px; }
+        .pp3 figcaption{ font-size:15px; } .pp3 figcaption b{ font-size:16px; }
+        .pp3-points{ grid-template-columns:1fr; gap:12px; }
+        .pp3-cta .btn, .pp3-cta .more{ width:100%; justify-content:center; text-align:center; }
+      }
+    </style>
+    <div class="wrap">
+      <div class="pp3-head">
+        <p class="case-tag">F1 3D Real Estate &middot; Public preview</p>
+        <h2 id="pp3H">Fly over Phnom Penh. <span class="acc">Tap any place.</span></h2>
+        <p class="pp3-lead">Phnom Penh in 3D, updated for December 2026. More than 26,000 places, 116 boreys, hotels, car dealers, flights and buses on one map, in your phone browser.</p>
+        <div class="pp3-cta"><a class="btn" href="https://phnom-penh-3d.pages.dev/" target="_blank" rel="noopener">Open the 3D city</a><a class="more" href="https://wa.me/85515216917?text=Hello%2C%20I%20saw%20Phnom%20Penh%203D%20on%20sophonfinance.com.%20I%20am%20a%20developer%20or%20owner%20and%20I%20would%20like%20to%20show%20my%20property%20on%20it." target="_blank" rel="noopener">Developers and owners: WhatsApp us</a></div>
+      </div>
+      <figure class="pp3-main">
+        <video controls muted playsinline webkit-playsinline preload="none" poster="assets/pp3d/city-tour.jpg" width="1280" height="720" aria-label="City tour of Phnom Penh, 3D model film"><source src="videos/pp3d/city-tour-small.mp4" type="video/mp4" media="(max-width: 820px)"><source src="videos/pp3d/city-tour.mp4" type="video/mp4"></video>
+        <figcaption>The city tour. Phnom Penh from the air in 1 minute 40 seconds.</figcaption>
+      </figure>
+      <div class="pp3-films">
+        <figure>
+          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/car-street.jpg" width="854" height="480" aria-label="Car Street, 3D model film"><source src="videos/pp3d/car-street.mp4" type="video/mp4"></video>
+          <figcaption><b>Car Street</b>Showroom after showroom along one boulevard.</figcaption>
+        </figure>
+        <figure>
+          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/airport-close.jpg" width="854" height="480" aria-label="Techo Airport, 3D model film"><source src="videos/pp3d/airport-close.mp4" type="video/mp4"></video>
+          <figcaption><b>Techo Airport up close</b>A wavy roof over the curved terminal.</figcaption>
+        </figure>
+        <figure>
+          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/morgan-gia.jpg" width="854" height="480" aria-label="Morgan Tower and GIA Tower, 3D model film"><source src="videos/pp3d/morgan-gia.mp4" type="video/mp4"></video>
+          <figcaption><b>Morgan Tower and GIA Tower</b>Two glass towers on Koh Pich by the river.</figcaption>
+        </figure>
+        <figure>
+          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/palace-sunset.jpg" width="854" height="480" aria-label="Royal Palace, 3D model film"><source src="videos/pp3d/palace-sunset.mp4" type="video/mp4"></video>
+          <figcaption><b>Royal Palace</b>Gold roofs in the evening light.</figcaption>
+        </figure>
+        <figure>
+          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/river-night.jpg" width="854" height="480" aria-label="Riverfront at night, 3D model film"><source src="videos/pp3d/river-night.mp4" type="video/mp4"></video>
+          <figcaption><b>Riverfront at night</b>The riverfront with the city lights on.</figcaption>
+        </figure>
+        <figure>
+          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/gold-tower.jpg" width="854" height="480" aria-label="Gold Tower 42, 3D model film"><source src="videos/pp3d/gold-tower.mp4" type="video/mp4"></video>
+          <figcaption><b>Gold Tower 42</b>Golden glass, with top floors still bare concrete.</figcaption>
+        </figure>
+        <figure>
+          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/river-sunset.jpg" width="854" height="480" aria-label="Riverfront at sunset, 3D model film"><source src="videos/pp3d/river-sunset.mp4" type="video/mp4"></video>
+          <figcaption><b>Riverfront at sunset</b>The skyline and the river at sunset.</figcaption>
+        </figure>
+        <figure>
+          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/daun-penh-day.jpg" width="854" height="480" aria-label="Daun Penh, 3D model film"><source src="videos/pp3d/daun-penh-day.mp4" type="video/mp4"></video>
+          <figcaption><b>Daun Penh</b>One of 14 districts, seen from above.</figcaption>
+        </figure>
+        <figure>
+          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/palace-night.jpg" width="854" height="480" aria-label="Royal Palace at night, 3D model film"><source src="videos/pp3d/palace-night.mp4" type="video/mp4"></video>
+          <figcaption><b>Royal Palace at night</b>The palace lit up after dark.</figcaption>
+        </figure>
+        <figure>
+          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/bkk-day.jpg" width="854" height="480" aria-label="Boeng Keng Kang by day, 3D model film"><source src="videos/pp3d/bkk-day.mp4" type="video/mp4"></video>
+          <figcaption><b>BKK by day</b>Tall towers rise over low rooftops, river far behind.</figcaption>
+        </figure>
+        <figure>
+          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/stadium-day.jpg" width="854" height="480" aria-label="Olympic Stadium area, 3D model film"><source src="videos/pp3d/stadium-day.mp4" type="video/mp4"></video>
+          <figcaption><b>Olympic Stadium</b>The round stadium with apartment blocks and towers beside it.</figcaption>
+        </figure>
+        <figure>
+          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/daun-penh-sunset.jpg" width="854" height="480" aria-label="Daun Penh at sunset, 3D model film"><source src="videos/pp3d/daun-penh-sunset.mp4" type="video/mp4"></video>
+          <figcaption><b>Daun Penh at sunset</b>The cross-shaped Central Market roof in warm evening light.</figcaption>
+        </figure>
+      </div>
+      <ul class="pp3-points">
+        <li><b>Tap any place</b>Tap a building and its page opens. See homes for sale and rent, and land. Have a question? Ask us on WhatsApp.</li>
+        <li><b>26,000 places, with their logos</b>Banks, schools, clinics, caf&eacute;s, malls, markets, parks and embassies in all 14 districts. 2,860 show their own brand logo.</li>
+        <li><b>116 boreys</b>Each gated community drawn on its real outline, with the developer, its status, and whether the developer says homes are for sale.</li>
+        <li><b>Hotels, cars and motorcycles</b>Find 104 hotels, 47 car dealers and 20 motorcycle dealers, official and local. We show models and prices where the dealer publishes them. Ask us what is in stock.</li>
+        <li><b>Flights and buses</b>See flights from 20 airlines and buses from 9 companies. Open the operator&rsquo;s own booking page, or ask us to help you book.</li>
+      </ul>
+      <p class="pp3-plain">This is a computer model built from open map and satellite data, not photos. Building details are estimates. The fronts of many tall buildings in this model are our own design and may not look like the real buildings. &copy; OpenStreetMap contributors. Contains modified Copernicus Sentinel data 2026.</p>
+    </div>
+  </section>
   <section class="svc" id="services" aria-labelledby="h1">
     <div class="wrap wrap-wide">
       <div class="stage">
@@ -1239,102 +1337,6 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
         </div>
       </div>
       <a class="more demo-full" id="demoFull" href="demo/#tax-941" hidden>Open full screen</a>
-    </div>
-  </section>
-  <section class="pp3" id="phnom-penh-3d" aria-labelledby="pp3H">
-    <style>
-      .pp3{ padding:60px 0 56px; background:linear-gradient(180deg,#fff 0%,#eef7f5 100%); border-top:1px solid var(--line); scroll-margin-top:62px; }
-      .pp3-head{ max-width:820px; margin:0 0 24px; }
-      .pp3 h2{ font-size:clamp(32px,4.2vw,56px); line-height:1.06; margin:0 0 14px; }
-      .pp3 h2 .acc{ color:var(--blue); }
-      .pp3-lead{ font-size:19px; color:var(--text-2); margin:0 0 20px; }
-      .pp3-cta{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
-      .pp3 figure{ margin:0; }
-      .pp3 video{ display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:18px; background:#dfeae8; }
-      .pp3-main video{ border-radius:22px; box-shadow:0 28px 60px -38px rgba(12,59,67,.55); }
-      .pp3 figcaption{ margin-top:10px; font-size:16px; color:var(--text-2); }
-      .pp3 figcaption b{ display:block; color:var(--text,#0f2730); font-size:18px; }
-      .pp3-films{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 20px; margin:28px 0 30px; }
-      .pp3-points{ list-style:none; padding:0; margin:0 0 22px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
-      .pp3-points li{ padding:20px 22px; border:1px solid var(--line); border-radius:18px; background:#fff; font-size:17px; color:var(--text-2); }
-      .pp3-points b{ display:block; margin-bottom:6px; font-size:20px; color:var(--text,#0f2730); }
-      .pp3-plain{ margin:0; font-size:16px; color:var(--text-2); }
-      @media (max-width:820px){
-        .pp3{ padding:38px 0 40px; scroll-margin-top:44px; }
-        .pp3-lead{ font-size:17px; }
-        .pp3-films{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 12px; }
-        .pp3 figcaption{ font-size:15px; } .pp3 figcaption b{ font-size:16px; }
-        .pp3-points{ grid-template-columns:1fr; gap:12px; }
-        .pp3-cta .btn, .pp3-cta .more{ width:100%; justify-content:center; text-align:center; }
-      }
-    </style>
-    <div class="wrap">
-      <div class="pp3-head">
-        <p class="case-tag">F1 3D Real Estate &middot; Public preview</p>
-        <h2 id="pp3H">Fly over Phnom Penh. <span class="acc">Tap any place.</span></h2>
-        <p class="pp3-lead">It is hard to judge a city from another country. So our team is building Phnom Penh in 3D. See homes, hotels, car dealers, flights and buses on one map, in your phone browser.</p>
-        <div class="pp3-cta"><a class="btn" href="https://phnom-penh-3d.pages.dev/" target="_blank" rel="noopener">Open the 3D city</a><a class="more" href="https://wa.me/85515216917?text=Hello%2C%20I%20saw%20Phnom%20Penh%203D%20on%20sophonfinance.com.%20I%20am%20a%20developer%20or%20owner%20and%20I%20would%20like%20to%20show%20my%20property%20on%20it." target="_blank" rel="noopener">Developers and owners: WhatsApp us</a></div>
-      </div>
-      <figure class="pp3-main">
-        <video controls muted playsinline webkit-playsinline preload="none" poster="assets/pp3d/city-tour.jpg" width="1280" height="720" aria-label="City tour of Phnom Penh, 3D model film"><source src="videos/pp3d/city-tour-small.mp4" type="video/mp4" media="(max-width: 820px)"><source src="videos/pp3d/city-tour.mp4" type="video/mp4"></video>
-        <figcaption>The city tour. Phnom Penh from the air in 1 minute 40 seconds.</figcaption>
-      </figure>
-      <div class="pp3-films">
-        <figure>
-          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/car-street.jpg" width="854" height="480" aria-label="Car Street, 3D model film"><source src="videos/pp3d/car-street.mp4" type="video/mp4"></video>
-          <figcaption><b>Car Street</b>Showroom after showroom along one boulevard.</figcaption>
-        </figure>
-        <figure>
-          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/airport-close.jpg" width="854" height="480" aria-label="Techo Airport, 3D model film"><source src="videos/pp3d/airport-close.mp4" type="video/mp4"></video>
-          <figcaption><b>Techo Airport up close</b>A wavy roof over the curved terminal.</figcaption>
-        </figure>
-        <figure>
-          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/morgan-gia.jpg" width="854" height="480" aria-label="Morgan Tower and GIA Tower, 3D model film"><source src="videos/pp3d/morgan-gia.mp4" type="video/mp4"></video>
-          <figcaption><b>Morgan Tower and GIA Tower</b>Two glass towers on Koh Pich by the river.</figcaption>
-        </figure>
-        <figure>
-          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/palace-sunset.jpg" width="854" height="480" aria-label="Royal Palace, 3D model film"><source src="videos/pp3d/palace-sunset.mp4" type="video/mp4"></video>
-          <figcaption><b>Royal Palace</b>Gold roofs in the evening light.</figcaption>
-        </figure>
-        <figure>
-          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/river-night.jpg" width="854" height="480" aria-label="Riverfront at night, 3D model film"><source src="videos/pp3d/river-night.mp4" type="video/mp4"></video>
-          <figcaption><b>Riverfront at night</b>The riverfront with the city lights on.</figcaption>
-        </figure>
-        <figure>
-          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/gold-tower.jpg" width="854" height="480" aria-label="Gold Tower 42, 3D model film"><source src="videos/pp3d/gold-tower.mp4" type="video/mp4"></video>
-          <figcaption><b>Gold Tower 42</b>Golden glass, with top floors still bare concrete.</figcaption>
-        </figure>
-        <figure>
-          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/river-sunset.jpg" width="854" height="480" aria-label="Riverfront at sunset, 3D model film"><source src="videos/pp3d/river-sunset.mp4" type="video/mp4"></video>
-          <figcaption><b>Riverfront at sunset</b>The skyline and the river at sunset.</figcaption>
-        </figure>
-        <figure>
-          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/daun-penh-day.jpg" width="854" height="480" aria-label="Daun Penh, 3D model film"><source src="videos/pp3d/daun-penh-day.mp4" type="video/mp4"></video>
-          <figcaption><b>Daun Penh</b>One of 14 districts, seen from above.</figcaption>
-        </figure>
-        <figure>
-          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/palace-night.jpg" width="854" height="480" aria-label="Royal Palace at night, 3D model film"><source src="videos/pp3d/palace-night.mp4" type="video/mp4"></video>
-          <figcaption><b>Royal Palace at night</b>The palace lit up after dark.</figcaption>
-        </figure>
-        <figure>
-          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/bkk-day.jpg" width="854" height="480" aria-label="Boeng Keng Kang by day, 3D model film"><source src="videos/pp3d/bkk-day.mp4" type="video/mp4"></video>
-          <figcaption><b>BKK by day</b>Tall towers rise over low rooftops, river far behind.</figcaption>
-        </figure>
-        <figure>
-          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/stadium-day.jpg" width="854" height="480" aria-label="Olympic Stadium area, 3D model film"><source src="videos/pp3d/stadium-day.mp4" type="video/mp4"></video>
-          <figcaption><b>Olympic Stadium</b>The round stadium with apartment blocks and towers beside it.</figcaption>
-        </figure>
-        <figure>
-          <video class="auto" muted loop playsinline webkit-playsinline preload="none" poster="assets/pp3d/daun-penh-sunset.jpg" width="854" height="480" aria-label="Daun Penh at sunset, 3D model film"><source src="videos/pp3d/daun-penh-sunset.mp4" type="video/mp4"></video>
-          <figcaption><b>Daun Penh at sunset</b>The cross-shaped Central Market roof in warm evening light.</figcaption>
-        </figure>
-      </div>
-      <ul class="pp3-points">
-        <li><b>Tap any place</b>Tap a building and its page opens. See homes for sale and rent, and land. Have a question? Ask us on WhatsApp.</li>
-        <li><b>Hotels, cars and motorcycles</b>Find 33 hotels, 47 car dealers and 20 motorcycle dealers, official and local. We show models and prices where the dealer publishes them. Ask us what is in stock.</li>
-        <li><b>Flights and buses</b>See flights from 20 airlines and buses from 9 companies. Open the operator&rsquo;s own booking page, or ask us to help you book.</li>
-      </ul>
-      <p class="pp3-plain">This is a computer model built from open map and satellite data, not photos. Building details are estimates. The fronts of many tall buildings in this model are our own design and may not look like the real buildings. &copy; OpenStreetMap contributors. Contains modified Copernicus Sentinel data 2026.</p>
     </div>
   </section>
   <section class="qbf" id="quickbooks" aria-labelledby="qbfH">
