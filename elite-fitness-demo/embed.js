@@ -4,8 +4,11 @@ const demoFrame = document.getElementById('eliteDemoFrame');
 if (demoFrame) {
   let observer;
   function resizeDemo() {
-    const app = demoFrame.contentDocument?.body;
-    if (!app) return;
+    const page = demoFrame.contentDocument;
+    const app = page?.body;
+    // Until the demo arrives the frame holds an empty page whose height follows
+    // the frame; fitting to that would shrink the frame step by step.
+    if (!app || !page.location.pathname.startsWith('/elite-fitness-demo')) return;
     observer?.disconnect();
     const fit = () => {
       const pixels = Math.ceil(app.getBoundingClientRect().height);
@@ -40,7 +43,7 @@ document.querySelectorAll('.mmx-elite-guides video').forEach((guide) => {
     guide.controls = true;
     guide.removeAttribute('role');
     guide.style.cursor = '';
-    guide.play();
+    guide.play().catch(() => {});
   };
   guide.addEventListener('click', start);
   guide.addEventListener('keydown', (event) => {
