@@ -1075,6 +1075,8 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
 .mmx-elite-details dt:first-child{ margin-top:0; }
 .mmx-elite-details dd{ margin:0; color:var(--text-2); font-size:15.5px; }
 .mmx-elite .apps-cta{ margin-top:22px; }
+.mmx-elite-guides-wrap{ margin-top:32px; }
+.mmx-elite-guides{ grid-template-columns:repeat(4, minmax(0, 1fr)); }
 @media (max-width:860px){ .mmx-elite-layout{ grid-template-columns:1fr; grid-template-areas:"film" "demo" "overview"; gap:16px; } }
 @media (max-width:600px){
   .mmx-elite{ margin-top:36px; padding-top:28px; }
@@ -1596,6 +1598,42 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
             <div class="apps-cta"><a class="btn" href="#contact" data-service="App services">Talk to us about your app</a></div>
           </div>
         </div>
+        <div class="mmx-elite-guides-wrap">
+          <div class="mmx-elite-play-head">
+            <h4 id="eliteGuidesH">Step-by-step guides</h4>
+          </div>
+          <div class="mmx-elite-films mmx-elite-guides" role="group" aria-labelledby="eliteGuidesH" tabindex="0">
+            <figure>
+              <video controls playsinline preload="none" width="1080" height="1920" poster="videos/elite-fitness/guide-member-poster.jpg" aria-label="How to check in, a one-minute guide for members, English voice and captions">
+              <source src="videos/elite-fitness/guide-member.mp4" type="video/mp4">
+              <a href="videos/elite-fitness/guide-member.mp4">Watch the guide: for members</a>
+              </video>
+              <figcaption><strong>For members</strong>Check in with your phone. 1 minute.</figcaption>
+            </figure>
+            <figure>
+              <video controls playsinline preload="none" width="1080" height="1920" poster="videos/elite-fitness/guide-front-desk-poster.jpg" aria-label="How to check members in, a one-minute guide for front desk staff, English voice and captions">
+              <source src="videos/elite-fitness/guide-front-desk.mp4" type="video/mp4">
+              <a href="videos/elite-fitness/guide-front-desk.mp4">Watch the guide: for the front desk</a>
+              </video>
+              <figcaption><strong>For the front desk</strong>Check members in at the desk. 1 minute.</figcaption>
+            </figure>
+            <figure>
+              <video controls playsinline preload="none" width="1080" height="1920" poster="videos/elite-fitness/guide-owner-poster.jpg" aria-label="Your gym on your phone, a 90-second guide for the owner, English voice and captions">
+              <source src="videos/elite-fitness/guide-owner.mp4" type="video/mp4">
+              <a href="videos/elite-fitness/guide-owner.mp4">Watch the guide: for the owner</a>
+              </video>
+              <figcaption><strong>For the owner</strong>Run the gym from your phone. 90 seconds.</figcaption>
+            </figure>
+            <figure>
+              <video controls playsinline preload="none" width="1080" height="1920" poster="videos/elite-fitness/guide-app-tour-poster.jpg" aria-label="The app screen by screen, a three-and-a-half-minute tour, English voice and captions">
+              <source src="videos/elite-fitness/guide-app-tour.mp4" type="video/mp4">
+              <a href="videos/elite-fitness/guide-app-tour.mp4">Watch the guide: app tour</a>
+              </video>
+              <figcaption><strong>App tour</strong>Every screen, one by one. 3&frac12; minutes.</figcaption>
+            </figure>
+          </div>
+          <p class="mmx-note">Short guides for members, front desk staff and the owner &middot; English voice and captions &middot; Sample members &middot; In development</p>
+        </div>
       </section>
     </div>
   </section>
@@ -2112,6 +2150,6 @@ document.querySelectorAll('.mmx-phone').forEach(function(d){ var f=d.querySelect
 </script>
 <script src="assets/chat.js?v=portfolio-nutrition" defer></script>
 <script src="assets/fx.js?v=2" defer></script>
-  <script src="/elite-fitness-demo/embed.js" defer></script>
+  <script src="/elite-fitness-demo/embed.js?v=2" defer></script>
 </body>
 </html>

@@ -26,3 +26,24 @@ eliteFilms.forEach((film) => {
     eliteFilms.forEach((other) => { if (other !== film) other.pause(); });
   });
 });
+
+// Each guide's cover has its own play button and both logos, so the browser's
+// controls stay hidden until the guide is started.
+document.querySelectorAll('.mmx-elite-guides video').forEach((guide) => {
+  guide.controls = false;
+  guide.tabIndex = 0;
+  guide.setAttribute('role', 'button');
+  guide.style.cursor = 'pointer';
+  const start = (event) => {
+    if (guide.controls) return;
+    event.preventDefault();
+    guide.controls = true;
+    guide.removeAttribute('role');
+    guide.style.cursor = '';
+    guide.play();
+  };
+  guide.addEventListener('click', start);
+  guide.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') start(event);
+  });
+});
