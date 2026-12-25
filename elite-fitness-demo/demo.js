@@ -20,7 +20,7 @@ function show(next, intro) {
 const ready = () => {
   const doc = app.contentDocument;
   return !!app.contentWindow?.eliteScan && /\/scan$/.test(app.contentWindow.location.pathname)
-    && /Ready to scan/i.test(doc?.body?.innerText ?? '');
+    && /Ready to scan|រង់ចាំស្កេន/i.test(doc?.body?.innerText ?? '');
 };
 
 async function scan(which) {
