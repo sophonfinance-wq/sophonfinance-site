@@ -144,7 +144,9 @@
     }
     if (path === '/rest/v1/checkins') {
       const before = /scanned_at\.lt\.([^,]+),.*id\.lt\.([^)]+)\)/.exec(url.searchParams.get('or') ?? '');
-      return db.checkins.filter((c) => c.member_id === eq('member_id') && (!eq('result') || c.result === eq('result'))
+      const from = Date.parse(url.searchParams.get('scanned_at')?.replace(/^gte\./, '') ?? '') || 0;
+      return db.checkins.filter((c) => (!eq('member_id') || c.member_id === eq('member_id')) && (!eq('result') || c.result === eq('result'))
+        && Date.parse(c.scanned_at) >= from
         && (!before || c.scanned_at < before[1] || (c.scanned_at === before[1] && c.id < before[2])))
         .sort(newest).slice(0, Number(url.searchParams.get('limit') ?? 40));
     }
