@@ -89,20 +89,46 @@
   const isOn = (m) => !!m.active_until && m.active_until >= day();
   const brief = ({ id, name, active_until }) => ({ id, name, active_until });
 
+  const stepNow = () => Math.floor(Date.now() / 20000);
+  async function passCode(m, step) {
+    const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${m.qr_token}:${step}`));
+    return `ef2-${m.id}-${step}-${[...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32)}`;
+  }
+  function checkIn(m, stale, id, who) {
+    let row = db.checkins.find((c) => c.id === id);
+    if (!row) {
+      row = { id, member_id: m?.id ?? null, scanned_at: iso(Date.now()), result: !m ? 'unknown' : stale ? 'stale' : isOn(m) ? 'ok' : 'expired', member_name: m?.name ?? null, active_until_at_scan: m?.active_until ?? null, by_user: who };
+      db.checkins.push(row);
+    }
+    return [{ result: row.result, name: row.member_name, active_until: row.active_until_at_scan }];
+  }
+
   const rpc = {
-    record_scan({ p_token, p_scan_id }, who) {
-      const m = db.members.find((x) => x.qr_token === p_token);
-      let row = db.checkins.find((c) => c.id === p_scan_id);
-      if (!row) {
-        row = { id: p_scan_id, member_id: m?.id ?? null, scanned_at: iso(Date.now()), result: !m ? 'unknown' : isOn(m) ? 'ok' : 'expired', member_name: m?.name ?? null, active_until_at_scan: m?.active_until ?? null, by_user: who };
-        db.checkins.push(row);
+    // Same rules as the database: a member with the app needs a live code, and each code works once.
+    async record_scan({ p_token, p_scan_id }, who) {
+      if (db.checkins.some((c) => c.id === p_scan_id)) return checkIn(null, false, p_scan_id, who);
+      let m = null;
+      let stale = false;
+      const part = /^ef2-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})-(\d{1,12})-[0-9a-f]{32}$/.exec(p_token ?? '');
+      if (p_token?.length === 72) {
+        m = db.members.find((x) => x.qr_token === p_token) ?? null;
+        stale = !!m?.has_login;
+      } else if (part) {
+        const step = Number(part[2]);
+        m = db.members.find((x) => x.id === part[1]) ?? null;
+        if (m && (await passCode(m, step)) !== p_token) m = null;
+        else if (m) {
+          stale = Math.abs(step - stepNow()) > 1 || step <= (m.pass_step ?? 0);
+          if (!stale) m.pass_step = step;
+        }
       }
-      return [{ result: row.result, name: row.member_name, active_until: row.active_until_at_scan }];
+      return checkIn(m, stale, p_scan_id, who);
     },
     record_member_number({ p_member_number, p_scan_id }, who) {
       const m = db.members.find((x) => x.member_number && x.member_number === p_member_number.trim());
-      return rpc.record_scan({ p_token: m?.qr_token, p_scan_id }, who);
+      return checkIn(m ?? null, false, p_scan_id, who);
     },
+    pass_clock() { return Math.floor(Date.now() / 1000); },
     today_checkins({ p_before, p_before_id }) {
       return db.checkins.filter((c) => day(Date.parse(c.scanned_at)) === day()
         && (!p_before || c.scanned_at < p_before || (c.scanned_at === p_before && c.id < p_before_id))).sort(newest).slice(0, 40);
@@ -192,7 +218,7 @@
     const text = request.method === 'GET' ? '' : await request.text();
     await new Promise((r) => setTimeout(r, 120));
     if (init?.signal?.aborted) throw new DOMException('Aborted', 'AbortError');
-    let out = answer(new URL(href), request.method, text ? JSON.parse(text) : {}, request.headers);
+    let out = await answer(new URL(href), request.method, text ? JSON.parse(text) : {}, request.headers);
     save();
     const failed = out?.failed;
     if (!failed && Array.isArray(out) && /pgrst\.object/.test(request.headers.get('accept') ?? '')) out = out[0] ?? null;
@@ -200,10 +226,15 @@
   };
 
   // Lets the demo controls act as the USB scanner on the front desk: it types the code, then Enter.
-  const passes = { active: token(1), expired: token(6), unknown: 'x'.repeat(72) };
-  window.eliteScan = (which) => {
-    const key = (code) => window.dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true, cancelable: true }));
-    for (const c of passes[which]) key(c === '-' ? 'Minus' : /\d/.test(c) ? `Digit${c}` : `Key${c.toUpperCase()}`);
+  // "active" is the code on the member's phone right now; "copied" is a screenshot of it from two minutes ago.
+  const passes = { expired: token(6), unknown: 'x'.repeat(72) };
+  window.eliteScan = async (which) => {
+    const sokha = db.members.find((m) => m.id === ids.member);
+    // Each press of the demo button stands for a new code on the phone, so the last one never blocks it.
+    if (which === 'active') { sokha.pass_step = Math.min(sokha.pass_step ?? 0, stepNow() - 1); save(); }
+    const code = which === 'active' ? await passCode(sokha, stepNow()) : which === 'copied' ? await passCode(sokha, stepNow() - 6) : passes[which];
+    const key = (c) => window.dispatchEvent(new KeyboardEvent('keydown', { code: c, bubbles: true, cancelable: true }));
+    for (const c of code) key(c === '-' ? 'Minus' : /\d/.test(c) ? `Digit${c}` : `Key${c.toUpperCase()}`);
     key('Enter');
   };
   window.eliteReset = () => sessionStorage.removeItem(STORE);
