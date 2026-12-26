@@ -40,12 +40,27 @@
     minutes.forEach((min, i) => visit(active[(i + 1) % (active.length - 2)], midnight + min * 60000));
     active.slice(0, -2).forEach((m, i) => visit(m, midnight - DAY + minutes[i % minutes.length] * 60000));
     [3, 5, 6, 8, 10, 12, 13].forEach((d, i) => visit(members[0], midnight - d * DAY + (366 + i * 5) * 60000));
-    return { day: day(), members, checkins };
+    // A made-up timetable, so the Classes screens have something to show.
+    const timetable = [
+      ['Morning HIIT', 'Dara', '06:00', 45, [1, 3, 5]], ['Yoga Flow', 'Sophea', '07:00', 60, [2, 4, 6]],
+      ['Strength Circuit', 'Vuthy', '12:15', 45, [1, 2, 3, 4, 5]], ['Boxing Fitness', 'Rithy', '17:30', 60, [1, 3, 5]],
+      ['Spin', 'Malis', '18:30', 45, [2, 4]], ['Dance Cardio', 'Kunthea', '18:30', 60, [1, 3, 6]],
+      ['Core & Stretch', 'Sophea', '09:00', 45, [6, 7]],
+    ];
+    const classes = timetable.flatMap(([title, coach, starts, minutes, days]) => days.map((weekday) => ({ title, coach, weekday, starts: `${starts}:00`, minutes })))
+      .map((c, i) => ({ id: uid(7000 + i), ...c }));
+    const ask = (i, m, goal, preferred, status, hoursAgo) => ({ id: uid(8000 + i), member_id: m.id, member_name: m.name, goal, preferred, status, created_at: iso(Date.now() - hoursAgo * 3600000) });
+    const training = [
+      ask(0, members[1], 'Lose 5 kg and get fitter', 'Mon, Wed, Fri after 6 pm', 'requested', 2),
+      ask(1, members[4], 'Build strength, first time lifting', 'Weekend mornings', 'requested', 20),
+      ask(2, members[7], 'Train for a 10 km run', 'Tue and Thu, 6 am', 'contacted', 70),
+    ];
+    return { day: day(), members, checkins, classes, training };
   }
 
   let db;
   try { db = JSON.parse(sessionStorage.getItem(STORE)); } catch { db = null; }
-  if (!db || db.day !== day()) db = seed();
+  if (!db || db.day !== day() || !db.classes) db = seed();
   const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify(db)); } catch { /* private mode: keep in memory */ } };
   save();
 
@@ -111,6 +126,11 @@
         expiring: active.filter((m) => m.active_until <= plus(p_expiry_days)).sort((a, b) => (a.active_until < b.active_until ? -1 : 1)).map(brief),
       };
     },
+    request_training({ p_id, p_goal, p_preferred = '' }, who) {
+      const m = db.members.find((x) => x.id === who);
+      if (m && !db.training.some((t) => t.id === p_id)) db.training.push({ id: p_id, member_id: m.id, member_name: m.name, goal: p_goal.trim(), preferred: p_preferred.trim(), status: 'requested', created_at: iso(Date.now()) });
+      return p_id;
+    },
     add_member({ p_id, p_name, p_member_number, p_phone = '', p_active_until = null }) {
       if (db.members.some((m) => m.member_number === p_member_number && m.id !== p_id)) return taken;
       if (!db.members.some((m) => m.id === p_id)) {
@@ -149,6 +169,17 @@
         && Date.parse(c.scanned_at) >= from
         && (!before || c.scanned_at < before[1] || (c.scanned_at === before[1] && c.id < before[2])))
         .sort(newest).slice(0, Number(url.searchParams.get('limit') ?? 40));
+    }
+    if (path === '/rest/v1/gym_classes') {
+      if (method === 'POST') db.classes.push({ id: crypto.randomUUID(), ...body });
+      if (method === 'DELETE') db.classes = db.classes.filter((c) => c.id !== eq('id'));
+      if (method !== 'GET') return [];
+      return [...db.classes].sort((a, b) => a.weekday - b.weekday || (a.starts < b.starts ? -1 : a.starts > b.starts ? 1 : a.id < b.id ? -1 : 1));
+    }
+    if (path === '/rest/v1/training_requests') {
+      if (method === 'PATCH') { Object.assign(db.training.find((t) => t.id === eq('id')) ?? {}, body); return []; }
+      return db.training.filter((t) => (!eq('member_id') || t.member_id === eq('member_id')) && (!eq('status') || t.status === eq('status')))
+        .sort((a, b) => (a.created_at < b.created_at ? 1 : -1)).slice(0, 40);
     }
     return { failed: 400, code: 'demo', message: 'Not part of this demo.' };
   }
