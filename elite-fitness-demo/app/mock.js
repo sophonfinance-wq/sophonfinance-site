@@ -24,7 +24,7 @@
       ['San Kimheng', 26], ['Suon Chenda', 67], ['Thach Narong', 39], ['Ung Sreypov', 15], ['Yos Vannak', 110], ['Chhay Molika', 50],
     ];
     const members = people.map(([name, d], i) => ({
-      id: uid(100 + i), name, phone: '', member_number: String(20001 + i), role: 'member',
+      id: uid(100 + i), name, phone: `012 555 ${201 + i}`, member_number: String(20001 + i), role: 'member',
       active_until: plus(d), qr_token: token(i + 1), has_login: i === 0, created_at: iso(Date.now() - 90 * DAY),
     }));
     for (const [id, name, role] of [[uid(1), 'Elite Owner', 'owner'], [uid(2), 'Front Desk', 'staff']]) {
@@ -55,24 +55,24 @@
       ask(1, members[4], 'Build strength, first time lifting', 'Weekend mornings', 'requested', 20),
       ask(2, members[7], 'Train for a 10 km run', 'Tue and Thu, 6 am', 'contacted', 70),
     ];
-    return { day: day(), members, checkins, classes, training };
+    return { day: day(), members, checkins, classes, training, codes: {} };
   }
 
   let db;
   try { db = JSON.parse(sessionStorage.getItem(STORE)); } catch { db = null; }
-  if (!db || db.day !== day() || !db.classes) db = seed();
+  if (!db || db.day !== day() || !db.codes) db = seed();
   const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify(db)); } catch { /* private mode: keep in memory */ } };
   save();
 
   const b64 = (o) => btoa(JSON.stringify(o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const ids = { member: uid(100), staff: uid(2), owner: uid(1) };
   function session(role) {
-    const id = ids[role];
+    const id = ids[role] ?? role; // a role, or the account id of a phone linked with a gym code
     const exp = Math.floor(Date.now() / 1000) + 30 * 86400;
     return {
       access_token: `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: id, exp, role: 'authenticated' })}.demo`,
       token_type: 'bearer', expires_in: 30 * 86400, expires_at: exp, refresh_token: `demo-${role}`,
-      user: { id, aud: 'authenticated', role: 'authenticated', email: `${role}@demo.invalid`, app_metadata: {}, user_metadata: {}, created_at: iso(Date.now()) },
+      user: { id, aud: 'authenticated', role: 'authenticated', email: `${role}@demo.invalid`, is_anonymous: !ids[role], app_metadata: {}, user_metadata: {}, created_at: iso(Date.now()) },
     };
   }
   const as = params.get('as');
@@ -157,6 +157,21 @@
       if (m && !db.training.some((t) => t.id === p_id)) db.training.push({ id: p_id, member_id: m.id, member_name: m.name, goal: p_goal.trim(), preferred: p_preferred.trim(), status: 'requested', created_at: iso(Date.now()) });
       return p_id;
     },
+    issue_phone_code({ p_member }) {
+      const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 100000000).padStart(8, '0');
+      db.codes[p_member] = code;
+      return code;
+    },
+    link_phone({ p_member_number, p_code }, who) {
+      const mine = db.members.find((x) => x.id === who);
+      if (mine) return !!mine.phone_login && mine.member_number === p_member_number;
+      const m = db.members.find((x) => x.member_number === p_member_number);
+      if (!m || db.codes[m.id] !== p_code) return false;
+      delete db.codes[m.id];
+      for (const row of [...db.checkins, ...db.training]) if (row.member_id === m.id) row.member_id = who;
+      Object.assign(m, { id: who, has_login: true, phone_login: true, pass_step: 0, qr_token: `${crypto.randomUUID()}${crypto.randomUUID()}` });
+      return true;
+    },
     add_member({ p_id, p_name, p_member_number, p_phone = '', p_active_until = null }) {
       if (db.members.some((m) => m.member_number === p_member_number && m.id !== p_id)) return taken;
       if (!db.members.some((m) => m.id === p_id)) {
@@ -171,15 +186,22 @@
     const path = url.pathname;
     let who = null;
     try { who = JSON.parse(atob((headers.get('authorization') || '').split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub; } catch { /* signed out */ }
+    if (path === '/auth/v1/signup') return session(crypto.randomUUID());
     if (path === '/auth/v1/token') {
+      const linked = /^demo-([0-9a-f-]{36})$/.exec(body.refresh_token ?? '');
+      if (linked) return session(linked[1]);
       const text = `${body.email ?? ''}${body.refresh_token ?? ''}`.toLowerCase();
       return session(/owner/.test(text) ? 'owner' : /staff|desk/.test(text) ? 'staff' : 'member');
     }
     if (path === '/auth/v1/logout') return {};
-    if (path === '/auth/v1/user') return session(Object.keys(ids).find((r) => ids[r] === who) ?? 'member').user;
+    if (path === '/auth/v1/user') return session(Object.keys(ids).find((r) => ids[r] === who) ?? who ?? 'member').user;
     const call = /^\/rest\/v1\/rpc\/(\w+)$/.exec(path);
     if (call && rpc[call[1]]) return rpc[call[1]](body, who);
     const eq = (k) => url.searchParams.get(k)?.replace(/^eq\./, '');
+    if (path === '/rest/v1/members' && url.searchParams.get('id')?.startsWith('in.')) {
+      const wanted = url.searchParams.get('id').slice(4, -1).split(',');
+      return db.members.filter((x) => wanted.includes(x.id)).map(({ id, phone }) => ({ id, phone }));
+    }
     if (path === '/rest/v1/members') {
       const m = db.members.find((x) => x.id === eq('id'));
       if (method === 'PATCH' && m) {
