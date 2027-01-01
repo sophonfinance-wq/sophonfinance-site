@@ -52,7 +52,7 @@
     row = 4;
     at(row, 1).value = r.title; at(row, 1).font = font({size: 20, bold: true, color: {argb: 'FF' + TEAL}}); ws.getRow(row).height = 30; row++;
     const when = new Date().toLocaleString('en-US', {dateStyle: 'medium', timeStyle: 'short'});
-    at(row, 1).value = r.eyebrow + '  ·  Demo hardware company  ·  Prepared ' + when; at(row, 1).font = font({color: {argb: 'FF' + GREY}}); row += 2;
+    at(row, 1).value = r.eyebrow + '  ·  ' + (r.company || 'Demo hardware company') + '  ·  Prepared ' + when; at(row, 1).font = font({color: {argb: 'FF' + GREY}}); row += 2;
 
     const section = t => { at(row, 1).value = t.toUpperCase(); at(row, 1).font = font({size: 9.5, bold: true, color: {argb: 'FF' + TEAL}});
       for (let c = 1; c <= W; c++) at(row, c).border = {bottom: {style: 'medium', color: {argb: 'FF' + MINT}}}; ws.getRow(row).height = 20; row++; };
