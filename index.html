@@ -1151,6 +1151,7 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#phnom-penh-3d">3D City</a>
+      <a class="nav-phone" href="#tuk-tuk-tycoon">3D Game</a>
       <a href="#find-jobs-fast">Find Jobs Fast</a>
       <a href="/jobs/hr-centre/">HR Centre</a>
       <a href="/university/">University</a>
@@ -1307,6 +1308,63 @@ form.cf{ box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 36px 70px -46px rgba(1
       </div>
       <p class="pp3-plain">This is a computer model built from open map and satellite data, not photos. Building details are estimates. The fronts of many tall buildings in this model are our own design and may not look like the real buildings. &copy; OpenStreetMap contributors. Contains modified Copernicus Sentinel data 2026.</p>
     </div>
+  </section>
+  <section class="ttt" id="tuk-tuk-tycoon" aria-labelledby="tttH">
+    <style>
+      .ttt{ padding:60px 0 56px; background:#fff; border-top:1px solid var(--line); scroll-margin-top:62px; }
+      .ttt-head{ max-width:820px; margin:0 0 26px; }
+      .ttt h2{ font-size:clamp(32px,4.2vw,56px); line-height:1.06; margin:0 0 14px; }
+      .ttt h2 .acc{ color:var(--blue); }
+      .ttt-lead{ font-size:19px; color:var(--text-2); margin:0; }
+      .ttt figure{ margin:0; }
+      .ttt-film video{ display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:20px; background:#dfeae8; box-shadow:0 28px 60px -38px rgba(12,59,67,.55); }
+      .ttt figcaption{ margin-top:10px; font-size:16px; color:var(--text-2); }
+      .ttt figcaption b{ color:var(--text,#0f2730); }
+      .ttt-num{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:30px 0; padding:0; list-style:none; }
+      .ttt-num li{ font-size:17px; color:var(--text-2); }
+      .ttt-num b{ display:block; font-size:clamp(28px,4.4vw,58px); line-height:1.05; color:var(--ink,#0f2730); }
+      .ttt-two{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; margin:0 0 26px; }
+      .ttt-two img{ display:block; width:100%; height:auto; border-radius:18px; border:5px solid #0f2730; background:#0f2730; }
+      .ttt-plain{ margin:18px 0 0; font-size:15px; color:var(--text-2); }
+      @media (min-width:981px){ .nav .nav-phone{ display:none; } }
+      @media (max-width:760px){
+        .ttt{ padding:38px 0 40px; scroll-margin-top:44px; }
+        .ttt-lead{ font-size:17px; }
+        .ttt-film video{ border-radius:14px; }
+        .ttt-num{ gap:10px; margin:22px 0; } .ttt-num li{ font-size:14px; }
+        .ttt-two{ grid-template-columns:1fr; gap:20px; }
+        .ttt .btn{ width:100%; justify-content:center; text-align:center; }
+      }
+    </style>
+    <div class="wrap">
+      <div class="ttt-head">
+        <p class="case-tag">New 3D game &middot; In development</p>
+        <h2 id="tttH">Tuk Tuk Tycoon. <span class="acc">Drive the real Phnom Penh.</span></h2>
+        <p class="ttt-lead">Start on a motorbike. Pick up passengers, earn coins, and work your way up to a tuk-tuk and a car, on the city&rsquo;s real streets.</p>
+      </div>
+      <figure class="ttt-film">
+        <video id="tttV" controls muted loop playsinline webkit-playsinline preload="none" poster="assets/tuktuk/film.jpg" width="1280" height="720" aria-label="Tuk Tuk Tycoon gameplay: Independence Monument, a coin run, the Royal Palace and a canal road"><source src="videos/tuktuk/tuk-tuk-tycoon-small.mp4" type="video/mp4" media="(max-width: 820px)"><source src="videos/tuktuk/tuk-tuk-tycoon.mp4" type="video/mp4"></video>
+        <figcaption><b>Recorded from the game.</b> Independence Monument, the Royal Palace and the canal road.</figcaption>
+      </figure>
+      <ul class="ttt-num">
+        <li><b>32,811</b> buildings on the map</li>
+        <li><b>544</b> pickup stops</li>
+        <li><b>29</b> sights to visit</li>
+      </ul>
+      <div class="ttt-two">
+        <figure><img src="assets/tuktuk/ride.jpg" alt="Riding down Norodom Boulevard on a motorbike, with an arrow pointing to Independence Monument" width="1280" height="591" loading="lazy"><figcaption><b>Ride.</b> Follow the arrows to your stop.</figcaption></figure>
+        <figure><img src="assets/tuktuk/map.jpg" alt="The in-game city map with Independence Monument selected" width="1280" height="591" loading="lazy"><figcaption><b>Explore.</b> Tap a sight and the game takes you there.</figcaption></figure>
+      </div>
+      <a class="btn" href="https://wa.me/85515216917?text=Hello%2C%20I%20saw%20Tuk%20Tuk%20Tycoon%20on%20sophonfinance.com." target="_blank" rel="noopener">Ask about the game</a>
+      <p class="ttt-plain">Made for phones, in Khmer and English. Streets and buildings &copy; OpenStreetMap contributors.</p>
+    </div>
+    <script>
+    (function(){ var v=document.getElementById('tttV'), mine=false; if(!v||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      /* silent; plays only while it is on screen, and stays stopped if the visitor pauses it */
+      var stopped=false; v.addEventListener('pause',function(){ if(!mine) stopped=true; mine=false; }); v.addEventListener('play',function(){ stopped=false; });
+      new IntersectionObserver(function(e){ if(e[0].isIntersecting){ if(!stopped&&v.paused){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } } else if(!v.paused){ mine=true; v.pause(); } },{threshold:.4}).observe(v);
+    })();
+    </script>
   </section>
   <section class="qbf" id="quickbooks" aria-labelledby="qbfH">
     <style>
